@@ -93,4 +93,4 @@ If you want you can pin ad banner at top `[Appodeal pinAdBannerAtTopOfScreen]` o
 }
 ```
 If you encounter any issues, do not hesitate to contact our happy support team
-at [p@appodeal.com](mailto:p@appodeal.com).
+at [ios@appodeal.com](mailto:ios@appodeal.com).
