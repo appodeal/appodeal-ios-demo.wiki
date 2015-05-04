@@ -6,4 +6,4 @@
 
 * [Integrating Banner Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration)
 * [Integrating Interstitial Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration)
-* [Integrating Video Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration)
+* [Integrating Video Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration)
