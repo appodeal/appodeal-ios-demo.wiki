@@ -6,3 +6,4 @@
 
 * [Interstitial integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration) 
 * [Banner integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration)
+* [Video integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration)
