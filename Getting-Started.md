@@ -1,6 +1,6 @@
 # Appodeal iOS SDK
 The Appodeal iOS SDK is a mediation network. It
-provides the functionality for showing interstitials, banner(soon), video(soon).
+provides the functionality for showing interstitials, banner and video ads.
 
 ## Requirements
 Appodeal iOS SDK works on >= iOS 6.0 version and is compatible with both ARC and non-ARC projects. It depends (Project Settings -> Build Phases -> Link Binary With Libraries) on the following Apple frameworks:
