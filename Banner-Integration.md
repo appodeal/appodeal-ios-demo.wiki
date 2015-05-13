@@ -55,30 +55,20 @@ To handle callbacks you need implement `AODAdBannerDelegate` protocol.
 @end
 ```
 
+These methods may be implemented in either a separate object like a view controller:
 ```objective-c
 #import "YourViewController.h"
 #import <AppodealAds/Appodeal.h>
 
 @interface YourViewController () <AODAdViewDelegate>
 
-@property (nonatomic, strong) AODAdView *bannerView;
-
 @end
+```
 
-@implementation YourViewController
+Remember to set the delegate before making the request for an ad:
 
-- (void)viewDidLoad
-{
-    [super viewDidLoad];
-
-    // init ad banner and set delegate
-    // By default banner pin at bottom of the screen.
-    self.bannerView = [[AODAdView alloc] init]; 
+```objective-c
     self.bannerView.delegate = self;
-    self.bannerView.rootController = self;
-    [self.bannerView loadAd];
-    [self.view addSubview:self.bannerView];
-}
 ```
 
 ## Banner position on the screen (optional)
