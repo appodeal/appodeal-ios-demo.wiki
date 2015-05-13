@@ -25,7 +25,6 @@ Before integrating banner ads in your app, you’ll need to go through the steps
     [super viewDidLoad];
 
     // init ad banner
-    // By default banner pin at bottom of the screen.
     self.bannerView = [[AODAdView alloc] init]; 
     self.bannerView.rootController = self;
     [self.bannerView loadAd];
