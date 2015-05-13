@@ -85,8 +85,14 @@ Appodeal Ads supports the following banner positions:
 
 `kAODBannerLandscapeBottom` - pin ad banner at bottom with landscape orientation
 
-You can init AODAdView with `AODBannerType` - `- (id)initWithBannerType:(AODBannerType)bannerType;`
- 
+You can init AODAdView with `- (id)initWithBannerType:(AODBannerType)bannerType;`
+
+For example:
+```objective-c
+// pin ad banner at top of the screen
+AODAdView* bannerView = [AODAdView initWithBannerType:kAODBannerPortraitTop];
+```
+
 ## Testing mode (optional)
 
 ```objective-c
