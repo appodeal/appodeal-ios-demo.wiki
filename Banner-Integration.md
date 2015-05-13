@@ -14,13 +14,22 @@ Before integrating banner ads in your app, you’ll need to go through the steps
 
 @implementation YourViewController
 
+@interface YourViewController ()
+
+@property (nonatomic, strong) AODAdView *bannerView;
+
+@end
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
 
-     // set ad banner in view controller
-    [Appodeal setAdBannerInViewController:self delegate:nil];
-}
+    // init ad banner
+    // By default banner pin at bottom of the screen.
+    self.bannerView = [[AODAdView alloc] init]; 
+    self.bannerView.rootController = self;
+    [self.bannerView loadAd];
+    [self.view addSubview:self.bannerView];
 ```
 
 ## Delegate callbacks (optional)
@@ -29,10 +38,30 @@ Before integrating banner ads in your app, you’ll need to go through the steps
 To handle callbacks you need implement `AODAdBannerDelegate` protocol.
 
 ```objective-c
+@protocol AODAdViewDelegate <NSObject>
+
+@required
+
+- (UIViewController *)viewControllerForPresentingModalView;
+
+@optional
+
+- (void)adViewDidLoadAd:(AODAdView *)view;
+- (void)adViewDidFailToLoadAd:(AODAdView *)view;
+- (void)willPresentModalViewForAd:(AODAdView *)view;
+- (void)didDismissModalViewForAd:(AODAdView *)view;
+- (void)willLeaveApplicationFromAd:(AODAdView *)view;
+
+@end
+```
+
+```objective-c
 #import "YourViewController.h"
 #import <AppodealAds/Appodeal.h>
 
-@interface YourViewController () <AODAdBannerDelegate>
+@interface YourViewController () <AODAdViewDelegate>
+
+@property (nonatomic, strong) AODAdView *bannerView;
 
 @end
 
@@ -42,55 +71,36 @@ To handle callbacks you need implement `AODAdBannerDelegate` protocol.
 {
     [super viewDidLoad];
 
-     // set ad banner in view controller and set delegate
-    [Appodeal setAdBannerInViewController:self delegate:self];
-}
-
-#pragma mark - <AODAdBannerDelegate>
-
-- (void)onAdBannerLoaded {
-     NSLog(@"AdBanner did load");
-}
-
-- (void)onAdBannerFailedToLoad {
-     NSLog(@"AdBanner failed to load");
-}
-
-- (void)onAdBannerShown {
-     NSLog(@"AdBanner has been shown");
-}
-
-- (void)onAdBannerClicked {
-     NSLog(@"onAdBanner has been clicked");
-}
-
-- (void)onAdBannerClosed {
-     NSLog(@"onAdBanner has been closed or dismissed");
+    // init ad banner and set delegate
+    // By default banner pin at bottom of the screen.
+    self.bannerView = [[AODAdView alloc] init]; 
+    self.bannerView.delegate = self;
+    self.bannerView.rootController = self;
+    [self.bannerView loadAd];
+    [self.view addSubview:self.bannerView];
 }
 ```
 
 ## Banner position on the screen (optional)
 
 By default banner pin at bottom of the screen.
-If you want you can pin ad banner at top `[Appodeal pinAdBannerAtTopOfScreen]` or at bottom `[Appodeal pinAdBannerAtBottomOfScreen]` 
+
+Appodeal Ads supports the following banner positions:
+
+`kAODBannerPortraitTop` - pin ad banner at top with portrait orientation
+
+`kAODBannerPortraitBottom` - pin ad banner at bottom with portrait orientation
+
+`kAODBannerLandscapeTop` - pin ad banner at top with landscape orientation
+
+`kAODBannerLandscapeBottom` - pin ad banner at bottom with landscape orientation
+
+You can init AODAdView with `AODBannerType` - `- (id)initWithBannerType:(AODBannerType)bannerType;`
  
 ## Testing mode (optional)
 
 ```objective-c
-#import "YourViewController.h"
-#import <AppodealAds/Appodeal.h>
-
-@implementation YourViewController
-
-- (void)viewDidLoad
-{
-    [super viewDidLoad];
-    // set testing mode
-    [Appodeal setTesting:YES]; // Note: Disable before publish on App Store.
-
-    // ad banner
-    [Appodeal setAdBannerInViewController:self delegate:self];
-}
+self.bannerView.testing = YES;
 ```
 If you encounter any issues, do not hesitate to contact our happy support team
 at [ios@appodeal.com](mailto:ios@appodeal.com).
