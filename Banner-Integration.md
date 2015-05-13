@@ -30,6 +30,7 @@ Before integrating banner ads in your app, you’ll need to go through the steps
     self.bannerView.rootController = self;
     [self.bannerView loadAd];
     [self.view addSubview:self.bannerView];
+}
 ```
 
 ## Delegate callbacks (optional)
@@ -68,7 +69,7 @@ These methods may be implemented in either a separate object like a view control
 Remember to set the delegate before making the request for an ad:
 
 ```objective-c
-    self.bannerView.delegate = self;
+self.bannerView.delegate = self;
 ```
 
 ## Banner position on the screen (optional)
