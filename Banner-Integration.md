@@ -42,7 +42,7 @@ To handle callbacks you need implement `AODAdViewDelegate` protocol.
 
 @required
 
-- (UIViewController *)viewControllerForPresentingModalView;
+- (UIViewController *)viewControllerForPresentingModalView; // !!! you should implement this method in your view controller !!!
 
 @optional
 
