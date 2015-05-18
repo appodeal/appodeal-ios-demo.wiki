@@ -32,10 +32,10 @@ Before integrating banner ads in your app, you’ll need to go through the steps
 }
 ```
 
-## Delegate callbacks (optional)
+## Delegate callbacks
 
-`AODAdBannerDelegate` includes a variety of optional callbacks that you can use to be notified of events, e.g. when an ad banner has successfully loaded, or when an ad banner is about to appear.
-To handle callbacks you need implement `AODAdBannerDelegate` protocol.
+`AODAdViewDelegate` includes a variety of optional callbacks that you can use to be notified of events, e.g. when an ad banner has successfully loaded, or when an ad banner is about to appear.
+To handle callbacks you need implement `AODAdViewDelegate` protocol.
 
 ```objective-c
 @protocol AODAdViewDelegate <NSObject>
