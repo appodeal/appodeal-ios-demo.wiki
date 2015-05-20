@@ -1,4 +1,4 @@
-AppodealAds Unity Plugin Integration
+Unity Plugin Integration
 ==============================
 
 The AppodealAds Unity Plugin helps provides a way to
