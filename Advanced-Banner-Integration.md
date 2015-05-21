@@ -1,1 +1,49 @@
 # Advanced Banner Integration for iOS
+
+## Incorporating into a Table View
+
+Perfecting the look of your application is challenging, and incorporating ads into your application requires careful thinking. When using the Appodeal SDK with Table Views in iOS, a typical challenge is that ads do not stay docked properly to a certain position on the screen.
+
+### Solution
+
+In this example, the AODAdView is initialized with a frame that has an origin at the bottom of the screen.
+
+```objective-c
+#import "YourViewController.h"
+#import <AppodealAds/Appodeal.h>
+
+@implementation YourViewController
+
+@interface YourViewController ()
+
+@property (nonatomic, strong) AODAdView *bannerView;
+
+@end
+
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+
+    // init ad banner
+    self.bannerView = [[AODAdView alloc] init]; 
+    self.bannerView.rootController = self;
+    [self.bannerView loadAd];
+    [self.tableView addSubview:self.bannerView];
+}
+
+...
+
+- (CGFloat)tableView:(UITableView *)tableView
+	heightForFooterInSection:(NSInteger)section
+{
+    CGFloat height = self.bannerView.frame.size.height;
+    return height;
+}
+
+-(UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section 
+{
+    UIView *footerView = nil;
+    footerView = self.bannerView;
+    return footerView;
+}
+```
