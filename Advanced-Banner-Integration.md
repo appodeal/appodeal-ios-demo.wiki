@@ -9,12 +9,12 @@ Perfecting the look of your application is challenging, and incorporating ads in
 In this example, the AODAdView is initialized with a frame that has an origin at the bottom of the screen.
 
 ```objective-c
-#import "YourViewController.h"
+#import "YourTableViewController.h"
 #import <AppodealAds/Appodeal.h>
 
-@implementation YourViewController
+@implementation YourTableViewController
 
-@interface YourViewController ()
+@interface YourTableViewController ()
 
 @property (nonatomic, strong) AODAdView *bannerView;
 
