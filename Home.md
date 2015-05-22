@@ -22,3 +22,7 @@ The current version of the SDK is 0.1.6
 
 **Advanced integration**
 * [Advanced Banner integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Advanced-Banner-Integration)
+
+**Integrating the Plugins**
+* [Unity Plugin Integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Unity-Plugin-Integration)
+* [Cocos2d-x Integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Cocos2d-x-Integration)
