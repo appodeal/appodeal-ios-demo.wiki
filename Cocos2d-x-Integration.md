@@ -13,11 +13,11 @@ Getting Started
 
 > Before start with Appodeal integration, please go through this document in order to integrate Apoodeal iOS SDK to your project: [Getting Started](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started)
 
-### Classes
+## Classes
 
-Drag&Drop CCAppodeal.h and CCAppodeal.mm to your project in XCode.
+Drag&Drop `CCAppodeal.h` and `CCAppodeal.mm` to your project in XCode.
 
-### Configuration
+## Configuration
 
 Initialize AppodealAds:
 
@@ -28,7 +28,7 @@ CCAppodeal::getInstance()->init("YOUR_APP_KEY");
 ```
 The initialization should be called once at the start of the game.
 
-### Banner
+## Banner
 Show banner
 ```cpp
 #include "CCAppodeal.h"
@@ -37,7 +37,7 @@ CCAppodeal::getInstance()->showBanner(kBannerPortraitBottom);
 ```
 The banner is created only once at the start of the game.
 
-## Banner position on the screen
+### Banner position on the screen
 
 Appodeal Ads supports the following banner positions:
 
@@ -49,13 +49,13 @@ Appodeal Ads supports the following banner positions:
 
 `kBannerLandscapeBottom` - pin ad banner at bottom with landscape orientation
 
-### Interstitial
+## Interstitial
 Show interstitial
 ```cpp
 CCAppodeal::getInstance()->showInterstitial();
 ```
 
-### Video
+## Video
 Show video
 ```cpp
 CCAppodeal::getInstance()->showVideo();
