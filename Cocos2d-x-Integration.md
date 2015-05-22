@@ -11,7 +11,7 @@ Thanks for taking a look at Appodeal! We take pride in having an easy-to-use, fl
 Getting Started
 ---
 
-> Before start with Appodeal integration, please go through this document in order to integrate Apoodeal iOS SDK to your project: https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started
+> Before start with Appodeal integration, please go through this document in order to integrate Apoodeal iOS SDK to your project: [Getting Started](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started)
 
 ### Classes
 
