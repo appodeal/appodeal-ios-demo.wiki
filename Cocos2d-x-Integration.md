@@ -26,6 +26,7 @@ Initialize AppodealAds:
 ...
 CCAppodeal::getInstance()->init("YOUR_APP_KEY");
 ```
+The initialization should be called once at the start of the game.
 
 ### Banner
 Show banner
@@ -35,6 +36,18 @@ Show banner
 CCAppodeal::getInstance()->showBanner(kBannerPortraitBottom);
 ```
 The banner is created only once at the start of the game.
+
+## Banner position on the screen
+
+Appodeal Ads supports the following banner positions:
+
+`kBannerPortraitTop` - pin ad banner at top with portrait orientation
+
+`kBannerPortraitBottom` - pin ad banner at bottom with portrait orientation
+
+`kBannerLandscapeTop` - pin ad banner at top with landscape orientation
+
+`kBannerLandscapeBottom` - pin ad banner at bottom with landscape orientation
 
 ### Interstitial
 Show interstitial
