@@ -1,4 +1,4 @@
-Unity Plugin Integration
+AppodealAds Unity Plugin
 ==============================
 
 The AppodealAds Unity Plugin helps provides a way to
@@ -19,6 +19,10 @@ Requirements
 ------------
 * Unity 4.5
 * An appKey
+
+* To deploy on Android:
+    * Android SDK 3.2 or higher
+    * 4.0 or higher
 * To deploy on iOS:
     * XCode 5.1 or above
     * [Appodeal-iOS-SDK.zip](http://dl.dropbox.com/s/tandgz79v1t971q/Appodeal-iOS-SDK.zip) | [check Getting Started](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started)
@@ -36,6 +40,18 @@ Integrate the Plugin into your Game
 3. Select the AppodealAdsPlugin.unitypackage file.
 4. Import all of the files for the plugins by selecting **Import**. Make sure
 to check for any conflicts with files.
+
+Android Setup
+-------------
+
+[For users running a version of Unity earlier than 5.0] Navigate to Temp/StagingArea
+of your project directory and copy AndroidManifest.xml to Assets/Plugins/Android.
+Add the following &lt;meta-data&gt; tag to the AndroidManifest.xml file:
+
+        <activity android:name="com.unity3d.player.UnityPlayerActivity" ...>
+        ...
+        <meta-data android:name="unityplayer.ForwardNativeEventsToDalvik" android:value="true" />
+        </activity>
 
 iOS Setup
 ---------
@@ -72,25 +88,20 @@ Appodeal Ads Initialization
 -----------------
 Here is the minimal code needed to initialize Appodeal Ads.
 ```c#
-using AppodealAds.Api;
+using AppodealAds.Unity.Api;
 ...
 string appKey = "YOUR_APPKEY";
-Appodeal appodeal = new Appodeal();
-appodeal.initWithAppKey(appKey);
+Appodeal.initialize (appKey);
 ```
 
 Basic Banner Flow
 -----------------
 Here is the minimal code needed to create a banner.
 ```c#
-using AppodealAds.Api;
+using AppodealAds.Unity.Api;
 ...
-// Create banner at the top of the screen.
-BannerView bannerView = new BannerView("YOUR_APPKEY", AdPosition.TopPortrait);
-// Create an empty ad request.
-AODAdRequest request = new AODAdRequest();
-// Load the banner with the request.
-bannerView.LoadAd(request);
+// Show banner.
+Appodeal.show(Appodeal.BANNER);
 ```
 
 Basic Interstitial Flow
@@ -98,21 +109,17 @@ Basic Interstitial Flow
 Here is the minimal banner code to create an interstitial.
 
 ```c#
-using AppodealAds.Api;
+using AppodealAds.Unity.Api;
 ...
-// Initialize an InterstitialAd.
-InterstitialAd interstitial = new InterstitialAd("YOUR_APPKEY");
-// Create an empty ad request.
-AODAdRequest request = new AODAdRequest();
-// Load the interstitial with the request.
-interstitial.LoadAd(request);
+// show Interstitial Ad.
+Appodeal.show(Appodeal.INTERSTITIAL);
 
 Unlike banners, interstitials need to be explicitly shown. At an appropriate
 stopping point in your app, check that the interstitail is ready before
 showing it:
 
-if (interstitial.IsLoaded()) {
-    interstitial.Show();
+if (Appodeal.isLoaded(Appodeal.INTERSTITIAL)) {
+    Appodeal.show(Appodeal.INTERSTITIAL);
 }
 ```
 
@@ -121,21 +128,17 @@ Basic Video Flow
 Here is the minimal code to create an video ad.
 
 ```c#
-using AppodealAds.Api;
+using AppodealAds.Unity.Api;
 ...
-// Initialize an VideoAd.
-VideoAd video = new VideoAd("YOUR_APPKEY");
-// Create an empty ad request.
-AODAdRequest request = new AODAdRequest();
-// Load the video with the request.
-video.LoadAd(request);
+// Show Video Ad.
+Appodeal.show(Appodeal.VIDEO);
 
 Unlike banners, video need to be explicitly shown. At an appropriate
 stopping point in your app, check that the video is ready before
 showing it:
 
-if (video.IsLoaded()) {
-    video.Show();
+if (Appodeal.isLoaded(Appodeal.VIDEO)) {
+    Appodeal.show(Appodeal.VIDEO);
 }
 ```
 
@@ -145,11 +148,16 @@ Banner Placement Locations
 The following constants list the available ad positions:
 
 ```c#
-AdPosition.TopPortrait
-AdPosition.BottomPortrait
-AdPosition.TopLandscape
-AdPosition.BottomLandscape
+Appodeal.BANNER_BOTTOM
+Appodeal.BANNER_TOP
+Appodeal.BANNER_CENTE
 ```
+
+Callbacks (optional)
+--------------------------
+
+`IInterstitialAdListener`, `IBannerAdListener` and `IVideoAdListener` includes a variety of optional callbacks that you can use to be notified of events, e.g. when an interstitial has successfully loaded, or when an interstitial is about to appear.
+To handle callbacks you need implement these interfaces.
 
 
 Documentation Appodeal iOS SDK
