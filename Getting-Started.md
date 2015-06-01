@@ -57,17 +57,17 @@ Once the files are selected scroll down and double click on the last file. You s
 ## Using CocoaPods
 The AppodealAds iOS SDK is available through [Cocoapods](http://cocoapods.org/), a popular dependency management system for Objective-C projects.
 To download and incorporate the AppodealAds iOS SDK into your project using Cocoapods, add the following line to your project's podfile:
+```objective-c
+pod "AppodealMobileAds"
 
- pod "AppodealMobileAds"
-
- pod "ChartboostSDK",           "~> 5.1.3"
- pod "Google-Mobile-Ads-SDK",   "~> 7.1.0"
- pod "mopub-ios-sdk",           "~> 3.5.0"
- pod "AdColony",                "~> 2.5.1"
- pod "VungleAdvertiserSDK",     "~> 3.0.12"
- pod "UnityAds",                :podspec => 'https://raw.github.com/appodeal/appodeal-ios-  demo/master/Specs/UnityAds.podspec'
- pod "AmazonAds",               :podspec => 'https://raw.github.com/appodeal/appodeal-ios-demo/master/Specs/AmazonAds.podspec'
-
+pod "ChartboostSDK",           "~> 5.1.3"
+pod "Google-Mobile-Ads-SDK",   "~> 7.1.0"
+pod "mopub-ios-sdk",           "~> 3.5.0"
+pod "AdColony",                "~> 2.5.1"
+pod "VungleAdvertiserSDK",     "~> 3.0.12"
+pod "UnityAds",                :podspec => 'https://raw.github.com/appodeal/appodeal-ios-  demo/master/Specs/UnityAds.podspec'
+pod "AmazonAds",               :podspec => 'https://raw.github.com/appodeal/appodeal-ios-demo/master/Specs/AmazonAds.podspec'
+```
 After running `pod install` (if you’re setting up Cocoapods for the first time) or `pod update` (if you’re adding AppodealAds to an existing Cocoapods project), your project will be ready to use the base AppodealAds iOS SDK.
 
 ## AppLovin Integration
