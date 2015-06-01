@@ -27,6 +27,7 @@ Appodeal iOS SDK works on >= iOS 6.0 version and is compatible with both ARC and
 * WebKit
 * libsqlite3.dylib
 * CFNetwork
+* libxml2.2.dylib
 
 You will need the latest developer tools in order to build Appodeal iOS SDK. Old Xcode versions might work, but compatibility will not be explicitly maintained.
 
