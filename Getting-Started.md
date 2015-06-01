@@ -65,7 +65,7 @@ pod "Google-Mobile-Ads-SDK",   "~> 7.1.0"
 pod "mopub-ios-sdk",           "~> 3.5.0"
 pod "AdColony",                "~> 2.5.1"
 pod "VungleAdvertiserSDK",     "~> 3.0.12"
-pod "UnityAds",                :podspec => 'https://raw.github.com/appodeal/appodeal-ios-  demo/master/Specs/UnityAds.podspec'
+pod "UnityAds",                :podspec => 'https://raw.github.com/appodeal/appodeal-ios-demo/master/Specs/UnityAds.podspec'
 pod "AmazonAds",               :podspec => 'https://raw.github.com/appodeal/appodeal-ios-demo/master/Specs/AmazonAds.podspec'
 ```
 After running `pod install` (if you’re setting up Cocoapods for the first time) or `pod update` (if you’re adding AppodealAds to an existing Cocoapods project), your project will be ready to use the base AppodealAds iOS SDK.
