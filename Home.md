@@ -15,7 +15,6 @@ The current version of the SDK is 0.2.1
 ## Integrating the Appodeal SDK
 
 [**Getting Started**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started)
-[**Getting Started Swift**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started-Swift)
 
 * [Interstitial integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration) 
 * [Banner integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration)
