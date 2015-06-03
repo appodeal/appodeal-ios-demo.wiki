@@ -4,7 +4,7 @@ Adding one to your app takes just a few lines of code.
 
 ## Prerequisites
 
-Before integrating interstitial ads in your app, you’ll need to go through the steps in our [Getting Started Guide Swift](https://github.com/appodeal/ios-sdk/wiki/Getting-Started-Swift) to create an account on Appodeal and integrate the SDK into your project.
+Before integrating interstitial ads in your app, you’ll need to go through the steps in our [Getting Started Guide Swift](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started-Swift) to create an account on Appodeal and integrate the SDK into your project.
 
 ## Basic integration
 
