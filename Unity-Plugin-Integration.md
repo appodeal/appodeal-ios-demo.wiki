@@ -65,6 +65,7 @@ Run the project
 2. To build and run on iOS, click **File -> Build Settings**, select the iOS
 platform, then **Switch Platform**, then **Build**. This will export an
 XCode project.
+3. Open Unity-iPhone.xcworkspace (not Unity-iPhone.xcodeproj)
 
 If you encounter any issues, do not hesitate to contact our happy support team
 at [ios@appodeal.com](mailto:ios@appodeal.com).
