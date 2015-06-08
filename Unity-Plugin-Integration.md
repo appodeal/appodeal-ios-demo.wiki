@@ -61,22 +61,13 @@ No pre-build setup required.
 Run the project
 ---------------
 
-If you're running the **AppodealDemo** sample project, you should be able to run
-the project now.
-
-To build and run on iOS, click **File -> Build Settings**, select the iOS
+1. In command line: `$ sudo gem install cocoapods`
+2. To build and run on iOS, click **File -> Build Settings**, select the iOS
 platform, then **Switch Platform**, then **Build**. This will export an
-XCode project. You'll need to do the following before you can run it:
-
-1. From the Xcode project navigator, right-click on the project, and choose
-Add Files To "<Project Name>".
-2. Navigate to and select **AppodealAds folder**.
-3. Set **Enable Modules (C and Objective-C)** to **Yes** in
-**Build Settings**.
+XCode project.
 
 If you encounter any issues, do not hesitate to contact our happy support team
 at [ios@appodeal.com](mailto:ios@appodeal.com).
-
 
 Appodeal Ads Unity API
 ===========================
