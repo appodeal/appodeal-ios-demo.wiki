@@ -62,7 +62,7 @@ pod "AppodealMobileAds"
 
 pod "ChartboostSDK",           "~> 5.1.3"
 pod "Google-Mobile-Ads-SDK",   "~> 7.1.0"
-pod "mopub-ios-sdk",           "~> 3.7.0"
+pod "mopub-ios-sdk",           "~> 3.8.0"
 pod "AdColony",                "~> 2.5.1"
 pod "VungleAdvertiserSDK",     "~> 3.0.12"
 pod "UnityAds",                :podspec => 'https://raw.github.com/appodeal/appodeal-ios-demo/master/Specs/UnityAds.podspec'
