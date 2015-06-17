@@ -19,7 +19,7 @@ Before integrating interstitial ads in your app, you’ll need to go through the
     [super viewDidLoad];
 
      // show full screen banner
-    [Appodeal showInterstitial:self]; // Note: You need to pass active View Controller as parameter.
+    [Appodeal show:self adType:INTERSTITIAL];
 }
 ```
 
@@ -68,24 +68,6 @@ To handle callbacks you need implement `AODInterstitialDelegate` protocol.
      NSLog(@"interstitial from %@ has been closed or dismissed", adName);
 }
 ```
- 
-## Testing mode (optional)
 
-```objective-c
-#import "YourViewController.h"
-#import <AppodealAds/Appodeal.h>
-
-@implementation YourViewController
-
-- (void)viewDidLoad
-{
-    [super viewDidLoad];
-    // set testing mode
-    [Appodeal setTesting:YES]; // Note: Disable before publish on App Store.
-
-    // show full screen banner
-    [Appodeal showInterstitial:self];
-}
-```
 If you encounter any issues, do not hesitate to contact our happy support team
 at [ios@appodeal.com](mailto:ios@appodeal.com).
