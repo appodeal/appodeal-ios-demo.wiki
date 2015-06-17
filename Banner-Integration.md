@@ -35,10 +35,6 @@ To handle callbacks you need implement `AODAdViewDelegate` protocol.
 ```objective-c
 @protocol AODAdBannerDelegate <NSObject>
 
-@required
-
-- (UIViewController *)viewControllerForPresentingModalView;
-
 @optional
 
 - (void)onAdBannerLoaded:(UIView*)bannerView;
