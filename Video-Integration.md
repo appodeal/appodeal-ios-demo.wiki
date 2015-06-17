@@ -19,7 +19,7 @@ Before integrating video ads in your app, you’ll need to go through the steps 
     [super viewDidLoad];
 
      // show full screen banner
-    [Appodeal showVideoAd:self]; // Note: You need to pass active View Controller as parameter.
+    [Appodeal show:self adType:VIDEO];
 }
 ```
 
@@ -72,24 +72,6 @@ To handle callbacks you need implement `AODVideoAdDelegate` protocol.
      NSLog(@"video ad from %@ has been completed and user rewarded %d virtual currency", adName, amount);
 }
 ```
- 
-## Testing mode (optional)
 
-```objective-c
-#import "YourViewController.h"
-#import <AppodealAds/Appodeal.h>
-
-@implementation YourViewController
-
-- (void)viewDidLoad
-{
-    [super viewDidLoad];
-    // set testing mode
-    [Appodeal setTesting:YES]; // Note: Disable before publish on App Store.
-
-    // show full screen banner
-    [Appodeal showVideoAd:self];
-}
-```
 If you encounter any issues, do not hesitate to contact our happy support team
 at [ios@appodeal.com](mailto:ios@appodeal.com).
