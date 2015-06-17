@@ -16,8 +16,6 @@ Before integrating banner ads in your app, you’ll need to go through the steps
 
 @interface YourViewController ()
 
-@property (nonatomic, strong) AODAdView *bannerView;
-
 @end
 
 - (void)viewDidLoad
@@ -25,10 +23,7 @@ Before integrating banner ads in your app, you’ll need to go through the steps
     [super viewDidLoad];
 
     // init ad banner
-    self.bannerView = [[AODAdView alloc] init]; 
-    self.bannerView.rootController = self;
-    [self.bannerView loadAd];
-    [self.view addSubview:self.bannerView];
+    [Appodeal show:self adType:BANNER_BOTTOM];
 }
 ```
 
@@ -38,7 +33,7 @@ Before integrating banner ads in your app, you’ll need to go through the steps
 To handle callbacks you need implement `AODAdViewDelegate` protocol.
 
 ```objective-c
-@protocol AODAdViewDelegate <NSObject>
+@protocol AODAdBannerDelegate <NSObject>
 
 @required
 
@@ -46,11 +41,10 @@ To handle callbacks you need implement `AODAdViewDelegate` protocol.
 
 @optional
 
-- (void)adViewDidLoadAd:(AODAdView *)view;
-- (void)adViewDidFailToLoadAd:(AODAdView *)view;
-- (void)willPresentModalViewForAd:(AODAdView *)view;
-- (void)didDismissModalViewForAd:(AODAdView *)view;
-- (void)willLeaveApplicationFromAd:(AODAdView *)view;
+- (void)onAdBannerLoaded:(UIView*)bannerView;
+- (void)onAdBannerFailedToLoad;
+- (void)onAdBannerShown;
+- (void)onAdBannerClicked;
 
 @end
 ```
@@ -60,7 +54,7 @@ These methods may be implemented in either a separate object like a view control
 #import "YourViewController.h"
 #import <AppodealAds/Appodeal.h>
 
-@interface YourViewController () <AODAdViewDelegate>
+@interface YourViewController () <AODAdBannerDelegate>
 
 @end
 ```
@@ -68,7 +62,7 @@ These methods may be implemented in either a separate object like a view control
 Remember to set the delegate before making the request for an ad:
 
 ```objective-c
-self.bannerView.delegate = self;
+[Appodeal setBannerDelegate:self];
 ```
 
 ## Banner position on the screen (optional)
@@ -77,26 +71,18 @@ By default banner pin at bottom of the screen.
 
 Appodeal Ads supports the following banner positions:
 
-`kAODBannerPortraitTop` - pin ad banner at top with portrait orientation
+`BANNER_BOTTOM` - pin ad banner at bottom
 
-`kAODBannerPortraitBottom` - pin ad banner at bottom with portrait orientation
+`BANNER_TOP` - pin ad banner at top
 
-`kAODBannerLandscapeTop` - pin ad banner at top with landscape orientation
+`BANNER_VIEW` - pin ad banner in custom UIView
 
-`kAODBannerLandscapeBottom` - pin ad banner at bottom with landscape orientation
-
-You can init AODAdView with `- (id)initWithBannerType:(AODBannerType)bannerType;`
+`BANNER_CENTER` - pin ad banner at center
 
 For example:
 ```objective-c
 // pin ad banner at top of the screen
-AODAdView* bannerView = [AODAdView initWithBannerType:kAODBannerPortraitTop];
-```
-
-## Testing mode (optional)
-
-```objective-c
-self.bannerView.testing = YES;
+[Appodeal show:self adType:BANNER_TOP];
 ```
 If you encounter any issues, do not hesitate to contact our happy support team
 at [ios@appodeal.com](mailto:ios@appodeal.com).
