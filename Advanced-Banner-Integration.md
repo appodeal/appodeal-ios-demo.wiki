@@ -16,7 +16,7 @@ In this example, the AODAdView is initialized with a frame that has an origin at
 
 @interface YourTableViewController ()
 
-@property (nonatomic, strong) AODAdView *bannerView;
+@property (nonatomic, strong) UIView *bannerView;
 
 @end
 
@@ -24,11 +24,8 @@ In this example, the AODAdView is initialized with a frame that has an origin at
 {
     [super viewDidLoad];
 
-    // init ad banner
-    self.bannerView = [[AODAdView alloc] init]; 
-    self.bannerView.rootController = self;
-    [self.bannerView loadAd];
-    [self.tableView addSubview:self.bannerView];
+    [Appodeal setBannerDelegate:self];
+    [Appodeal show:self adType:BANNER_VIEW];
 }
 
 ...
@@ -45,5 +42,14 @@ In this example, the AODAdView is initialized with a frame that has an origin at
     UIView *footerView = nil;
     footerView = self.bannerView;
     return footerView;
+}
+
+//////// Banner delegate
+
+- (void)onAdBannerLoaded:(UIView*)bannerView {
+    NSLog(@"banner view loaded");
+    self.bannerView = bannerView;
+    [self.tableView addSubview:self.bannerView];
+    [self.tableView reloadData];
 }
 ```
