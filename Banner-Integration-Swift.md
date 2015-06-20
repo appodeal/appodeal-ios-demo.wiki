@@ -53,7 +53,7 @@ class ViewController: UIViewController, AODAdBannerDelegate {
         NSLog("AdBanner has been shown");
     }
 
-    func onAdBannerClicked {
+    func onAdBannerClicked() {
         NSLog("Will Leave Application From Ad");
     }
 }
