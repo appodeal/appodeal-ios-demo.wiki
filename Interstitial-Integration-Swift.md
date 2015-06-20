@@ -73,7 +73,7 @@ class ViewController: UIViewController, AODInterstitialDelegate {
         Appodeal.setTesting(true); // Note: Disable before publish on App Store.
         
         // show full screen banner
-        Appodeal.showInterstitial(self);
+        Appodeal.show(self, INTERSTITIAL);
     }
     
 }
