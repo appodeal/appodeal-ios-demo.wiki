@@ -16,7 +16,7 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         // show full screen banner
-        Appodeal.showVideoAd(self); // Note: You need to pass active View Controller as parameter.
+        Appodeal.show(self, VIDEO); // Note: You need to pass active View Controller as parameter.
     }
     
 }
@@ -80,7 +80,7 @@ class ViewController: UIViewController {
         Appodeal.setTesting(true); // Note: Disable before publish on App Store.
         
         // show full screen banner
-        Appodeal.showVideoAd(self);
+        Appodeal.show(self, VIDEO);
     }
 }
 ```
