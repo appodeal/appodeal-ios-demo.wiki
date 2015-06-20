@@ -60,5 +60,4 @@ You can also add Appodeal iOS SDK as a static library to your project or workspa
 
   Open up your newly created bridging header and add the following line:
 
-  \#import \<AppodealAds/AODAdView.h>  
 \#import \<AppodealAds/Appodeal.h>
