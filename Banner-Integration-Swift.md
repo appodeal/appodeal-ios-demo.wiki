@@ -18,9 +18,7 @@ class ViewController: UIViewController {
         super.viewDidLoad()
         
         // init ad banner
-        self.bannerView.rootController = self;
-        self.bannerView.loadAd();
-        self.view.addSubview(self.bannerView);
+        Appodeal.show(self, BANNER)
     }
 }
 ```
@@ -33,38 +31,29 @@ To handle callbacks you need implement `AODAdViewDelegate` protocol.
 ```swift
 import UIKit
 
-class ViewController: UIViewController, AODAdViewDelegate {
-    var bannerView: AODAdView  =   AODAdView()
+class ViewController: UIViewController, AODAdBannerDelegate {
     
     override func viewDidLoad() {
         super.viewDidLoad()
         //Remember to set the delegate before making the request for an ad
-        self.bannerView.delegate = self;
+        Appodeal.setBannerDelegate(self)
     }
     
-    //MARK: - AODAdViewDelegate
+    //MARK: - AODAdBannerDelegate
     
-    func viewControllerForPresentingModalView() -> UIViewController! {
-        return self;
-    }
-    
-    func adViewDidLoadAd(view: AODAdView!) {
+    func onAdBannerLoaded(bannerView: UIView!) {
         NSLog("AdBanner did load");
     }
     
-    func adViewDidFailToLoadAd(view: AODAdView!) {
+    func onAdBannerFailedToLoad() {
         NSLog("AdBanner did failed to load");
     }
     
-    func willPresentModalViewForAd(view: AODAdView!) {
+    func onAdBannerShown() {
         NSLog("AdBanner has been shown");
     }
-    
-    func didDismissModalViewForAd(view: AODAdView!) {
-        NSLog("Did Dismiss Modal View For Ad");
-    }
-    
-    func willLeaveApplicationFromAd(view: AODAdView!) {
+
+    func onAdBannerClicked {
         NSLog("Will Leave Application From Ad");
     }
 }
@@ -75,18 +64,18 @@ By default banner pin at bottom of the screen.
 
 Appodeal Ads supports the following banner positions:
 
-`kAODBannerPortraitTop` - pin ad banner at top with portrait orientation
+`BANNER_BOTTOM` - pin ad banner at bottom
 
-`kAODBannerPortraitBottom` - pin ad banner at bottom with portrait orientation
+`BANNER_TOP` - pin ad banner at top
 
-`kAODBannerLandscapeTop` - pin ad banner at top with landscape orientation
+`BANNER_VIEW` - pin ad banner in custom UIView
 
-`kAODBannerLandscapeBottom` - pin ad banner at bottom with landscape orientation
+`BANNER_CENTER` - pin ad banner at center
 
 For example:
 ```swift
 // pin ad banner at top of the screen
-var bannerView: AODAdView  =   AODAdView(bannerType: kAODBannerPortraitTop)
+Appodeal.show(self, BANNER_TOP)
 ```
 
 ## Testing mode (optional)
