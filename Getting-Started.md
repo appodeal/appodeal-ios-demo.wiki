@@ -61,7 +61,7 @@ To download and incorporate the AppodealAds iOS SDK into your project using Coco
 pod "AppodealMobileAds"
 
 pod "ChartboostSDK",           "~> 5.1.3"
-pod "Google-Mobile-Ads-SDK",   "~> 7.1.0"
+pod "Google-Mobile-Ads-SDK",   "~> 7.3.1"
 pod "mopub-ios-sdk",           "~> 3.8.0"
 pod "AdColony",                "~> 2.5.1"
 pod "VungleAdvertiserSDK",     "~> 3.0.12"
