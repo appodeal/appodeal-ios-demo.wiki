@@ -8,9 +8,9 @@ Sign up for an account at [http://appodeal.com/](http://appodeal.com/).
 
 The Appodeal SDK is distributed as static library.
 
-- **[Appodeal SDK.zip](https://s3-us-west-1.amazonaws.com/appodeal-ios/0.3.3/Appodeal-iOS-SDK.zip)**
+- **[Appodeal SDK.zip](https://s3-us-west-1.amazonaws.com/appodeal-ios/0.3.4/AppodealAds.zip)**
 
-The current version of the SDK is 0.3.3
+The current version of the SDK is 0.3.4
 
 ## Integrating the Appodeal SDK
 
