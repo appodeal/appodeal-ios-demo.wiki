@@ -12,7 +12,6 @@ Before integrating banner ads in your app, you’ll need to go through the steps
 import UIKit
 
 class ViewController: UIViewController {
-    var bannerView: AODAdView  =   AODAdView()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -51,10 +50,6 @@ class ViewController: UIViewController, AODAdBannerDelegate {
     
     func onAdBannerShown() {
         NSLog("AdBanner has been shown");
-    }
-
-    func onAdBannerClicked() {
-        NSLog("Will Leave Application From Ad");
     }
 }
 ```
