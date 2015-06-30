@@ -17,8 +17,8 @@ There are two ways to add the AppodealAds SDK to your Xcode project:
 ## Using CocoaPods
 >CocoaPods manages library dependencies for your Xcode projects and is the recommended approach for deploying the AppodealAds SDK. If you don't have CocoaPods installed on your machine, see the CocoaPods [installation guide](http://guides.cocoapods.org/using/getting-started.html).
 
-Create the Podfile
-------------
+### Create the Podfile
+
 The AppodealAds iOS SDK is available through [Cocoapods](http://cocoapods.org/), a popular dependency management system for Objective-C projects.
 To download and incorporate the AppodealAds iOS SDK into your project using Cocoapods, add the following line to your project's podfile:
 ```objective-c
