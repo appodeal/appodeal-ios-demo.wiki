@@ -11,8 +11,8 @@ Requirements
 Adding the SDK to your Xcode project
 ------------
 There are two ways to add the AppodealAds SDK to your Xcode project:
-* Recommended:[using CocoaPods](http://guides.cocoapods.org/using/getting-started.html)
-* [Manually](http://guides.cocoapods.org/using/getting-started.html), using the SDK download
+* [Using CocoaPods](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started#using-cocoapods) (Recommended)
+* [Manually](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started#manually-using-the-sdk-download), using the SDK download
 
 ## Using CocoaPods
 >CocoaPods manages library dependencies for your Xcode projects and is the recommended approach for deploying the AppodealAds SDK. If you don't have CocoaPods installed on your machine, see the CocoaPods [installation guide](http://guides.cocoapods.org/using/getting-started.html).
