@@ -48,8 +48,6 @@ Project Settings -> Info, click on one of the rows of Custom iOS Properties and 
 
 ### Download SDK
 
-You can also add Appodeal iOS SDK as a static library to your project or workspace. 
-
 1. Download the [latest ios sdk version](https://github.com/appodeal/appodeal-ios-demo/wiki) and extract Appodeal iOS SDK.
 2. Open your project in Xcode, then drag and drop `AppodealAds` folder onto your project or workspace (use the "Product Navigator view") and choose "Copy items into destination group's folder and click Finish".  
 
