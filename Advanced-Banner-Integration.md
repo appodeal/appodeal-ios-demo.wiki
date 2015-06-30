@@ -6,7 +6,7 @@ Perfecting the look of your application is challenging, and incorporating ads in
 
 ### Solution
 
-In this example, the AODAdView is initialized with a frame that has an origin at the bottom of the screen.
+In this example, the UIView is initialized with a frame that has an origin at the bottom of the screen.
 
 ```objective-c
 #import "YourTableViewController.h"
@@ -51,5 +51,62 @@ In this example, the AODAdView is initialized with a frame that has an origin at
     self.bannerView = bannerView;
     [self.tableView addSubview:self.bannerView];
     [self.tableView reloadData];
+}
+```
+
+## Incorporating into a CollectionView
+
+### Solution
+
+In this example, the UIView is initialized with a frame that has an origin at the bottom of the screen.
+
+```objective-c
+#import "YourCollectionViewController.h"
+#import <AppodealAds/Appodeal.h>
+
+@implementation YourCollectionViewController
+
+@interface YourCollectionViewController ()
+
+@property (nonatomic, strong) UIView *bannerView;
+@property (nonatomic) BOOL isResizeCollection;
+
+@end
+
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+
+    [Appodeal setBannerDelegate:self];
+    [Appodeal show:self adType:BANNER_VIEW];
+}
+
+...
+
+-(void)resizeCollection
+{
+    CGRect collFrame = collectionView_.frame;
+    collFrame.size.height = collFrame.size.height -
+    self.bannerView.frame.size.height;
+    
+    collectionView_.frame = collFrame;
+    self.isResizeCollection = YES;
+}
+
+//////// Banner delegate
+
+- (void)onAdBannerLoaded:(UIView*)bannerView {
+    NSLog(@"banner view loaded");
+    self.bannerView = bannerView;
+    [self.view addSubview:self.bannerView];
+    if (!self.isResizeCollection)
+        [self resizeCollection];
+    
+    bannerView.frame = CGRectMake(0.0,
+                                  self.view.frame.size.height -
+                                  bannerView.frame.size.height,
+                                  bannerView.frame.size.width,
+                                  bannerView.frame.size.height);
+    [self.collectionView reloadData];
 }
 ```
