@@ -60,11 +60,11 @@ To download and incorporate the AppodealAds iOS SDK into your project using Coco
 ```objective-c
 pod "AppodealMobileAds"
 
-pod "ChartboostSDK",           "~> 5.1.3"
+pod "ChartboostSDK",           "~> 5.3.0"
 pod "Google-Mobile-Ads-SDK",   "~> 7.3.1"
-pod "mopub-ios-sdk",           "~> 3.8.0"
 pod "AdColony",                "~> 2.5.1"
-pod "VungleAdvertiserSDK",     "~> 3.0.12"
+pod "VungleAdvertiserSDK",     "~> 3.0.13"
+pod "mopub-ios-sdk",           :podspec => 'https://raw.github.com/appodeal/appodeal-ios-demo/master/Specs/Mopub.podspec'
 pod "UnityAds",                :podspec => 'https://raw.github.com/appodeal/appodeal-ios-demo/master/Specs/UnityAds.podspec'
 pod "AmazonAds",               :podspec => 'https://raw.github.com/appodeal/appodeal-ios-demo/master/Specs/AmazonAds.podspec'
 pod "AerServ",                 :podspec => 'https://raw.github.com/appodeal/appodeal-ios-demo/master/Specs/AerServ.podspec'
