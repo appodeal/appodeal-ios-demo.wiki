@@ -98,14 +98,17 @@ Once the files are selected scroll down and double click on the last file. You s
 ## SDK Initialization
 
 Import `<AppodealAds/Appodeal.h>` in `AppDelegate.m` and start sdk initialization with one of these methods:
-`[Appodeal initWithAppId:@"APPODEAL_APP_KEY"]` - initialized banner, interstitial and video
-`[Appodeal initWithAppId:@"APPODEAL_APP_KEY" autoCache:(BOOL)autoCache]`
-`[Appodeal initWithAppId:@"APPODEAL_APP_KEY" adTypes:(AODAppodealAdType)adTypes]`
-`[Appodeal initWithAppId:@"APPODEAL_APP_KEY" adTypes:(AODAppodealAdType)adTypes autoCache:(BOOL)autoCache]`
+* `[Appodeal initWithAppId:@"APPODEAL_APP_KEY"]` - initialized banner, interstitial and video
+* `[Appodeal initWithAppId:@"APPODEAL_APP_KEY" autoCache:(BOOL)autoCache]`
+* `[Appodeal initWithAppId:@"APPODEAL_APP_KEY" adTypes:(AODAppodealAdType)adTypes]`
+* `[Appodeal initWithAppId:@"APPODEAL_APP_KEY" adTypes:(AODAppodealAdType)adTypes autoCache:(BOOL)autoCache]`
+
+in `didFinishLaunchingWithOptions` method
 >adTypes set Ad types (ex. INTERSTITIAL, VIDEO, BANNER)
     ALL and ANY - combination of all currently supported and future ad types
     Ad types can be combined using "|" operator. For example INTERSTITIAL | VIDEO
-in `didFinishLaunchingWithOptions` method
+
+
 
 ```objective-c
 #import "AppDelegate.h"
