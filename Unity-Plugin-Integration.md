@@ -29,7 +29,7 @@ Requirements
 
 Downloads
 ----------
-Please check out our [AppodealAdsPlugin.unitypackage](http://dl.dropbox.com/s/zg1no6xfiv42lw8/AppodealAdsPlugin.unitypackage)
+Please check out our [AppodealAds Unity Plugin](http://www.appodeal.com/sdk)
 
 Integrate the Plugin into your Game
 -----------------------------------
