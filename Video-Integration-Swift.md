@@ -16,7 +16,7 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         // show full screen banner
-        Appodeal.show(self, VIDEO); // Note: You need to pass active View Controller as parameter.
+        Appodeal.show(self, adType: AODAppodealAdType.VIDEO) // Note: You need to pass active View Controller as parameter.
     }
     
 }
