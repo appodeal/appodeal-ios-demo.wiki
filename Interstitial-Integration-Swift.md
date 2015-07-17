@@ -15,7 +15,7 @@ class ViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        Appodeal.show(self, INTERSTITIAL);
+        Appodeal.show(self, adType: AODAppodealAdType.INTERSTITIAL)
     }
     
 }
