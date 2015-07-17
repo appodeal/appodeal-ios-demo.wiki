@@ -70,7 +70,7 @@ Appodeal Ads supports the following banner positions:
 For example:
 ```swift
 // pin ad banner at top of the screen
-Appodeal.show(self, BANNER_TOP)
+Appodeal.show(self, adType: AODAppodealAdType.BANNER_TOP)
 ```
 
 ## Testing mode (optional)
