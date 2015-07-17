@@ -17,7 +17,7 @@ class ViewController: UIViewController {
         super.viewDidLoad()
         
         // init ad banner
-        Appodeal.show(self, BANNER)
+        Appodeal.show(self, adType: AODAppodealAdType.BANNER)
     }
 }
 ```
