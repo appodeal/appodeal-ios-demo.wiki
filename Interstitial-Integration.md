@@ -19,20 +19,20 @@ Before integrating interstitial ads in your app, you’ll need to go through the
     [super viewDidLoad];
 
      // show full screen banner
-    [Appodeal show:self adType:INTERSTITIAL];
+    [Appodeal showAd:AppodealShowStyleInterstitial rootViewController:self];
 }
 ```
 
 ## Delegate callbacks (optional)
 
-`AODInterstitialDelegate` includes a variety of optional callbacks that you can use to be notified of events, e.g. when an interstitial has successfully loaded, or when an interstitial is about to appear.
+`AppodealInterstitialDelegate` includes a variety of optional callbacks that you can use to be notified of events, e.g. when an interstitial has successfully loaded, or when an interstitial is about to appear.
 To handle callbacks you need implement `AODInterstitialDelegate` protocol.
 
 ```objective-c
 #import "YourViewController.h"
-#import <AppodealAds/Appodeal.h>
+#import <Appodeal/Appodeal.h>
 
-@interface YourViewController () <AODInterstitialDelegate>
+@interface YourViewController () <AppodealInterstitialDelegate>
 
 @end
 
@@ -46,26 +46,24 @@ To handle callbacks you need implement `AODInterstitialDelegate` protocol.
     [Appodeal setInterstitialDelegate:self];
 }
 
-#pragma mark - <AODInterstitialDelegate>
-
-- (void)onInterstitialAdLoaded:(NSString*)adName isPrecache:(BOOL)isPrecache {
-     NSLog(@"interstitial from %@ did load", adName);
+- (void)interstitialDidLoadAd {
+     NSLog(@"interstitial did load");
 }
 
-- (void)onInterstitialAdFailedToLoad:(NSString*)adName {
-     NSLog(@"interstitial from %@ failed to load", adName);
+- (void)interstitialDidFailToLoadAd {
+     NSLog(@"interstitial failed to load");
 }
 
-- (void)onInterstitialAdShown:(NSString*)adName {
-     NSLog(@"interstitial from %@ failed to load", adName);
+- (void)interstitialWillPresent {
+     NSLog(@"interstitial will be shown");
 }
 
-- (void)onInterstitialAdClicked:(NSString*)adName {
-     NSLog(@"interstitial from %@ has been clicked", adName);
+- (void)interstitialDidClick {
+     NSLog(@"interstitial has been clicked");
 }
 
-- (void)onInterstitialAdClosed:(NSString*)adName {
-     NSLog(@"interstitial from %@ has been closed or dismissed", adName);
+- (void)interstitialDidDismiss {
+     NSLog(@"interstitial has been closed or dismissed";
 }
 ```
 
