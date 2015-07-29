@@ -15,18 +15,19 @@ There are two ways to add the AppodealAds SDK to your Xcode project:
 * [Manually](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started#manually-using-the-sdk-download), using the SDK download
 
 ## Using CocoaPods
->CocoaPods manages library dependencies for your Xcode projects and is the recommended approach for deploying the AppodealAds SDK. If you don't have CocoaPods installed on your machine, see the CocoaPods [installation guide](http://guides.cocoapods.org/using/getting-started.html).
+>CocoaPods manages library dependencies for your Xcode projects and is the recommended approach for deploying the Appodeal SDK. If you don't have CocoaPods installed on your machine, see the CocoaPods [installation guide](http://guides.cocoapods.org/using/getting-started.html).
 
 ### Create the Podfile
 
-The AppodealAds iOS SDK is available through [Cocoapods](http://cocoapods.org/), a popular dependency management system for Objective-C projects.
-To download and incorporate the AppodealAds iOS SDK into your project using Cocoapods, add the following line to your project's podfile:
+The Appodeal iOS SDK is available through [Cocoapods](http://cocoapods.org/), a popular dependency management system for Objective-C projects.
+To download and incorporate the Appodeal iOS SDK into your project using Cocoapods, add the following line to your project's Podfile:
 ```objective-c
 source 'git@github.com:CocoaPods/Specs.git'
 source 'git@github.com:appodeal/CocoaPods.git'
+
 pod 'Appodeal', '~> 0.4.0’
 ```
-After running `pod install` (if you’re setting up Cocoapods for the first time) or `pod update` (if you’re adding AppodealAds to an existing Cocoapods project), your project will be ready to use the base AppodealAds iOS SDK.
+After running `pod install` (if you’re setting up Cocoapods for the first time) or `pod update` (if you’re adding Appodeal to an existing Cocoapods project), your project will be ready to use the base Appodeal iOS SDK.
 
 >Note: To update to the latest SDK, run `pod update` from the terminal, in the same directory as the Podfile. This command automatically pulls in the latest pods and references them in your app.
 
@@ -35,13 +36,13 @@ After running `pod install` (if you’re setting up Cocoapods for the first time
 ### Download SDK
 
 1. Download the [latest ios sdk version](https://github.com/appodeal/appodeal-ios-demo/wiki) and extract Appodeal iOS SDK.
-2. Open your project in Xcode, then drag and drop `Appodeal.framework` folder onto your project or workspace (use the "Product Navigator view") and choose "Copy items into destination group's folder and click Finish".  
+2. Open your project in Xcode, then drag and drop `AppodealAds` folder onto your project or workspace (use the "Product Navigator view") and choose "Copy items into destination group's folder and click Finish".  
 
 ![](http://dl.dropbox.com/s/8z80aridd4gqxub/Screen%20Shot%202015-04-23%20at%204.30.58%20PM.png)
 
 ### Add other frameworks that the SDK requires
 
-Appodeal iOS SDK works on >= iOS 6.0 version and is compatible with both ARC and non-ARC projects. It depends (Project Settings -> Build Phases -> Link Binary With Libraries) on the following Apple frameworks:
+Appodeal iOS SDK works on >= iOS 7.0 version and is compatible with both ARC and non-ARC projects. It depends (Project Settings -> Build Phases -> Link Binary With Libraries) on the following Apple frameworks:
 
 * AdSupport
 * AVFoundation
@@ -83,29 +84,29 @@ Once the files are selected scroll down and double click on the last file. You s
 
 ## SDK Initialization
 
-Import `<AppodealAds/Appodeal.h>` in `AppDelegate.m` and start sdk initialization with one of these methods:
-* `[Appodeal initWithAppId:@"APPODEAL_APP_KEY"]` - initialized banner, interstitial and video
-* `[Appodeal initWithAppId:@"APPODEAL_APP_KEY" autoCache:(BOOL)autoCache]`
-* `[Appodeal initWithAppId:@"APPODEAL_APP_KEY" adTypes:(AODAppodealAdType)adTypes]`
-* `[Appodeal initWithAppId:@"APPODEAL_APP_KEY" adTypes:(AODAppodealAdType)adTypes autoCache:(BOOL)autoCache]`
+Import `<Appodeal/Appodeal.h>` in `AppDelegate.m` and start sdk initialization with one of these methods:
+* `[Appodeal initializeWithApiKey:@"APPODEAL_APP_KEY"]` - initialized banner, interstitial and video
+* `[Appodeal initializeWithApiKey:@"APPODEAL_APP_KEY" autocache:(BOOL)autocache]`
+* `[Appodeal initializeWithApiKey:@"APPODEAL_APP_KEY" types:(AppodealAdType)types]`
+* `[Appodeal initializeWithApiKey:@"APPODEAL_APP_KEY" adTypes:(AppodealAdType)types autocache:(BOOL)autocache]`
 
 in `didFinishLaunchingWithOptions` method
->adTypes set Ad types (ex. INTERSTITIAL, VIDEO, BANNER)
+>types set Ad types (ex. `AppodealAdTypeInterstitial`, `AppodealAdTypeVideo`, `AppodealAdTypeBanner`)
     ALL and ANY - combination of all currently supported and future ad types
-    Ad types can be combined using "|" operator. For example INTERSTITIAL | VIDEO
+    Ad types can be combined using "|" operator. For example `AppodealAdTypeInterstitial | AppodealAdTypeVideo`
 
 
 
 ```objective-c
 #import "AppDelegate.h"
-#import <AppodealAds/Appodeal.h>
+#import <Appodeal/Appodeal.h>
 
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
     // Appodeal SDK Initialization
-    [Appodeal initWithAppId:@"APPODEAL_APP_KEY"];
+    [Appodeal initializeWithApiKey:@"APPODEAL_APP_KEY"];
     return YES;
 }
 
