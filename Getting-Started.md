@@ -22,16 +22,9 @@ There are two ways to add the AppodealAds SDK to your Xcode project:
 The AppodealAds iOS SDK is available through [Cocoapods](http://cocoapods.org/), a popular dependency management system for Objective-C projects.
 To download and incorporate the AppodealAds iOS SDK into your project using Cocoapods, add the following line to your project's podfile:
 ```objective-c
-pod "AppodealMobileAds"
-
-pod "ChartboostSDK",           "~> 5.3.0"
-pod "Google-Mobile-Ads-SDK",   "~> 7.3.1"
-pod "AdColony",                "~> 2.5.1"
-pod "VungleAdvertiserSDK",     "~> 3.0.13"
-pod "mopub-ios-sdk",           :podspec => 'https://raw.github.com/appodeal/appodeal-ios-demo/master/Specs/Mopub.podspec'
-pod "UnityAds",                :podspec => 'https://raw.github.com/appodeal/appodeal-ios-demo/master/Specs/UnityAds.podspec'
-pod "AmazonAds",               :podspec => 'https://raw.github.com/appodeal/appodeal-ios-demo/master/Specs/AmazonAds.podspec'
-pod "AerServ",                 :podspec => 'https://raw.github.com/appodeal/appodeal-ios-demo/master/Specs/AerServ.podspec'
+source 'git@github.com:CocoaPods/Specs.git'
+source 'git@github.com:appodeal/CocoaPods.git'
+pod 'Appodeal', '~> 0.4.0’
 ```
 After running `pod install` (if you’re setting up Cocoapods for the first time) or `pod update` (if you’re adding AppodealAds to an existing Cocoapods project), your project will be ready to use the base AppodealAds iOS SDK.
 
