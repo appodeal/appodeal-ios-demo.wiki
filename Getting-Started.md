@@ -30,13 +30,6 @@ After running `pod install` (if you’re setting up Cocoapods for the first time
 
 >Note: To update to the latest SDK, run `pod update` from the terminal, in the same directory as the Podfile. This command automatically pulls in the latest pods and references them in your app.
 
-## AppLovin Integration
-Add Your AppLovin SDK Key.
-
-Project Settings -> Info, click on one of the rows of Custom iOS Properties and click the + to add a new row. The key of the new row key should be AppLovinSdkKey and the value: "TA7nlRNu4oiZ7PWQ-ip1L4dWvS3ZNwkw5rhqG3hLrOvypQMo79pTER_7u3hF-PA3EstUvZrlykgm82TGCMlQok"
-
-![](http://dl.dropbox.com/s/rib8pdximcag6r0/Screen%20Shot%202015-04-23%20at%204.40.23%20PM.png)
-
 ## Manually, using the SDK download
 
 ### Download SDK
