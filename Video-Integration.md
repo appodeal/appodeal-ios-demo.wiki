@@ -46,8 +46,6 @@ To handle callbacks you need implement `AppodealVideoDelegate` protocol.
     [Appodeal setVideoDelegate:self];
 }
 
-#pragma mark - <AODVideoAdDelegate>
-
 - (void)videoDidLoadAd {
      NSLog(@"video ad did load");
 }
