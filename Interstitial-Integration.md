@@ -26,7 +26,7 @@ Before integrating interstitial ads in your app, you’ll need to go through the
 ## Delegate callbacks (optional)
 
 `AppodealInterstitialDelegate` includes a variety of optional callbacks that you can use to be notified of events, e.g. when an interstitial has successfully loaded, or when an interstitial is about to appear.
-To handle callbacks you need implement `AODInterstitialDelegate` protocol.
+To handle callbacks you need implement `AppodealInterstitialDelegate ` protocol.
 
 ```objective-c
 #import "YourViewController.h"
