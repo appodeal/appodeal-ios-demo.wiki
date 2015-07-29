@@ -10,7 +10,7 @@ Before integrating interstitial ads in your app, you’ll need to go through the
 
 ```objective-c
 #import "YourViewController.h"
-#import <AppodealAds/Appodeal.h>
+#import <Appodeal/Appodeal.h>
 
 @implementation YourViewController
 
