@@ -5,7 +5,7 @@ provides the functionality for showing interstitials, banner and video ads.
 Requirements
 ------------
 * Xcode 5.1 or higher
-* Deployment target of 6.0 or higher
+* Deployment target of 7.0 or higher
 * [Install CocoaPods](http://guides.cocoapods.org/using/getting-started.html) to simplify dependency management
 
 Adding the SDK to your Xcode project
