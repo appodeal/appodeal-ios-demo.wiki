@@ -10,7 +10,7 @@ Before integrating video ads in your app, you’ll need to go through the steps 
 
 ```objective-c
 #import "YourViewController.h"
-#import <AppodealAds/Appodeal.h>
+#import <Appodeal/Appodeal.h>
 
 @implementation YourViewController
 
@@ -19,20 +19,20 @@ Before integrating video ads in your app, you’ll need to go through the steps 
     [super viewDidLoad];
 
      // show full screen banner
-    [Appodeal show:self adType:VIDEO];
+    [Appodeal showAd:AppodealShowStyleVideo rootViewController:self];
 }
 ```
 
 ## Delegate callbacks (optional)
 
-`AODVideoAdDelegate` includes a variety of optional callbacks that you can use to be notified of events, e.g. when an video ad has successfully loaded, or when an video ad did complete then you can reward user virtual currency.
-To handle callbacks you need implement `AODVideoAdDelegate` protocol.
+`AppodealVideoDelegate` includes a variety of optional callbacks that you can use to be notified of events, e.g. when an video ad has successfully loaded, or when an video ad did complete then you can reward user virtual currency.
+To handle callbacks you need implement `AppodealVideoDelegate` protocol.
 
 ```objective-c
 #import "YourViewController.h"
-#import <AppodealAds/Appodeal.h>
+#import <Appodeal/Appodeal.h>
 
-@interface YourViewController () <AODVideoAdDelegate>
+@interface YourViewController () <AppodealVideoDelegate>
 
 @end
 
@@ -43,33 +43,29 @@ To handle callbacks you need implement `AODVideoAdDelegate` protocol.
     [super viewDidLoad];
 
      // set delegate
-    [Appodeal setVideoAdDelegate:self];
+    [Appodeal setVideoDelegate:self];
 }
 
 #pragma mark - <AODVideoAdDelegate>
 
-- (void)onVideoAdDidLoad:(NSString*)adName {
-     NSLog(@"video ad from %@ did load", adName);
+- (void)videoDidLoadAd {
+     NSLog(@"video ad did load");
 }
 
-- (void)onVideoAdDidFailToLoad:(NSString*)adName {
-     NSLog(@"video ad from %@ failed to load", adName);
+- (void)videoDidFailToLoadAd {
+     NSLog(@"video ad failed to load");
 }
 
-- (void)onVideoAdDidAppear:(NSString*)adName {
-     NSLog(@"video ad from %@ failed to load", adName);
+- (void)videoDidPresent {
+     NSLog(@"video ad did present");
 }
 
-- (void)onVideoAdDidReceiveTapEvent:(NSString*)adName {
-     NSLog(@"video ad from %@ has been clicked", adName);
+- (void)videoWillDismiss {
+     NSLog(@"video ad has been closed or dismissed");
 }
 
-- (void)onVideoAdDidDisappear:(NSString*)adName {
-     NSLog(@"video ad from %@ has been closed or dismissed", adName);
-}
-
-- (void)onVideoAdShouldRewardUser:(NSString*)adName reward:(int)amount {
-     NSLog(@"video ad from %@ has been completed and user rewarded %d virtual currency", adName, amount);
+- (void)videoDidFinish {
+     NSLog(@"video ad has been finished and user should be rewarded");
 }
 ```
 
