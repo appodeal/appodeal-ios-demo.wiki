@@ -63,7 +63,7 @@ To handle callbacks you need implement `AppodealInterstitialDelegate ` protocol.
 }
 
 - (void)interstitialDidDismiss {
-     NSLog(@"interstitial has been closed or dismissed";
+     NSLog(@"interstitial has been closed or dismissed");
 }
 ```
 
