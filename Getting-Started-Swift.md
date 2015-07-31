@@ -61,3 +61,37 @@ You can also add Appodeal iOS SDK as a static library to your project or workspa
   Open up your newly created bridging header and add the following line:
 
 \#import \<AppodealAds/Appodeal.h>
+
+## SDK Initialization
+
+In `AppDelegate.swift` start sdk initialization with one of these methods:
+* `Appodeal.initializeWithApiKey("APPODEAL_APP_KEY")` - initialized banner, interstitial and video
+* `Appodeal.initializeWithApiKey("APPODEAL_APP_KEY", autocache: (BOOL)autocache)`
+* `Appodeal.initializeWithApiKey("APPODEAL_APP_KEY", types: (AppodealAdType)types)`
+* `Appodeal.initializeWithApiKey("APPODEAL_APP_KEY", types: (AppodealAdType)types, autocache: (BOOL)autocache)`
+
+in `didFinishLaunchingWithOptions` method
+>types set Ad types (ex. `AppodealAdTypeInterstitial`, `AppodealAdTypeVideo`, `AppodealAdTypeBanner`)
+    ALL and ANY - combination of all currently supported and future ad types
+    Ad types can be combined using "|" operator. For example `AppodealAdTypeInterstitial | AppodealAdTypeVideo`
+
+
+
+```swift
+
+import UIKit
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    var window: UIWindow?
+
+    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
+        Appodeal.initializeWithApiKey("APPODEAL_APP_KEY")
+        return true
+    }
+
+}
+
+@end
+```
