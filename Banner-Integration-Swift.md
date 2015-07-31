@@ -17,7 +17,7 @@ class ViewController: UIViewController {
         super.viewDidLoad()
         
         // init ad banner
-        Appodeal.show(self, adType: AODAppodealAdType.BANNER)
+        Appodeal.showAd(AppodealShowStyle.BannerTop, rootViewController: self)
     }
 }
 ```
@@ -30,7 +30,7 @@ To handle callbacks you need implement `AODAdViewDelegate` protocol.
 ```swift
 import UIKit
 
-class ViewController: UIViewController, AODAdBannerDelegate {
+class ViewController: UIViewController, AppodealBannerDelegate {
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -38,45 +38,36 @@ class ViewController: UIViewController, AODAdBannerDelegate {
         Appodeal.setBannerDelegate(self)
     }
     
-    //MARK: - AODAdBannerDelegate
+    //MARK: - AppodealBannerDelegate
     
-    func onAdBannerLoaded(bannerView: UIView!) {
-        NSLog("AdBanner did load");
+    func bannerDidLoadAd() {
+        
     }
     
-    func onAdBannerFailedToLoad() {
-        NSLog("AdBanner did failed to load");
+    func bannerDidFailToLoadAd() {
+        
     }
-    
-    func onAdBannerShown() {
-        NSLog("AdBanner has been shown");
+
+    func bannerDidClick() {
+        
     }
 }
 ```
 ## Banner position on the screen (optional)
 
-By default banner pin at bottom of the screen.
-
 Appodeal Ads supports the following banner positions:
 
-`BANNER_BOTTOM` - pin ad banner at bottom
+`BannerBottom` - pin ad banner at bottom
 
-`BANNER_TOP` - pin ad banner at top
+`BannerTop` - pin ad banner at top
 
-`BANNER_VIEW` - pin ad banner in custom UIView
-
-`BANNER_CENTER` - pin ad banner at center
+`BannerCenter` - pin ad banner at center
 
 For example:
 ```swift
-// pin ad banner at top of the screen
-Appodeal.show(self, adType: AODAppodealAdType.BANNER_TOP)
-```
+// pin ad banner at center of the screen
+Appodeal.showAd(AppodealShowStyle.BannerCenter, rootViewController: self)
 
-## Testing mode (optional)
-
-```swift
-self.bannerView.testing = true;
 ```
 If you encounter any issues, do not hesitate to contact our happy support team
 at [ios@appodeal.com](mailto:ios@appodeal.com).
