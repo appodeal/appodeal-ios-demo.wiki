@@ -23,8 +23,8 @@ class ViewController: UIViewController {
 
 ## Delegate callbacks (optional)
 
-`AODInterstitialDelegate` includes a variety of optional callbacks that you can use to be notified of events, e.g. when an interstitial has successfully loaded, or when an interstitial is about to appear.
-To handle callbacks you need implement `AODInterstitialDelegate` protocol.
+`AppodealInterstitialDelegate` includes a variety of optional callbacks that you can use to be notified of events, e.g. when an interstitial has successfully loaded, or when an interstitial is about to appear.
+To handle callbacks you need implement `AppodealInterstitialDelegate` protocol.
 
 ```swift
 import UIKit
