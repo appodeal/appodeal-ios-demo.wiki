@@ -15,7 +15,7 @@ class ViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        Appodeal.show(self, adType: AODAppodealAdType.INTERSTITIAL)
+        Appodeal.showAd(AppodealShowStyle.Interstitial, rootViewController: self)
     }
     
 }
@@ -29,54 +29,36 @@ To handle callbacks you need implement `AODInterstitialDelegate` protocol.
 ```swift
 import UIKit
 
-class ViewController: UIViewController, AODInterstitialDelegate {
+class ViewController: UIViewController, AppodealInterstitialDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
-        Appodeal.setInterstitialDelegate(self);
+        Appodeal.setInterstitialDelegate(self)
     }
     
-    //MARK: - AODInterstitialDelegate
+    //MARK: - AppodealInterstitialDelegate
     
-    func onInterstitialAdLoaded(adName: String!, isPrecache: Bool) {
-        NSLog("interstitial from %@ did load", adName);
-    }
-    
-    func onInterstitialAdFailedToLoad(adName: String!) {
-        NSLog("interstitial from %@ failed to load", adName);
-    }
-    
-    func onInterstitialAdShown(adName: String!) {
-        NSLog("interstitial from %@ failed to load", adName);
-    }
-    
-    func onInterstitialAdClicked(adName: String!) {
-        NSLog("interstitial from %@ has been clicked", adName);
-    }
-    
-    func onInterstitialAdClosed(adName: String!) {
-        NSLog("interstitial from %@ has been closed or dismissed", adName);
-    }
-}
-```
- 
-## Testing mode (optional)
-
-```swift
-import UIKit
-
-class ViewController: UIViewController, AODInterstitialDelegate {
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
+    func interstitialDidLoadAd() {
         
-        // set testing mode
-        Appodeal.setTesting(true); // Note: Disable before publish on App Store.
-        
-        // show full screen banner
-        Appodeal.show(self, INTERSTITIAL);
     }
     
+    func interstitialDidFailToLoadAd() {
+        
+    }
+
+    func interstitialWillPresent() {
+        
+    }
+
+    func interstitialDidDismiss() {
+        
+    }
+
+    func interstitialDidClick() {
+        
+    }
+
 }
+
 ```
 If you encounter any issues, do not hesitate to contact our happy support team
 at [ios@appodeal.com](mailto:ios@appodeal.com).
