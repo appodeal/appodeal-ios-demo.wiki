@@ -14,7 +14,7 @@ The current version of the SDK is 0.4.1
 
 ## Integrating the Appodeal SDK
 
-[**Getting Started Objective C**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started)
+[**Getting Started Objective-C**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started)
 
 * [Interstitial integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration) 
 * [Banner integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration)
