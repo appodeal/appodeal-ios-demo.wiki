@@ -76,7 +76,7 @@ You can also adds Appodeal banner to your view hierarchy manually.
 
 For example:
 ```objective-c
-// pin ad banner at top of the screen
+// pin ad banner at Bottom of the screen
 [Appodeal showAd:AppodealShowStyleBannerBottom rootViewController:self];
 ```
 If you encounter any issues, do not hesitate to contact our happy support team
