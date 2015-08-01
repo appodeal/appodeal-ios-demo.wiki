@@ -1,8 +1,15 @@
 [**Home**](https://github.com/appodeal/appodeal-ios-demo/wiki)
 
-[**Getting Started**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started)
+[**Getting Started Objective-C**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started)
 
 **Integrating the Appodeal SDK**
 * [Integrating Banner Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration)
 * [Integrating Interstitial Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration)
 * [Integrating Video Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration)
+
+[**Getting Started Swift**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started-Swift)
+
+**Integrating the Appodeal SDK**
+* [Integrating Banner Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration-Swift)
+* [Integrating Interstitial Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration-Swift)
+* [Integrating Video Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration-Swift)
