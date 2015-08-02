@@ -24,6 +24,7 @@ Appodeal iOS SDK works on >= iOS 7.0 version and is compatible with both ARC and
 * CoreFoundation
 * libz.dylib
 * Social
+* libc++
 * WebKit
 * libsqlite3.dylib
 * CFNetwork
