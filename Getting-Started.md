@@ -56,6 +56,7 @@ Appodeal iOS SDK works on >= iOS 7.0 version and is compatible with both ARC and
 * SystemConfiguration
 * CoreLocation
 * UIKit
+* libc++
 * CoreMedia
 * MediaPlayer
 * QuartzCore
