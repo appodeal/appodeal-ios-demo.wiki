@@ -25,7 +25,7 @@ To download and incorporate the Appodeal iOS SDK into your project using Cocoapo
 source 'git@github.com:CocoaPods/Specs.git'
 source 'git@github.com:appodeal/CocoaPods.git'
 
-pod 'Appodeal', '~> 0.4.0’
+pod 'Appodeal', '~> 0.4.1’
 ```
 After running `pod install` (if you’re setting up Cocoapods for the first time) or `pod update` (if you’re adding Appodeal to an existing Cocoapods project), your project will be ready to use the base Appodeal iOS SDK.
 
