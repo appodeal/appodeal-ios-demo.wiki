@@ -47,21 +47,6 @@ You can also add Appodeal iOS SDK as a static library to your project or workspa
 
 ![](http://dl.dropbox.com/s/bqlv32995a4t164/Screen%20Shot%202015-04-23%20at%204.38.45%20PM.png)
 
-4. Сreate a Swift Bridging Header
-
-   Add a new file to Xcode (File > New > File), then select “Source” and click “Header File“.
-
-   Name your file “YourProjectName-Bridging-Header.h”.
-
-   Create the file.
-
-   Navigate to your project build settings and find the “Swift Compiler – Code Generation” section.  You may find it faster to type in “Swift Compiler” into the search box to narrow down the results.  Note: If you don’t have a “Swift Compiler – Code Generation” section, this means you probably don’t have any Swift classes added to your project yet.  Add a Swift file, then try again.
-
-   Next to “Objective-C Bridging Header” you will need to add the name/path of your header file.  If your file resides in your project’s root folder simply put the name of the header file there.  Examples:  “ProjectName/ProjectName-Bridging-Header.h” or simply “ProjectName-Bridging-Header.h”.
-
-  Open up your newly created bridging header and add the following line:
-
-\#import \<Appodeal/Appodeal.h>
 
 ## SDK Initialization
 
