@@ -66,6 +66,7 @@ in `didFinishLaunchingWithOptions` method
 ```swift
 
 import UIKit
+import Appodeal
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
