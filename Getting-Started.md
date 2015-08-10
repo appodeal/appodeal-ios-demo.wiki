@@ -11,7 +11,7 @@ Requirements
 Adding the SDK to your Xcode project
 ------------
 There are two ways to add the Appodeal SDK to your Xcode project:
-* [Using CocoaPods](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started#using-cocoapods) (Recommended). Use [github help] (https://help.github.com/articles/generating-ssh-keys/) to add ssh key   
+* [Using CocoaPods](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started#using-cocoapods) (Recommended).    
 * [Manually](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started#manually-using-the-sdk-download), using the SDK download
 
 ## Using CocoaPods
@@ -27,6 +27,7 @@ source 'git@github.com:appodeal/CocoaPods.git'
 
 pod 'Appodeal', '~> 0.4.1’
 ```
+Use [github help] (https://help.github.com/articles/generating-ssh-keys/) to add ssh key   
 After running `pod install` (if you’re setting up Cocoapods for the first time) or `pod update` (if you’re adding Appodeal to an existing Cocoapods project), your project will be ready to use the base Appodeal iOS SDK.
 
 >Note: To update to the latest SDK, run `pod update` from the terminal, in the same directory as the Podfile. This command automatically pulls in the latest pods and references them in your app.
