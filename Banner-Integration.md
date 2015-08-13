@@ -67,17 +67,24 @@ Remember to set the delegate before making the request for an ad:
 Appodeal supports the following banner positions:
 
 `AppodealShowStyleBannerBottom` - pins ad banner at bottom
-
-`AppodealShowStyleBannerTop` - pins ad banner at top
-
-`AppodealShowStyleBannerCenter` - pins ad banner at center
-
-You can also adds Appodeal banner to your view hierarchy manually.
-
 For example:
 ```objective-c
 // pin ad banner at Bottom of the screen
 [Appodeal showAd:AppodealShowStyleBannerBottom rootViewController:self];
 ```
+`AppodealShowStyleBannerTop` - pins ad banner at top
+For example:
+```objective-c
+// pin ad banner at Bottom of the screen
+[Appodeal AppodealShowStyleBannerTop rootViewController:self];
+```
+`AppodealShowStyleBannerCenter` - pins ad banner at center
+For example:
+```objective-c
+// pin ad banner at Bottom of the screen
+[Appodeal AppodealShowStyleBannerCenter rootViewController:self];
+```
+You can also adds Appodeal banner to your view hierarchy manually.
+
 If you encounter any issues, do not hesitate to contact our happy support team
 at [ios@appodeal.com](mailto:ios@appodeal.com).
