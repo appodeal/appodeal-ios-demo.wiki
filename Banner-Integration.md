@@ -67,6 +67,7 @@ Remember to set the delegate before making the request for an ad:
 Appodeal supports the following banner positions:
 
 `AppodealShowStyleBannerBottom` - pins ad banner at bottom
+
 For example:
 ```objective-c
 // pin ad banner at Bottom of the screen
