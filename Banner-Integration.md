@@ -73,12 +73,14 @@ For example:
 [Appodeal showAd:AppodealShowStyleBannerBottom rootViewController:self];
 ```
 `AppodealShowStyleBannerTop` - pins ad banner at top
+
 For example:
 ```objective-c
 // pin ad banner at Bottom of the screen
 [Appodeal AppodealShowStyleBannerTop rootViewController:self];
 ```
 `AppodealShowStyleBannerCenter` - pins ad banner at center
+
 For example:
 ```objective-c
 // pin ad banner at Bottom of the screen
