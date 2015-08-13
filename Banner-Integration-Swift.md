@@ -59,15 +59,44 @@ Appodeal Ads supports the following banner positions:
 
 `BannerBottom` - pin ad banner at bottom
 
+For example:
+```swift
+// pin ad banner at Bottom of the screen
+Appodeal.showAd(AppodealShowStyle.BannerBottom, rootViewController: self)
+```
+
 `BannerTop` - pin ad banner at top
+
+For example:
+```swift
+// pin ad banner at Top of the screen
+Appodeal.showAd(AppodealShowStyle.BannerTop, rootViewController: self)
+```
 
 `BannerCenter` - pin ad banner at center
 
 For example:
 ```swift
-// pin ad banner at center of the screen
+// pin ad banner at Center of the screen
 Appodeal.showAd(AppodealShowStyle.BannerCenter, rootViewController: self)
-
 ```
+
+You can also adds Appodeal banner to your view hierarchy manually.
+
+For example:
+```swift
+override func viewWillAppear(animated: Bool) {
+     super.viewWillAppear(animated);
+        
+     self.view.addSubview(Appodeal.banner())
+     Appodeal.banner().frame = CGRectMake(0, 0, self.view.bounds.size.width, APPODEAL_BANNER_HEIGHT)
+}
+```
+
+To remove banner from your view hierarchy:
+```swift
+Appodeal.hideBanner()
+```
+
 If you encounter any issues, do not hesitate to contact our happy support team
 at [ios@appodeal.com](mailto:ios@appodeal.com).
