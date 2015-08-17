@@ -46,29 +46,31 @@ After running `pod install` (if you’re setting up Cocoapods for the first time
 Appodeal iOS SDK works on >= iOS 7.0 version and is compatible with both ARC and non-ARC projects. It depends (Project Settings -> Build Phases -> Link Binary With Libraries) on the following Apple frameworks:
 
 * AdSupport
-* AVFoundation
 * AudioToolbox
-* CoreTelefony
+* AVFoundation
+* CFNetwork
+* CoreFoundation
 * CoreGraphics
+* CoreImage
+* CoreLocation
+* CoreMedia
+* CoreTelefony
 * EventKit
 * EventKitUI
+* libc++
+* libsqlite3.dylib
+* libxml2.2.dylib
+* libz.dylib
+* MediaPlayer
 * MessageUI
+* MobileCoreServices
+* QuartzCore
+* Security
+* Social
 * StoreKit
 * SystemConfiguration
-* CoreLocation
 * UIKit
-* libc++
-* CoreMedia
-* MediaPlayer
-* QuartzCore
-* CoreImage
-* CoreFoundation
-* libz.dylib
-* Social
 * WebKit
-* libsqlite3.dylib
-* CFNetwork
-* libxml2.2.dylib
 
 You will need the latest developer tools in order to build Appodeal iOS SDK. Old Xcode versions might work, but compatibility will not be explicitly maintained.
 
