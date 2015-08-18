@@ -61,8 +61,8 @@ Run the project
 ---------------
 
 1. To build and run on iOS, click **File -> Build Settings**, select the iOS
-platform, then **Switch Platform**, then **Build**. This will export an
-XCode project.
+platform, then **Switch Platform**, then **Build**. This will generate an
+Xcode project.
 1. Open `Unity-iPhone.xcodeproj`.
 1. Add latest Appodeal iOS Framework to project using [manual integration method](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started#manually-using-the-sdk-download).
 
