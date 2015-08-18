@@ -60,12 +60,11 @@ No pre-build setup required.
 Run the project
 ---------------
 
-1. In command line: `$ sudo gem install cocoapods`
-2. To build and run on iOS, click **File -> Build Settings**, select the iOS
+1. To build and run on iOS, click **File -> Build Settings**, select the iOS
 platform, then **Switch Platform**, then **Build**. This will export an
 XCode project.
-3. Open `Unity-iPhone.xcodeproj`.
-4. Add latest Appodeal iOS Framework to project using [manual integration method](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started#manually-using-the-sdk-download).
+1. Open `Unity-iPhone.xcodeproj`.
+1. Add latest Appodeal iOS Framework to project using [manual integration method](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started#manually-using-the-sdk-download).
 
 If you encounter any issues, do not hesitate to contact our happy support team
 at [ios@appodeal.com](mailto:ios@appodeal.com).
