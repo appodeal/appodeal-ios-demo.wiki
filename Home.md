@@ -28,6 +28,4 @@ The current version of the SDK is 0.4.3
 * [Video integration (Swift)](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration-Swift)
 
 ## Demo project Appodeal iOS SDK
-Appodeal provides a sample integration project available on [GitHub] (https://github.com/appodeal/appodeal-ios-demo)
-[Back to top](https://github.com/appodeal/appodeal-ios-demo/wiki/Home#top)
-
+Appodeal provides a sample integration project available on [GitHub]  (https://github.com/appodeal/appodeal-ios-demo)  
