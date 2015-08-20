@@ -14,5 +14,5 @@
 * [Integrating Interstitial Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration-Swift)
 * [Integrating Video Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration-Swift)
 
-**Unity plugin**
+**Unity plugin**   
 [Integration] (https://github.com/appodeal/appodeal-ios-demo/wiki/Unity-Plugin-Integration)
