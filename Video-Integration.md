@@ -18,7 +18,7 @@ Before integrating video ads in your app, you’ll need to go through the steps 
 {
     [super viewDidLoad];
 
-     // show full screen banner
+     // show video
     [Appodeal showAd:AppodealShowStyleVideo rootViewController:self];
 }
 ```
