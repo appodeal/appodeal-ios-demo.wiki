@@ -1,8 +1,8 @@
-AppodealAds Unity Plugin
+Appodeal Unity Plugin
 ==============================
 
-The AppodealAds Unity Plugin helps provides a way to
-serve AppodealAds in a Unity project deployed as native Android or iOS
+The Appodeal Unity Plugin helps provides a way to
+serve Appodeal in a Unity project deployed as native Android or iOS
 applications. Plugin features include:
 
 * Mock ad calls when running inside Unity editor
@@ -29,14 +29,14 @@ Requirements
 
 Downloads
 ----------
-Please check out our [AppodealAds Unity Plugin](http://www.appodeal.com/sdk)
+Please check out our [Appodeal Unity Plugin](http://www.appodeal.com/sdk)
 
 Integrate the Plugin into your Game
 -----------------------------------
 
 1. Open your project in the Unity editor.
 2. Navigate to **Assets -> Import Package -> Custom Package**.
-3. Select the AppodealAdsPlugin.unitypackage file.
+3. Select the [Appodeal.unitypackage file] (https://s3-us-west-1.amazonaws.com/appodeal-crossplatform/appodeal-unity/Android_1.13.1_iOS_0.4.4/Appodeal.unitypackage).   
 4. Import all of the files for the plugins by selecting **Import**. Make sure
 to check for any conflicts with files.
 
