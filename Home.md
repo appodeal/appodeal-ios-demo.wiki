@@ -27,9 +27,11 @@ The current version of the SDK is 0.4.4
 * [Banner integration (Swift)](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration-Swift)
 * [Video integration (Swift)](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration-Swift)
 
-**Unity plugin**   
+** Appodeal iOS Unity plugin**   
 * [Integration] (https://github.com/appodeal/appodeal-ios-demo/wiki/Unity-Plugin-Integration)
 
+**A ppodeal iOS Xamarin Binding**
+* [Integration] (https://github.com/appodeal/Appodeal-iOS-Xamarin-Binding)
 
 ## Demo project Appodeal iOS SDK
 Appodeal provides a sample integration project available on [GitHub]  (https://github.com/appodeal/appodeal-ios-demo)  
