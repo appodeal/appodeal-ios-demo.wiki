@@ -18,4 +18,4 @@
 * [Integration] (https://github.com/appodeal/appodeal-ios-demo/wiki/Unity-Plugin-Integration)
 
 **Appodeal iOS Xamarin Binding**
-[Integration] (https://github.com/appodeal/Appodeal-iOS-Xamarin-Binding)
+* [Integration] (https://github.com/appodeal/Appodeal-iOS-Xamarin-Binding)
