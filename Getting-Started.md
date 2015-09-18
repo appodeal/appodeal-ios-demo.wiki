@@ -25,7 +25,7 @@ To download and incorporate the Appodeal iOS SDK into your project using Cocoapo
 source 'https://github.com/CocoaPods/Specs.git'
 source 'https://github.com/appodeal/CocoaPods.git'
 
-pod 'Appodeal', '~> 0.4.8’
+pod 'Appodeal', '~> 0.4.8'
 ```
 Use [github help] (https://help.github.com/articles/generating-ssh-keys/) to add ssh key   
 After running `pod install` (if you’re setting up Cocoapods for the first time) or `pod update` (if you’re adding Appodeal to an existing Cocoapods project), your project will be ready to use the base Appodeal iOS SDK.
