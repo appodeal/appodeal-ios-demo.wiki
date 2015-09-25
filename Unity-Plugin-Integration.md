@@ -24,19 +24,19 @@ Requirements
     * Android SDK 3.2 or higher
     * 4.0 or higher
 * To deploy on iOS:
-    * XCode 5.1 or above
-    * 6.0.0 or higher
-
+    * Xcode 6.4 (iOS SDK 0.4.8). XCODE 7 (iOS SDK 0.4.9 and upper)
+    * Deployment target of 7.1 or higher
+    
 Downloads
 ----------
-Please check out our [Appodeal Unity Plugin](http://www.appodeal.com/sdk)
+Please check out our [Appodeal Unity Plugin](https://s3-us-west-1.amazonaws.com/appodeal-crossplatform/appodeal-unity/1.13.1_0.4.9/Appodeal.unitypackage)
 
 Integrate the Plugin into your Game
 -----------------------------------
 
 1. Open your project in the Unity editor.
 2. Navigate to **Assets -> Import Package -> Custom Package**.
-3. Select the [Appodeal.unitypackage file] (https://s3-us-west-1.amazonaws.com/appodeal-crossplatform/appodeal-unity/Android_1.13.1_iOS_0.4.4/Appodeal.unitypackage).   
+3. Select the [Appodeal.unitypackage file] (https://s3-us-west-1.amazonaws.com/appodeal-crossplatform/appodeal-unity/1.13.1_0.4.9/Appodeal.unitypackage).   
 4. Import all of the files for the plugins by selecting **Import**. Make sure
 to check for any conflicts with files.
 
