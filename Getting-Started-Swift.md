@@ -6,29 +6,33 @@ provides the functionality for showing interstitials, banner and video ads.
 Appodeal iOS SDK works on >= iOS 7.1 version and is compatible with both ARC and non-ARC projects. It depends (Project Settings -> Build Phases -> Link Binary With Libraries) on the following Apple frameworks:
 
 * AdSupport
-* AVFoundation
 * AudioToolbox
-* CoreTelephony
+* AVFoundation
+* CFNetwork
+* CoreFoundation
 * CoreGraphics
+* CoreImage
+* CoreLocation
+* CoreMedia
+* CoreMotion
+* CoreTelefony
 * EventKit
 * EventKitUI
+* libc++
+* libsqlite3.dylib
+* libxml2.2.dylib
+* libz.dylib
+* MediaPlayer
 * MessageUI
+* MobileCoreServices
+* QuartzCore
+* Security
+* Social
 * StoreKit
 * SystemConfiguration
-* CoreLocation
+* Twitter
 * UIKit
-* CoreMedia
-* MediaPlayer
-* QuartzCore
-* CoreImage
-* CoreFoundation
-* libz.dylib
-* Social
-* libc++
 * WebKit
-* libsqlite3.dylib
-* CFNetwork
-* libxml2.2.dylib
 
 You will need the latest developer tools in order to build Appodeal iOS SDK. Old Xcode versions might work, but compatibility will not be explicitly maintained.
 
