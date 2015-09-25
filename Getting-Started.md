@@ -4,8 +4,8 @@ provides the functionality for showing interstitials, banner and video ads.
 
 Requirements
 ------------
-* Xcode 5.1 or higher
-* Deployment target of 7.0 or higher
+* Xcode 6.4 (iOS SDK 0.4.8). XCODE 7 (iOS SDK 0.4.9 and upper)
+* Deployment target of 7.1 or higher
 * [Install CocoaPods](http://guides.cocoapods.org/using/getting-started.html) to simplify dependency management
 
 Adding the SDK to your Xcode project
@@ -36,14 +36,14 @@ After running `pod install` (if you’re setting up Cocoapods for the first time
 
 ### Download SDK
 
-1. Download the [latest iOS SDK version](https://s3-us-west-1.amazonaws.com/appodeal-ios/0.4.8/Appodeal.zip) and extract Appodeal iOS SDK.
+1. Download the [latest iOS SDK version](https://s3-us-west-1.amazonaws.com/appodeal-ios/0.4.9/Appodeal.zip) and extract Appodeal iOS SDK.
 2. Open your project in Xcode, then drag and drop **Appodeal.framework** and **Resources** folder onto your project or workspace (use the "Product Navigator view") and choose "Copy items into destination group's folder and click Finish".  
 
 ![](http://dl.dropbox.com/s/8z80aridd4gqxub/Screen%20Shot%202015-04-23%20at%204.30.58%20PM.png)
 
 ### Add other frameworks that the SDK requires
 
-Appodeal iOS SDK works on >= iOS 7.0 version and is compatible with both ARC and non-ARC projects. It depends (Project Settings -> Build Phases -> Link Binary With Libraries) on the following Apple frameworks:
+Appodeal iOS SDK works on >= iOS 7.1 version and is compatible with both ARC and non-ARC projects. It depends (Project Settings -> Build Phases -> Link Binary With Libraries) on the following Apple frameworks:
 
 * AdSupport
 * AudioToolbox
