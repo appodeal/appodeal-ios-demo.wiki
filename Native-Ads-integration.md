@@ -14,7 +14,7 @@ Initialize Appodeal native ad object, you can do this in viewDidLoad method and 
 ```
 -(void) viewDidLoad{
     _ad = [[AppodealNativeAd alloc] init];
-   [_ad loadAd];
+    [_ad loadAd];
 }
 ```
 
@@ -29,15 +29,15 @@ Add the AppodealNativeAdDelegate to the header file
 After your initialize appodeal native ad object set delegate:
 ```
 -(void) viewDidLoad{
-_ad = [[AppodealNativeAd alloc] init];
-_ad.delegate = self;
+    _ad = [[AppodealNativeAd alloc] init];
+    _ad.delegate = self;
 [_ad loadAd];
 }
 ```
 Impliment the following functions 
 ```
-- (void)nativeAdDidLoad:(AppodealNativeAd *)nativeAd;
-- (void)nativeAd:(AppodealNativeAd *)nativeAd didFailedToLoadWithError:(NSError *)error;
+    - (void)nativeAdDidLoad:(AppodealNativeAd *)nativeAd;
+    - (void)nativeAd:(AppodealNativeAd *)nativeAd didFailedToLoadWithError:(NSError *)error;
 ```
 
 ## Appodeal native ad structure 
@@ -74,13 +74,13 @@ If you want to use some of this templates you should add AppodealNativeAdView.h 
 You should delegate AppodealNativeAdDelegate, initialize and load native ad and initialize nativeAdView when native ad did load. You can use following code to do this:
 ```
 -(void) viewDidLoad{
-_ad = [[AppodealNativeAd alloc] init];
-_ad.delegate = self;
-[_ad loadAd];
+    _ad = [[AppodealNativeAd alloc] init];
+    _ad.delegate = self;
+    [_ad loadAd];
 }
 - (void)nativeAdDidLoad:(AppodealNativeAd *)nativeAd{
- AppodealNativeAdViewAttributes* attributes = [[AppodealNativeAdViewAttributes alloc] init];
-AppodealNativeAdView* adView = [[AppodealNativeAdView alloc] nativeAdWithType:AppodealNativeAdTypeNewsFeed andNativeAd:_ad andAttributes:attributes rootViewController:self];
+    AppodealNativeAdViewAttributes* attributes = [[AppodealNativeAdViewAttributes alloc] init];
+    AppodealNativeAdView* adView = [[AppodealNativeAdView alloc]     nativeAdWithType:AppodealNativeAdTypeNewsFeed andNativeAd:_ad andAttributes:attributes rootViewController:self];
 self.view addSubview: adView];
 }
 ```
