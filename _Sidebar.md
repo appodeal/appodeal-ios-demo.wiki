@@ -16,7 +16,8 @@
 * [Integrating Video Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration-Swift)
 
 **Advanced usage**
-
+* [User setting] (https://github.com/appodeal/appodeal-ios-demo/wiki/Set-user-settings)
+* [Banner advanced integration] (https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-advanced-usage)
 
 **Appodeal iOS Unity plugin**   
 * [Integration] (https://github.com/appodeal/appodeal-ios-demo/wiki/Unity-Plugin-Integration)
