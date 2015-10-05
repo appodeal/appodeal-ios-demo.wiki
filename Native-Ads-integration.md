@@ -95,8 +95,7 @@ self.view addSubview: adView];
 | CGFloat heigth | hiegth of template, default - 320 | nessesary for all types of templates |
 | CGFloat iconWidth | width of icon, default - 50 | nessesary for news feed and content stream| 
 | CGFloat iconHeigtht; | heigth of icon, default - 50 | nessesary for news feed and content stream |
-| UIFont *titleFont | font of title
-nessesary for news feed and content stream
+| UIFont*titleFont | font of title | nessesary for news feed and content stream |
 | UIColor *titleFontColor | color of title text | nessesary for news feed and content stream |
 | UIFont *descriptionFont | font of description | nessesary for content stream |
 | UIColor *descriptionFontColor | color of description | nessesary for content stream |
@@ -106,3 +105,70 @@ nessesary for news feed and content stream
 | BOOL roundedIcon | YES - icon is being round, NO -  icon is being square |nessesary for news feed and content stream |
 | BOOL sponsored | YES - show sponsored text, NO - show Ads icon | nessesary for all types of templates |
 | UIColor *starRatingColor | color of star rating | nessesary for news feed and content stream |
+
+# Customize default templates
+
+You can customize default templates by usage attributes. Initialize AppodealNativeAdViewAttributes and set your property. After you can use appodeal native template. For example:
+```
+- (void)nativeAdDidLoad:(AppodealNativeAd *)nativeAd{
+ AppodealNativeAdViewAttributes* attributes = [[AppodealNativeAdViewAttributes alloc] init];
+ attributes.iconHeigtht = 45;
+attributes.iconWidth = 45;
+attributes.width = 300;
+attributes.heigth = 200;
+attributes.roundedIcon = NO;
+attributes.sponsored = YES;
+AppodealNativeAdView* adView = [[AppodealNativeAdView alloc] initWithType:AppodealNativeAdTypeContentStream andNativeAd:nativAd andAttributes:attributes rootViewController:self];
+self.view addSubview: adView];
+}
+```
+
+# Get rigth proportions of template frame
+
+AppodealNativeAdTypeNewsFeed’s heigth should be more than icon’s heigth. We recomended use:
+```
+attributes.iconHeigtht = 45;
+attributes.heigth = iconHeigtht+10
+```
+Also width should be more than 200.
+AppodealNativeAdTypeContentWall’s size should be proportional to appodealNativeAd image, you can use the following code if you need your own width:
+```
+attributes.width = YOUR_OWN_WIDTH;
+attributes.hiegth  = nativeAd.image.size.width*attributes.width/nativeAd.image.size.heigth;
+```
+if you want your own heigth
+```
+attributes.heigth = YOUR_OWN_HEIGTH;
+attributes.widtn  = nativeAd.image.size.hiegth*attributes.heigth/nativeAd.image.size.width;
+```
+AppodealNativeAdTypeContentStream also should be proportional to appodealNativeAd image, you can use the following code if you need your own width:
+```
+attributes.width = YOUR_OWN_WIDTH;
+attributes.heigth = nativeAd.image.size.height/nativeAd.size.width*(attributes.width-10)+95+attributes.iconHeigtht;
+if you want to your own hiegth: 
+attributes.heigth = YOUR_OWN_HIEGTH;
+attributes.width = nativeAd.size.width*(attributes.heigth-95-attributes.iconHeigtht)/nativeAd.size.heigth+10;
+```
+**Important:** if you don’t use following examples, we can’t ensure correct display of templates.
+
+## Using a fixed origin for your native ad view
+
+If you choose to locate the native ad view in a fixed origin rather than the view's top or bottom, simply pass the required origin point (x,y) upon initialization as explain in the following example
+Locating your native ad 50 pixels above the view's top: 
+```
+AppodealNativeAdView* adView = [[AppodealNativeAdView alloc] 
+initWithType:AppodealNativeAdTypeContentStream andNativeAd:nativAd andAttributes:attributes rootViewController:self];
+[adView setFrame: CGRectMake(0,50, attributes.width, attributes.heigth)];
+[self.view addSubview: adView];
+```
+## Using a custom view for native ad
+
+You also can use your own view to display native ad. When you do this don’t forget to call attachToView method. 
+```
+[_ad attachToView: customView viewController:self];
+```
+And implement detachFromView method in case you change view for appodeal native ads:
+```
+[_ad detachFromView];
+
+```
