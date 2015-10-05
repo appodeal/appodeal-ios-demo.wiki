@@ -80,8 +80,11 @@ You should delegate AppodealNativeAdDelegate, initialize and load native ad and 
 }
 - (void)nativeAdDidLoad:(AppodealNativeAd *)nativeAd{
     AppodealNativeAdViewAttributes* attributes = [[AppodealNativeAdViewAttributes alloc] init];
-    AppodealNativeAdView* adView = [[AppodealNativeAdView alloc]     nativeAdWithType:AppodealNativeAdTypeNewsFeed andNativeAd:_ad andAttributes:attributes rootViewController:self];
-self.view addSubview: adView];
+    AppodealNativeAdView* adView = [[AppodealNativeAdView alloc] nativeAdWithType:AppodealNativeAdTypeNewsFeed
+                                                                      andNativeAd:_ad 
+                                                                    andAttributes:attributes
+                                                               rootViewController:self];
+    [self.view addSubview: adView];
 }
 ```
 
