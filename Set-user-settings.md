@@ -1,0 +1,16 @@
+Our sdk provides targeting for any included network. You can set user settings on any time by use following class method:
+
+|   |   |   |
+|---|---|---|
+| +(void)setUserVkId: | NSString | user vk ID |
+| +(void)setUserFacebookId | NSString | user Facebook ID |
+| +(void)setUserEmail | NSString | user email |
+| +(void)setUserBirthday | NSDate | user birthday |
+| +(void)setUserAge | NSUInteger | user age |
+| +(void)setUserGender | AppodealUserGender | user geneder |
+| +(void)setUserOccupation | AppodealUserOccupation | user ocupation |
+| +(void)setUserRelationship | AppodealUserRelationship | user relationship | 
+| +(void)setUserAlcoholAttitude | AppodealUserAlcoholAttitude | user alcohol altitude |
+| +(void)setUserSmokingAttitude | AppodealUserSmokingAttitude | user smoking altitude |
+| +(void)setUserInterests | NSString | user interests |
+
