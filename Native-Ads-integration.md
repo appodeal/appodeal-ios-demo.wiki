@@ -173,5 +173,4 @@ You also can use your own view to display native ad. When you do this don’t fo
 And implement detachFromView method in case you change view for appodeal native ads:
 ```
 [_ad detachFromView];
-
 ```
