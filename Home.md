@@ -43,5 +43,7 @@ On the "Advertising Identifier" section:
 * Opt-in the confirmation checkbox under "Limit Ad tracking setting in iOS" 
 ![](https://s3.amazonaws.com/appodeal-images/idfa.png)
 
+## Advanced usage
+
 ## Demo project Appodeal iOS SDK
 Appodeal provides a sample integration project available on [GitHub]  (https://github.com/appodeal/appodeal-ios-demo)  
