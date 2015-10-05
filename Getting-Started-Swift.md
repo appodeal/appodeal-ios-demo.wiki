@@ -61,9 +61,9 @@ In `AppDelegate.swift` start sdk initialization with one of these methods:
 * `Appodeal.initializeWithApiKey("APPODEAL_APP_KEY", types: (AppodealAdType)types, autocache: (BOOL)autocache)`
 
 in `didFinishLaunchingWithOptions` method
->types set Ad types (ex. `AppodealAdTypeInterstitial`, `AppodealAdTypeVideo`, `AppodealAdTypeBanner`)
+>types set Ad types (ex. `AppodealAdType.Interstitial`, `AppodealAdType.Video`, `AppodealAdType.Banner`)
     ALL and ANY - combination of all currently supported and future ad types
-    Ad types can be combined using "|" operator. For example `AppodealAdTypeInterstitial | AppodealAdTypeVideo`
+    To combine Ad types use following example: `let adTypes: AppodealAdType = [.Interstitial, .Banner];           Appodeal.initializeWithApiKey("YOUR_API_KEY", types: adTypes)`
 
 
 
