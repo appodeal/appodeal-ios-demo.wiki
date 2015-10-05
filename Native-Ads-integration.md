@@ -1,0 +1,79 @@
+# Native ads for iOS
+A "Native Ad" is a raw representation of an ad without any pre-defined wrapping UI, which gives you the freedom to design and control the ad exactly as you want. Using Native Ads, you can design an ad experience that perfectly fits your application's scene, content and functionality.
+
+## Basic integration
+
+Import the AppodealNativeAd.h in your view controller and add the following lines to the header file for each view in which you would like to show an ad. 
+```
+#import "AppodealNativeAd.h"
+@interface YourViewController : UIViewController 
+@property (nonatomic, strong) AppodealNativeAd* ad; // should insert
+```
+
+Initialize Appodeal native ad object, you can do this in viewDidLoad method and call loadAd method:
+```
+-(void) viewDidLoad{
+_ad = [[AppodealNativeAd alloc] init];
+[_ad loadAd];
+}
+```
+
+## Using NativeAd delegates
+
+Set your view controller as a delegate so it is able to receive callbacks from the native ad.
+Add the AppodealNativeAdDelegate to the header file
+```
+@interface YourViewController : UIViewController <AppodealNativeAdDelegate> 
+@property (nonatomic, strong) AppodealNativeAd* ad; // should insert
+```
+After your initialize appodeal native ad object set delegate:
+```
+-(void) viewDidLoad{
+_ad = [[AppodealNativeAd alloc] init];
+_ad.delegate = self;
+[_ad loadAd];
+}
+```
+Impliment the following functions 
+```
+- (void)nativeAdDidLoad:(AppodealNativeAd *)nativeAd;
+- (void)nativeAd:(AppodealNativeAd *)nativeAd didFailedToLoadWithError:(NSError *)error;
+```
+
+## Appodeal native ad structure 
+Appodeal native ad contains next fields:
+
+## Show native ads by usage default templates
+
+Appodeal SDK provides 5 types of default templates for native ads: 
+* AppodealNativeAdTypeNewsFeed
+* AppodealNativeAdTypeContentStream
+* AppodealNativeAdTypeContentWall
+* AppodealNativeAdTypeBanner320x50
+* AppodealNativeAdTypeBanner728x90
+
+If you want to use some of this templates you should add AppodealNativeAdView.h and AppodealNativeAd.h in your view contoller: 
+```
+#import "AppodealNativeAd.h"
+#import "AppodealNativeAdView.h "
+@interface YourViewController : UIViewController 
+@property (nonatomic, strong) AppodealNativeAd* ad;
+@property (nonatomic, strong) AppodealNativeAdView* adView;
+```
+
+You should delegate AppodealNativeAdDelegate, initialize and load native ad and initialize nativeAdView when native ad did load. You can use following code to do this:
+```
+-(void) viewDidLoad{
+_ad = [[AppodealNativeAd alloc] init];
+_ad.delegate = self;
+[_ad loadAd];
+}
+- (void)nativeAdDidLoad:(AppodealNativeAd *)nativeAd{
+ AppodealNativeAdViewAttributes* attributes = [[AppodealNativeAdViewAttributes alloc] init];
+AppodealNativeAdView* adView = [[AppodealNativeAdView alloc] nativeAdWithType:AppodealNativeAdTypeNewsFeed andNativeAd:_ad andAttributes:attributes rootViewController:self];
+self.view addSubview: adView];
+}
+```
+
+*Important:* don’t forget to intitalize  AppodealNativeAdViewAttributes. You can customize default templates by attributes before initializing templates. 
+
