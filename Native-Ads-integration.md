@@ -75,5 +75,18 @@ self.view addSubview: adView];
 }
 ```
 
-*Important:* don’t forget to intitalize  AppodealNativeAdViewAttributes. You can customize default templates by attributes before initializing templates. 
+**Important:** don’t forget to intitalize  AppodealNativeAdViewAttributes. You can customize default templates by attributes before initializing templates. 
+
+
+|   |   |   |
+|---|---|---|
+| NSString *title; | required field | title of ads |
+| NSString *subtitle | unrequired field| | subtitle of ads |
+| NSString *descriptionText | unrequired field | description of ads | 
+| NSString *callToActionText | required field | call to action text|
+| NSNumber *starRating | unrequired field | means of star rating |
+| AppodealImage *image | contains image size and url, unrequired field | image |
+| AppodealImage *icon | |contains icon size and url, required field | icon |
+
+
 
