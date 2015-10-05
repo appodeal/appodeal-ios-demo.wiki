@@ -11,7 +11,6 @@ Appodeal banner automatically change size in dependce of device screen. it can b
 |   |   |   |
 |---|---|---|
 | kAppodealUnitSize_320x50 | 320x50 | iPhone/iPod touch in portrait mode |
-| kAppodealUnitSize_300x250 | 300x250 |   |
 | kAppodealUnitSize_728x90 | 728x90 | IPad mode |
 
 ## Using banner delegate
