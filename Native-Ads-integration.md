@@ -87,7 +87,7 @@ self.view addSubview: adView];
 
 **Important:** don’t forget to intitalize  AppodealNativeAdViewAttributes. You can customize default templates by attributes before initializing templates. 
 
-# Structure of AppodealNativeAdViewAttributes
+## Structure of AppodealNativeAdViewAttributes
 
 |   |   |   |
 |---|---|---|
@@ -106,7 +106,7 @@ self.view addSubview: adView];
 | BOOL sponsored | YES - show sponsored text, NO - show Ads icon | nessesary for all types of templates |
 | UIColor *starRatingColor | color of star rating | nessesary for news feed and content stream |
 
-# Customize default templates
+## Customize default templates
 
 You can customize default templates by usage attributes. Initialize AppodealNativeAdViewAttributes and set your property. After you can use appodeal native template. For example:
 ```
@@ -123,7 +123,7 @@ self.view addSubview: adView];
 }
 ```
 
-# Get rigth proportions of template frame
+## Get right proportions of template frame
 
 AppodealNativeAdTypeNewsFeed’s heigth should be more than icon’s heigth. We recomended use:
 ```
@@ -136,7 +136,7 @@ AppodealNativeAdTypeContentWall’s size should be proportional to appodealNativ
 attributes.width = YOUR_OWN_WIDTH;
 attributes.hiegth  = nativeAd.image.size.width*attributes.width/nativeAd.image.size.heigth;
 ```
-if you want your own heigth
+if you want your own height
 ```
 attributes.heigth = YOUR_OWN_HEIGTH;
 attributes.widtn  = nativeAd.image.size.hiegth*attributes.heigth/nativeAd.image.size.width;
