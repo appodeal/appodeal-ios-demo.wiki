@@ -1,5 +1,5 @@
 # Native ads for iOS
-A "Native Ad" is a raw representation of an ad without any pre-defined wrapping UI, which gives you the freedom to design and control the ad exactly as you want. Using Native Ads, you can design an ad experience that perfectly fits your application's scene, content and functionality.
+Native advertising is a form of online advertising that matches the form and function of the platform on which it appears. For example, an article written by an advertiser to promote their product, but using the same form as an article written by the editorial staff.
 
 ## Basic integration
 
