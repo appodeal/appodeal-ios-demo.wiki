@@ -43,6 +43,16 @@ Impliment the following functions
 ## Appodeal native ad structure 
 Appodeal native ad contains next fields:
 
+|   |   |   |
+|---|---|---|
+| NSString *title; | required field | title of ads |
+| NSString *subtitle | unrequired field| | subtitle of ads |
+| NSString *descriptionText | unrequired field | description of ads | 
+| NSString *callToActionText | required field | call to action text|
+| NSNumber *starRating | unrequired field | means of star rating |
+| AppodealImage *image | contains image size and url, unrequired field | image |
+| AppodealImage *icon | |contains icon size and url, required field | icon |
+
 ## Show native ads by usage default templates
 
 Appodeal SDK provides 5 types of default templates for native ads: 
@@ -77,16 +87,22 @@ self.view addSubview: adView];
 
 **Important:** don’t forget to intitalize  AppodealNativeAdViewAttributes. You can customize default templates by attributes before initializing templates. 
 
+# Structure of AppodealNativeAdViewAttributes
 
 |   |   |   |
 |---|---|---|
-| NSString *title; | required field | title of ads |
-| NSString *subtitle | unrequired field| | subtitle of ads |
-| NSString *descriptionText | unrequired field | description of ads | 
-| NSString *callToActionText | required field | call to action text|
-| NSNumber *starRating | unrequired field | means of star rating |
-| AppodealImage *image | contains image size and url, unrequired field | image |
-| AppodealImage *icon | |contains icon size and url, required field | icon |
-
-
-
+| CGFloat width | width of template, default - 320 | nessesary for all types of templates |
+| CGFloat heigth | hiegth of template, default - 320 | nessesary for all types of templates |
+| CGFloat iconWidth | width of icon, default - 50 | nessesary for news feed and content stream| 
+| CGFloat iconHeigtht; | heigth of icon, default - 50 | nessesary for news feed and content stream |
+| UIFont *titleFont | font of title
+nessesary for news feed and content stream
+| UIColor *titleFontColor | color of title text | nessesary for news feed and content stream |
+| UIFont *descriptionFont | font of description | nessesary for content stream |
+| UIColor *descriptionFontColor | color of description | nessesary for content stream |
+| UIColor *subtitleColor | color of subtitile | nessesary for news feed and content stream | 
+| UIFont *subtitleFont | font of subtitle | nessesary for news feed and content stream |
+| UIFont *buttonTitleFont | button color | nessesary for news feed and content stream |
+| BOOL roundedIcon | YES - icon is being round, NO -  icon is being square |nessesary for news feed and content stream |
+| BOOL sponsored | YES - show sponsored text, NO - show Ads icon | nessesary for all types of templates |
+| UIColor *starRatingColor | color of star rating | nessesary for news feed and content stream |
