@@ -19,7 +19,7 @@ The current version of the SDK is 0.4.9
 * [Interstitial integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration) 
 * [Banner integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration)
 * [Video integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration)
-* [Native ads integration](https:)
+* [Native ads integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Native-Ads-integration)
 
 [**Getting Started Swift**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started-Swift)
 
