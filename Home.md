@@ -44,6 +44,7 @@ On the "Advertising Identifier" section:
 ![](https://s3.amazonaws.com/appodeal-images/idfa.png)
 
 ## Advanced usage
-
+* [User setting] (https://github.com/appodeal/appodeal-ios-demo/wiki/Set-user-settings)
+* [Banner integration] (https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-advanced-usage)
 ## Demo project Appodeal iOS SDK
 Appodeal provides a sample integration project available on [GitHub]  (https://github.com/appodeal/appodeal-ios-demo)  
