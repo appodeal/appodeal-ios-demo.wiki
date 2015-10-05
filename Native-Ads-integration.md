@@ -13,8 +13,8 @@ Import the AppodealNativeAd.h in your view controller and add the following line
 Initialize Appodeal native ad object, you can do this in viewDidLoad method and call loadAd method:
 ```
 -(void) viewDidLoad{
-_ad = [[AppodealNativeAd alloc] init];
-[_ad loadAd];
+    _ad = [[AppodealNativeAd alloc] init];
+   [_ad loadAd];
 }
 ```
 
