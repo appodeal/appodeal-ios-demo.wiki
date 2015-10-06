@@ -1,7 +1,7 @@
 # Native ads for iOS
 A "Native Ad"  gives you the opportunity to design and control the mobile app ad exactly as you would like it. Using Native Ads, you can create an ad experience that perfectly fits your application's design, flow, content and functionality.
 
-**Native ads available in iOS SDK 0.5.x** 
+![](https://img.shields.io/badge/Native ads available from version-v0.5.0-red.svg) 
 
 ## Basic integration
 
