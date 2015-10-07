@@ -33,6 +33,25 @@ The current version of the SDK is 0.4.9
 **Appodeal iOS Xamarin Binding**
 * [Integration] (https://github.com/appodeal/Appodeal-iOS-Xamarin-Binding)
 
+## Preparing Your Apps for iOS9 
+To avoid a major drop in revenue publishers should turn off App Transport Security until further notice.
+
+To ensure monetization with some adnetworks in Appodeal is not impacted, publishers should add the following to their plist file to allow any insecure connection:
+
+<key>NSAppTransportSecurity</key> 
+<dict> 
+  <key>NSAllowsArbitraryLoads</key> 
+  <true/> 
+</dict> 
+Developers can also edit the plist by adding `NSAppTransportSecurity` key of dictionary type with a dictionary element of `NSAllowsArbitraryLoads` of boolean type set to “Yes”.
+
+![](https://s3.amazonaws.com/appodeal-images/ATS.png)
+
+
+## Bitcode Setting in Xcode 7
+The Appodeal SDK does not yet support enabling bitcode. You will need to disable this setting in your app by navigating to the target or project **Build Settings**. Under the Build Options section, set **Enable Bitcode** to **No**.
+![](https://s3.amazonaws.com/appodeal-images/bitcode.png)
+
 ## **Updating your IDFA Settings**
 
 when you submit your application to the App you need to update its "Advertising Identifier (IDFA)" settings in order to comply with Apple advertising policy.
@@ -41,7 +60,7 @@ On the "Advertising Identifier" section:
 * Turn-on "Yes" on the right pane 
 * Opt-in the "Serve advertisements within the app" checkbox 
 * Opt-in the confirmation checkbox under "Limit Ad tracking setting in iOS" 
-![](https://s3.amazonaws.com/appodeal-images/idfa.png)
+![](https://s3.amazonaws.com/appodeal-images/idfa.png)   
 
 ## Advanced usage
 * [User setting] (https://github.com/appodeal/appodeal-ios-demo/wiki/Set-user-settings)
