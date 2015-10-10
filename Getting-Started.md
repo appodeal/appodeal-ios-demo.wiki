@@ -1,4 +1,4 @@
-# # Appodeal iOS SDK
+# Appodeal iOS SDK
 The Appodeal iOS SDK is a mediation network. It
 provides the functionality for showing interstitials, banner and video ads.
 
