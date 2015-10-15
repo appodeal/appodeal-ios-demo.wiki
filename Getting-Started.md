@@ -4,7 +4,7 @@ provides the functionality for showing interstitials, banner and video ads.
 
 Requirements
 ------------
-* Xcode 6.4 (iOS SDK 0.4.8). XCODE 7 (iOS SDK 0.4.9 and upper)
+* Xcode 6.4 (only iOS SDK 0.4.8). XCODE 7 (iOS SDK 0.4.9 and upper)
 * Deployment target of 7.1 or higher
 * [Install CocoaPods](http://guides.cocoapods.org/using/getting-started.html) to simplify dependency management
 
@@ -27,7 +27,7 @@ platform :ios, '7.1'
 source 'https://github.com/CocoaPods/Specs.git'
 source 'https://github.com/appodeal/CocoaPods.git'
 
-pod 'Appodeal', '~> 0.5.0'
+pod 'Appodeal', '~> 0.5.1'
 
 target 'Name of you project' do
 
@@ -42,7 +42,7 @@ After running `pod install` (if you’re setting up Cocoapods for the first time
 
 ### Download SDK
 
-1. Download the [latest iOS SDK version](https://s3-us-west-1.amazonaws.com/appodeal-ios/0.4.9/Appodeal.zip) and extract Appodeal iOS SDK.
+1. Download the [latest iOS SDK version](https://s3-us-west-1.amazonaws.com/appodeal-ios/0.5.1/Appodeal.zip) and extract Appodeal iOS SDK.
 2. Open your project in Xcode, then drag and drop **Appodeal.framework** and **Resources** folder onto your project or workspace (use the "Product Navigator view") and choose "Copy items into destination group's folder and click Finish".  
 
 ![](http://dl.dropbox.com/s/8z80aridd4gqxub/Screen%20Shot%202015-04-23%20at%204.30.58%20PM.png)
@@ -103,7 +103,7 @@ Import `<Appodeal/Appodeal.h>` in `AppDelegate.m` and start sdk initialization w
 * `[Appodeal initializeWithApiKey:@"APPODEAL_APP_KEY" adTypes:(AppodealAdType)types autocache:(BOOL)autocache]`
 
 in `didFinishLaunchingWithOptions` method
->types set Ad types (ex. `AppodealAdTypeInterstitial`, `AppodealAdTypeVideo`, `AppodealAdTypeBanner`)
+>types set Ad types (ex. `AppodealAdTypeInterstitial`, `AppodealAdTypeVideo`, `AppodealAdTypeBanner`, `AppodealAdTypeNative`)
     ALL and ANY - combination of all currently supported and future ad types
     Ad types can be combined using "|" operator. For example `AppodealAdTypeInterstitial | AppodealAdTypeVideo`
 
