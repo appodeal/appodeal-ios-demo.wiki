@@ -1,5 +1,5 @@
 # Appodeal iOS SDK   
-![](https://img.shields.io/badge/version-v0.5.2-brightgreen.svg) [![](https://img.shields.io/badge/download-here-red.svg)](https://s3-us-west-1.amazonaws.com/appodeal-ios/0.5.2/Appodeal.zip) [![](https://img.shields.io/badge/demo-project-blue.svg)](https://github.com/appodeal/appodeal-ios-demo)
+![](https://img.shields.io/badge/version-v0.5.3-brightgreen.svg) [![](https://img.shields.io/badge/download-here-red.svg)](https://s3-us-west-1.amazonaws.com/appodeal-ios/0.5.3/Appodeal.zip) [![](https://img.shields.io/badge/demo-project-blue.svg)](https://github.com/appodeal/appodeal-ios-demo)
 
 Thanks for taking a look at Appodeal! We take pride in having an easy-to-use, flexible monetization solution that works across multiple platforms.
 
@@ -9,9 +9,9 @@ Sign up for an account at [http://appodeal.com/](http://appodeal.com/).
 
 The Appodeal SDK is distributed as static library.
 
-- **[Appodeal SDK.zip](https://s3-us-west-1.amazonaws.com/appodeal-ios/0.5.2/Appodeal.zip)**
+- **[Appodeal SDK.zip](https://s3-us-west-1.amazonaws.com/appodeal-ios/0.5.3/Appodeal.zip)**
 
-The current version of the SDK is 0.5.2   
+The current version of the SDK is 0.5.3   
 
 ## Integrating the Appodeal SDK
 
