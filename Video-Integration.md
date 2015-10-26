@@ -9,7 +9,7 @@ Before integrating video ads in your app, you’ll need to go through the steps 
 
 ## Appodeal iOS SDK light version only with video ads      
 ![](https://img.shields.io/badge/version-v0.5.4-brightgreen.svg)  
-If you need only video ads in your app please use light SDK version.   
+If you need **only video** ads in your app please use light SDK version.   
 To download and incorporate the Appodeal iOS SDK into your project using Cocoapods, add the following line to your project's Podfile:
 ```objective-c
 platform :ios, '7.1'   
