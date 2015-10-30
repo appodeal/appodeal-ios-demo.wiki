@@ -6,6 +6,22 @@ Adding one to your app takes just a few lines of code.
 
 Before integrating interstitial ads in your app, you’ll need to go through the steps in our [Getting Started Guide](https://github.com/appodeal/ios-sdk/wiki/Getting-Started) to create an account on Appodeal and integrate the SDK into your project.
 
+## Appodeal iOS SDK light version only with banners and interstitials ads      
+![](https://img.shields.io/badge/version-v0.5.4-brightgreen.svg)  
+If you need **only banner or interstitials** ads in your app please use light SDK version.   
+To download and incorporate the Appodeal iOS SDK into your project using Cocoapods, add the following line to your project's Podfile:
+```objective-c
+platform :ios, '7.1'   
+
+source 'https://github.com/CocoaPods/Specs.git'
+source 'https://github.com/appodeal/CocoaPods.git'
+
+pod 'Appodeal', '0.5.4-light.bannersinterstitials'
+
+target 'Name of you project' do
+
+end
+```
 ## Basic integration
 
 ```objective-c
