@@ -154,6 +154,15 @@ if you want to your own hiegth:
 attributes.heigth = YOUR_OWN_HIEGTH;
 attributes.width = nativeAd.size.width*(attributes.heigth-95-attributes.iconHeigtht)/nativeAd.size.heigth+10;
 ```
+Some networks don't return size for big images, and Appodeal SDK return CGSizeZero for that. Be sure to check size of images. For example, use something like with: 
+```
+attributes.width = YOUR_OWN_WIDTH;
+if (CGSizeEqualToSize(_ad.image.size, CGSizeZero)){
+        attributes.heigth = 320;
+    } else
+        attributes.heigth = _ad.image.size.height/_ad.image.size.width*(attributes.width-10)+95+attributes.iconHeigtht;
+}
+```
 **Important:** if you don’t use following examples, we can’t ensure correct display of templates.
 
 ## Using a fixed origin for your native ad view
