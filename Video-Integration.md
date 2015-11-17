@@ -6,6 +6,68 @@ Adding one to your app takes just a few lines of code.
 
 Before integrating video ads in your app, you’ll need to go through the steps in our [Getting Started Guide](https://github.com/appodeal/ios-sdk/wiki/Getting-Started) to create an account on Appodeal and integrate the SDK into your project.
 
+## Rewarded (Non-skippable) Video Integration (Recommended)
+
+
+```objective-c
+#import "YourViewController.h"
+#import <Appodeal/Appodeal.h>
+
+@implementation YourViewController
+
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+
+     // show video
+    [Appodeal showAd:AppodealShowStyleRewardedVideo rootViewController:self];
+}
+```
+
+## Skippable Video Delegate Protocol
+
+`AppodealVideoDelegate` protocol includes a variety of optional methods that you can use to be notified of events, e.g. when an video ad has successfully loaded, or when an video ad did complete.
+To handle this events you need implement any of optional methods of `AppodealVideoDelegate` protocol.
+
+```objective-c
+#import "YourViewController.h"
+#import <Appodeal/Appodeal.h>
+
+@interface YourViewController () <AppodealRewardedVideoDelegate>
+
+@end
+
+@implementation YourViewController
+
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+
+     // set delegate
+    [Appodeal setRewardedVideoDelegate:self];
+}
+
+- (void)rewardedVideoDidLoadAd {
+     NSLog(@"video ad did load");
+}
+
+- (void)rewardedVideoDidFailToLoadAd {
+     NSLog(@"video ad failed to load");
+}
+
+- (void)rewardedVideoDidPresent {
+     NSLog(@"video ad did present");
+}
+
+- (void)rewardedVideoWillDismiss {
+     NSLog(@"video ad has been closed or dismissed");
+}
+
+- (void)rewardedVideoDidFinish:(NSUInteger)rewardAmount name:(NSString *)rewardName {
+     NSLog(@"video ad has been finished and user should be rewarded with %@ %@", @(rewardAmount), rewardName);
+}
+```
+
 
 ## Skippable Video Integration
 
