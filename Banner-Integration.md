@@ -163,6 +163,7 @@ If basic integration is not appropriate due complex views hierarchy of your app 
     NSLog(@"Banner %@ did fail with error: %@", bannerView, error);
 }
 
+@end
 
 ```
 
