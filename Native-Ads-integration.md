@@ -5,43 +5,48 @@ A "Native Ad"  gives you the opportunity to design and control the mobile app ad
 
 ## Basic integration
 
-Import the AppodealNativeAd.h in your view controller and add the following lines to the header file for each view in which you would like to show an ad. 
+Import the AppodealNativeAdService.h in your view controller and add the following lines to the header file for each view in which you would like to show an ad. 
 ```objective-c
-#import "AppodealNativeAd.h"
+#import "AppodealNativeAdService.h"
 @interface YourViewController : UIViewController 
-@property (nonatomic, strong) AppodealNativeAd* ad; // should insert
+@property (nonatomic, strong) AppodealNativeAdService* adService; // should insert
 ```
 
-Initialize Appodeal native ad object, you can do this in viewDidLoad method and call loadAd method:
+Initialize Appodeal native ad service object, you can do this in viewDidLoad method and call loadAd method. Capacity is the parameter that notify service how mush native ads it must to load:
 ```objective-c
 - (void)viewDidLoad{
-    _ad = [[AppodealNativeAd alloc] init];
-    [_ad loadAd];
+    _adService = [[AppodealNativeAdService alloc] initWithCapacity: YOUR_CAPACITY];
+    [_adService loadAd];
 }
 ```
 
 ## Using NativeAd delegates
 
-Set your view controller as a delegate so it is able to receive callbacks from the native ad.
-Add the AppodealNativeAdDelegate to the header file
+Set your view controller as a delegate so it is able to receive callbacks from the native ad service.
+Add the AppodealNativeAdServiceDelegate to the header file
 ```objective-c
-@interface YourViewController : UIViewController <AppodealNativeAdDelegate> 
-@property (nonatomic, strong) AppodealNativeAd* ad; // should insert
+@interface YourViewController : UIViewController <AppodealNativeAdServiceDelegate> 
+@property (nonatomic, strong) AppodealNativeAdService* ad; // should insert
 ```
 After your initialize appodeal native ad object set delegate:
 ```objective-c
 - (void)viewDidLoad{
-    _ad = [[AppodealNativeAd alloc] init];
-    _ad.delegate = self;
-   [_ad loadAd];
+     _adService = [[AppodealNativeAdService alloc] initWithCapacity: YOUR_CAPACITY];
+     _adService.delegate = self;
+    [_adService loadAd];
 }
 ```
 Impliment the following functions 
 ```objective-c
-    - (void)nativeAdDidLoad:(AppodealNativeAd *)nativeAd;
-    - (void)nativeAd:(AppodealNativeAd *)nativeAd didFailedToLoadWithError:(NSError *)error;
+    - (void)nativeAdServiceDidLoad;
+    - (void)nativeAdServiceDidFailedToLoad;
 ```
-
+To get native ad service have nextAd method. This method return instance of native ad when service loaded ads. But it also can return nil. 
+```objective-c
+- (void)nativeAdServiceDidLoad{
+     AppodealNativeAd* nativeAd = [_nativeAdService nextAd]; 
+}
+```
 ## Appodeal native ad structure 
 Appodeal native ad contains next fields:
 
@@ -51,6 +56,7 @@ Appodeal native ad contains next fields:
 | NSString *subtitle | unrequired field| | subtitle of ads |
 | NSString *descriptionText | unrequired field | description of ads | 
 | NSString *callToActionText | required field | call to action text|
+| NSString *contentRating | unrequited field | content rating |
 | NSNumber *starRating | unrequired field | means of star rating |
 | AppodealImage *image | contains image size and url, unrequired field | image |
 | AppodealImage *icon | contains icon size and url, required field | icon |
@@ -68,22 +74,25 @@ If you want to use some of this templates you should add AppodealNativeAdView.h 
 ```objective-c
 #import "AppodealNativeAd.h"
 #import "AppodealNativeAdView.h "
-@interface YourViewController : UIViewController 
-@property (nonatomic, strong) AppodealNativeAd* ad;
+#import "AppodealNativeAdService.h"
+
+@interface YourViewController : UIViewController <AppodealNativeAdServiceDelegate>
+
 @property (nonatomic, strong) AppodealNativeAdView* adView;
+@property (nonatomic, strong) AppodealNativeAdService* adService;
 ```
 
-You should delegate AppodealNativeAdDelegate, initialize and load native ad and initialize nativeAdView when native ad did load. You can use following code to do this:
+You should delegate AppodealNativeAdServiceDelegate, initialize and load native ad and initialize nativeAdView when native ad did load. You can use following code to do this:
 ```objective-c
 - (void)viewDidLoad{
-    _ad = [[AppodealNativeAd alloc] init];
-    _ad.delegate = self;
-    [_ad loadAd];
+    _adService = [[AppodealNativeAdService alloc] initWithCapacity: YOUR_CAPACITY];
+    _adService.delegate = self;
+    [_adService loadAd];
 }
-- (void)nativeAdDidLoad:(AppodealNativeAd *)nativeAd{
+- (void)nativeAdServiceDidLoad{
     AppodealNativeAdViewAttributes* attributes = [[AppodealNativeAdViewAttributes alloc] init];
-    AppodealNativeAdView* adView = [[AppodealNativeAdView alloc] nativeAdWithType:AppodealNativeAdTypeNewsFeed
-                                                                      andNativeAd:_ad 
+    AppodealNativeAdView* adView = [AppodealNativeAdView nativeAdWithType:AppodealNativeAdTypeNewsFeed
+                                                                      andNativeAd:[_adService nextAd] 
                                                                     andAttributes:attributes
                                                                rootViewController:self];
     [self.view addSubview: adView];
@@ -115,7 +124,7 @@ You should delegate AppodealNativeAdDelegate, initialize and load native ad and 
 
 You can customize default templates by usage attributes. Initialize AppodealNativeAdViewAttributes and set your property. After you can use appodeal native template. For example:
 ```objective-c
-- (void)nativeAdDidLoad:(AppodealNativeAd *)nativeAd{
+- (void)nativeAdServiceDidLoad{
  AppodealNativeAdViewAttributes* attributes = [[AppodealNativeAdViewAttributes alloc] init];
  attributes.iconHeigtht = 45;
 attributes.iconWidth = 45;
@@ -123,7 +132,10 @@ attributes.width = 300;
 attributes.heigth = 200;
 attributes.roundedIcon = NO;
 attributes.sponsored = YES;
-AppodealNativeAdView* adView = [[AppodealNativeAdView alloc] initWithType:AppodealNativeAdTypeContentStream andNativeAd:nativAd andAttributes:attributes rootViewController:self];
+AppodealNativeAdView* adView = [AppodealNativeAdView nativeAdWithType:AppodealNativeAdTypeContentStream
+                                                                      andNativeAd:[_adService nextAd] 
+                                                                    andAttributes:attributes
+                                                               rootViewController:self];
 self.view addSubview: adView];
 }
 ```
@@ -170,8 +182,10 @@ if (CGSizeEqualToSize(_ad.image.size, CGSizeZero)){
 If you choose to locate the native ad view in a fixed origin rather than the view's top or bottom, simply pass the required origin point (x,y) upon initialization as explain in the following example
 Locating your native ad 50 pixels above the view's top: 
 ```objective-c
-AppodealNativeAdView* adView = [[AppodealNativeAdView alloc] 
-initWithType:AppodealNativeAdTypeContentStream andNativeAd:nativAd andAttributes:attributes rootViewController:self];
+AppodealNativeAdView* adView = [AppodealNativeAdView nativeAdWithType:AppodealNativeAdTypeNewsFeed
+                                                          andNativeAd:[_adService nextAd] 
+                                                        andAttributes:attributes
+                                                   rootViewController:self];
 [adView setFrame: CGRectMake(0,50, attributes.width, attributes.heigth)];
 [self.view addSubview: adView];
 ```
