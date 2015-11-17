@@ -112,7 +112,7 @@ class YourViewController : : UIViewController, AppodealBannerViewDelegate {
         super.viewDidLoad()
         // required: init ad banner
         var bannerView: AppodealBannerView!
-        bannerView.init(size: kAppodealUnitSize_320x50. rootViewController: self);
+        bannerView.init(size: kAppodealUnitSize_320x50, rootViewController: self);
 
         // optional: set delegate
         bannerView.setDelegate(self);
