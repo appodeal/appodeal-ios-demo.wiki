@@ -15,7 +15,7 @@ Our sdk provides targeting for any included network. You can set user settings o
 | +(void)setUserInterests | NSString | user interests |
 
 ```
-[Appodeal setUserAge:20];
+    [Appodeal setUserAge:20];
     [Appodeal setUserAlcoholAttitude:AppodealUserAlcoholAttitudeNeutral];
     [Appodeal setUserBirthday:[NSDate date]];
     [Appodeal setUserEmail:@"example@email.com"];
