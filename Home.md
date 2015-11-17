@@ -44,9 +44,14 @@ Developers can also edit the plist by adding `NSAppTransportSecurity` key of dic
 ![](https://s3.amazonaws.com/appodeal-images/ATS.png)
 
 
-## Bitcode Setting in Xcode 7
+## Setting in Xcode 7.X
+### Bitcode
 The Appodeal SDK does not yet support enabling bitcode. You will need to disable this setting in your app by navigating to the target or project **Build Settings**. Under the Build Options section, set **Enable Bitcode** to **No**.
 ![](https://s3.amazonaws.com/appodeal-images/bitcode.png)
+
+### Remove warning during compilation
+Change Build options:  
+**Debug Information Format** *DWARF with dSYM File -> set to DWARF*
 
 ## **Updating your IDFA Settings**
 
