@@ -20,12 +20,6 @@ Sign up for an account at [http://appodeal.com/](http://appodeal.com/).
 * [Banner integration (Swift)](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration-Swift)
 * [Video integration (Swift)](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration-Swift)
 
-**Appodeal iOS Unity plugin**   
-* [Integration] (https://github.com/appodeal/appodeal-ios-demo/wiki/Unity-Plugin-Integration)
-
-**Appodeal iOS Xamarin Binding**
-* [Integration] (https://github.com/appodeal/Appodeal-iOS-Xamarin-Binding)
-
 ## Preparing Your Apps for iOS9 
 To avoid a major drop in revenue publishers should turn off App Transport Security until further notice.
 
@@ -44,7 +38,7 @@ Developers can also edit the plist by adding `NSAppTransportSecurity` key of dic
 ![](https://s3.amazonaws.com/appodeal-images/ATS.png)
 
 
-## Setting in Xcode 7.X
+## Settings in Xcode 7.X
 ### Bitcode
 The Appodeal SDK does not yet support enabling bitcode. You will need to disable this setting in your app by navigating to the target or project **Build Settings**. Under the Build Options section, set **Enable Bitcode** to **No**.
 ![](https://s3.amazonaws.com/appodeal-images/bitcode.png)
