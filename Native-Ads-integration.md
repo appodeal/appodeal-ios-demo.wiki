@@ -91,10 +91,10 @@ You should delegate AppodealNativeAdServiceDelegate, initialize and load native 
 }
 - (void)nativeAdServiceDidLoad{
     AppodealNativeAdViewAttributes* attributes = [[AppodealNativeAdViewAttributes alloc] init];
-    AppodealNativeAdView* adView = [AppodealNativeAdView nativeAdWithType:AppodealNativeAdTypeNewsFeed
-                                                                      andNativeAd:[_adService nextAd] 
-                                                                    andAttributes:attributes
-                                                               rootViewController:self];
+    AppodealNativeAdView* adView = [AppodealNativeAdView nativeAdWithType: AppodealNativeAdTypeNewsFeed
+                                                              andNativeAd: [_adService nextAd] 
+                                                            andAttributes: attributes
+                                                       rootViewController: self];
     [self.view addSubview: adView];
 }
 ```
@@ -132,10 +132,10 @@ attributes.width = 300;
 attributes.heigth = 200;
 attributes.roundedIcon = NO;
 attributes.sponsored = YES;
-AppodealNativeAdView* adView = [AppodealNativeAdView nativeAdWithType:AppodealNativeAdTypeContentStream
-                                                                      andNativeAd:[_adService nextAd] 
-                                                                    andAttributes:attributes
-                                                               rootViewController:self];
+AppodealNativeAdView* adView = [AppodealNativeAdView nativeAdWithType: AppodealNativeAdTypeContentStream
+                                                          andNativeAd: [_adService nextAd] 
+                                                        andAttributes: attributes
+                                                   rootViewController: self];
 self.view addSubview: adView];
 }
 ```
@@ -182,10 +182,10 @@ if (CGSizeEqualToSize(_ad.image.size, CGSizeZero)){
 If you choose to locate the native ad view in a fixed origin rather than the view's top or bottom, simply pass the required origin point (x,y) upon initialization as explain in the following example
 Locating your native ad 50 pixels above the view's top: 
 ```objective-c
-AppodealNativeAdView* adView = [AppodealNativeAdView nativeAdWithType:AppodealNativeAdTypeNewsFeed
-                                                          andNativeAd:[_adService nextAd] 
-                                                        andAttributes:attributes
-                                                   rootViewController:self];
+AppodealNativeAdView* adView = [AppodealNativeAdView nativeAdWithType: AppodealNativeAdTypeNewsFeed
+                                                          andNativeAd: [_adService nextAd] 
+                                                        andAttributes: attributes
+                                                   rootViewController: self];
 [adView setFrame: CGRectMake(0,50, attributes.width, attributes.heigth)];
 [self.view addSubview: adView];
 ```
