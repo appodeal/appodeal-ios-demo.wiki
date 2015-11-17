@@ -6,7 +6,8 @@ Adding one to your app takes just a few lines of code.
 
 Before integrating video ads in your app, you’ll need to go through the steps in our [Getting Started Guide](https://github.com/appodeal/ios-sdk/wiki/Getting-Started) to create an account on Appodeal and integrate the SDK into your project.
 
-## Rewarded (Non-skippable) Video Integration (Recommended)
+## Rewarded (Non-skippable) Video Integration
+
 
 
 ```objective-c
@@ -24,10 +25,10 @@ Before integrating video ads in your app, you’ll need to go through the steps 
 }
 ```
 
-## Skippable Video Delegate Protocol
+## Rewarded (Non-skippable) Video Delegate Protocol
 
-`AppodealVideoDelegate` protocol includes a variety of optional methods that you can use to be notified of events, e.g. when an video ad has successfully loaded, or when an video ad did complete.
-To handle this events you need implement any of optional methods of `AppodealVideoDelegate` protocol.
+`AppodealRewardedVideoDelegate ` protocol includes a variety of optional methods that you can use to be notified of events, e.g. when an video ad has successfully loaded, or when an video ad did complete with reward (amount and name can be configured via Appodeal Dashboard).
+To handle this events you need implement any of optional methods of `AppodealRewardedVideoDelegate ` protocol.
 
 ```objective-c
 #import "YourViewController.h"
