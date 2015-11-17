@@ -1,8 +1,6 @@
 # Native ads for iOS
 A "Native Ad"  gives you the opportunity to design and control the mobile app ad exactly as you would like it. Using Native Ads, you can create an ad experience that perfectly fits your application's design, flow, content and functionality.
 
-![](https://img.shields.io/badge/Native ads available from version-v0.5.0-red.svg) 
-
 ## Basic integration
 
 Import the AppodealNativeAdService.h in your view controller and add the following lines to the header file for each view in which you would like to show an ad. 
