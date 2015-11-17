@@ -121,7 +121,7 @@ To remove banner from your view hierarchy:
 [Appodeal hideBanner];
 ```
 
-## Advanced Integration
+## Advanced Banner View Integration
 
 If basic integration is not appropriate due complex views hierarchy of your app your can use `AppodealBannerView` `UIView` subclass to integrate banners.
 
