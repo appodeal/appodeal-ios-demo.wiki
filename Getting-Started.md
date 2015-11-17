@@ -24,12 +24,12 @@ To download and incorporate the Appodeal iOS SDK into your project using Cocoapo
 ```objective-c
 platform :ios, '7.1'   
 
-source 'https://github.com/CocoaPods/Specs.git'
 source 'https://github.com/appodeal/CocoaPods.git'
+source 'https://github.com/CocoaPods/Specs.git'
 
 pod 'Appodeal', '~> 0.6'
 
-target 'Name of you project' do
+target 'Your App Build Target Name' do
 
 end
 ```
