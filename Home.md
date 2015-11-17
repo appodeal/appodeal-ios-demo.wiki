@@ -31,11 +31,14 @@ To avoid a major drop in revenue publishers should turn off App Transport Securi
 
 To ensure monetization with some adnetworks in Appodeal is not impacted, publishers should add the following to their plist file to allow any insecure connection:
 
+```
 <key>NSAppTransportSecurity</key> 
 <dict> 
   <key>NSAllowsArbitraryLoads</key> 
   <true/> 
 </dict> 
+```
+
 Developers can also edit the plist by adding `NSAppTransportSecurity` key of dictionary type with a dictionary element of `NSAllowsArbitraryLoads` of boolean type set to “Yes”.
 
 ![](https://s3.amazonaws.com/appodeal-images/ATS.png)
