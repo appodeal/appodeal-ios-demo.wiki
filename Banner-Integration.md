@@ -22,7 +22,7 @@ target 'Name of you project' do
 
 end
 ```
-## Basic integration
+## Basic Integration
 
 ```objective-c
 #import "YourViewController.h"
@@ -43,7 +43,7 @@ end
 }
 ```
 
-## Delegate callbacks (optional)
+## Banner Delegate
 
 `AppodealBannerDelegate` includes a variety of optional callbacks that you can use to be notified of events, e.g. when an ad banner has successfully loaded, or when an ad banner is about to appear.
 To handle callbacks you need implement `AppodealBannerDelegate` protocol.
@@ -78,7 +78,7 @@ Remember to set the delegate before making the request for an ad:
 [Appodeal setBannerDelegate:self];
 ```
 
-## Banner position on the screen (optional)
+## Banner Position on the Screen
 
 Appodeal supports the following banner positions:
 
@@ -120,6 +120,53 @@ To remove banner from your view hierarchy:
 ```objective-c
 [Appodeal hideBanner];
 ```
+
+## Advanced Integration
+
+If basic integration is not appropriate due complex views hierarchy of your app your can use `AppodealBannerView` `UIView` subclass to integrate banners.
+
+
+```objective-c
+#import "YourViewController.h"
+#import <Appodeal/Appodeal.h>
+
+@interface YourViewController () <AppodealBannerViewDelegate>
+@end
+
+@implementation YourViewController
+
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+
+    // required: init ad banner
+    AppodealBannerView *bannerView = [[AppodealBannerView alloc] initWithSize:kAppodealUnitSize_320x50 rootViewController:self];
+
+    // optional: set delegate
+    bannerView.delegate = self;
+
+    // required: add banner to superview and call -loadAd to start banner loading
+    [self.view addSubview:bannerView];
+    [bannerView loadAd];
+}
+
+// optional: implement any of AppodealBannerViewDelegate methods
+- (void)bannerViewDidLoadAd:(AppodealBannerView *)bannerView {
+    NSLog(@"Banner %@ did load!", bannerView);
+}
+
+- (void)bannerViewDidInteract:(AppodealBannerView *)bannerView {
+    NSLog(@"Banner %@ did interact", bannerView);
+}
+
+- (void)bannerView:(AppodealBannerView *)bannerView didFailToLoadAdWithError:(NSError *)error {
+    NSLog(@"Banner %@ did fail with error: %@", bannerView, error);
+}
+
+
+```
+
+
 
 If you encounter any issues, do not hesitate to contact our happy support team
 at [ios@appodeal.com](mailto:ios@appodeal.com).
