@@ -97,14 +97,11 @@ Once the files are selected scroll down and double click on the last file. You s
 ## SDK Initialization
 
 Import `<Appodeal/Appodeal.h>` in `AppDelegate.m` and start sdk initialization with one of these methods:
-* `[Appodeal initializeWithApiKey:@"APPODEAL_APP_KEY"]` - initialized banner, interstitial and video
-* `[Appodeal initializeWithApiKey:@"APPODEAL_APP_KEY" autocache:(BOOL)autocache]`
 * `[Appodeal initializeWithApiKey:@"APPODEAL_APP_KEY" types:(AppodealAdType)types]`
-* `[Appodeal initializeWithApiKey:@"APPODEAL_APP_KEY" adTypes:(AppodealAdType)types autocache:(BOOL)autocache]`
 
 in `didFinishLaunchingWithOptions` method
->types set Ad types (ex. `AppodealAdTypeInterstitial`, `AppodealAdTypeVideo`, `AppodealAdTypeBanner`, `AppodealAdTypeNativeAd`)
-    ALL and ANY - combination of all currently supported and future ad types
+>types set Ad types (ex. `AppodealAdTypeInterstitial`, `AppodealAdTypeRewardedVideo`, `AppodealAdTypeBanner`, `AppodealAdTypeNativeAd`)
+    `AppodealAdTypeAll` - combination of all currently supported and future ad types
     Ad types can be combined using "|" operator. For example `AppodealAdTypeInterstitial | AppodealAdTypeVideo`
 
 
@@ -118,7 +115,7 @@ in `didFinishLaunchingWithOptions` method
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
     // Appodeal SDK Initialization
-    [Appodeal initializeWithApiKey:@"APPODEAL_APP_KEY"];
+    [Appodeal initializeWithApiKey:@"APPODEAL_APP_KEY" types: AppodealAdTypeInterstitial | AppodealAdTypeRewardedVideo];
     return YES;
 }
 
