@@ -14,11 +14,12 @@ Sign up for an account at [http://appodeal.com/](http://appodeal.com/).
 * [Video integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration)
 * [Native ads integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Native-Ads-integration)
 
-[**Getting Started for Swift projects**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started-Swift)
+## Advanced usage
+* [User setting] (https://github.com/appodeal/appodeal-ios-demo/wiki/Setting-user-data)
+* [Advanced-features] (https://github.com/appodeal/appodeal-ios-demo/wiki/Advanced-features)
 
-* [Interstitial integration (Swift)](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration-Swift) 
-* [Banner integration (Swift)](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration-Swift)
-* [Video integration (Swift)](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration-Swift)
+## Demo project Appodeal iOS SDK
+Appodeal provides a sample integration project available on [GitHub]  (https://github.com/appodeal/appodeal-ios-demo)  
 
 ## Preparing Your Apps for iOS9 
 To avoid a major drop in revenue publishers should turn off App Transport Security until further notice.
@@ -36,7 +37,6 @@ To ensure monetization with some adnetworks in Appodeal is not impacted, publish
 Developers can also edit the plist by adding `NSAppTransportSecurity` key of dictionary type with a dictionary element of `NSAllowsArbitraryLoads` of boolean type set to “Yes”.
 
 ![](https://s3.amazonaws.com/appodeal-images/ATS.png)
-
 
 ## Settings in Xcode 7.X
 ### Bitcode
@@ -56,10 +56,3 @@ On the "Advertising Identifier" section:
 * Opt-in the "Serve advertisements within the app" checkbox 
 * Opt-in the confirmation checkbox under "Limit Ad tracking setting in iOS" 
 ![](https://s3.amazonaws.com/appodeal-images/idfa.png)   
-
-## Advanced usage
-* [User setting] (https://github.com/appodeal/appodeal-ios-demo/wiki/Setting-user-data)
-* [Advanced-features] (https://github.com/appodeal/appodeal-ios-demo/wiki/Advanced-features)
-
-## Demo project Appodeal iOS SDK
-Appodeal provides a sample integration project available on [GitHub]  (https://github.com/appodeal/appodeal-ios-demo)  
