@@ -24,10 +24,10 @@ Before integrating video ads in your app, you’ll need to go through the steps 
 }
 ```
 
-## Skippable Video Delegate Protocol (optional)
+## Skippable Video Delegate Protocol
 
 `AppodealVideoDelegate` protocol includes a variety of optional methods that you can use to be notified of events, e.g. when an video ad has successfully loaded, or when an video ad did complete.
-To handle this events you need implement `AppodealVideoDelegate` protocol.
+To handle this events you need implement any of optional methods of `AppodealVideoDelegate` protocol.
 
 ```objective-c
 #import "YourViewController.h"
