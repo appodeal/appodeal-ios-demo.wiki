@@ -38,6 +38,13 @@ After running `pod install` (if you’re setting up Cocoapods for the first time
 
 >Note: To update to the latest SDK, run `pod update` from the terminal, in the same directory as the Podfile. This command automatically pulls in the latest pods and references them in your app.
 
+If you have problems with versions of pods please run:
+```
+rm -rf "${HOME}/Library/Caches/CocoaPods"
+rm -rf "`pwd`/Pods/"
+pod update
+```
+
 ## Manually, using the SDK download
 
 ### Download SDK
