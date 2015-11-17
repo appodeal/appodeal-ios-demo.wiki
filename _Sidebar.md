@@ -9,6 +9,7 @@
 * [Integrating Video Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration)
 * [Integrating Native ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Native-Ads-integration)
 
+
 **Guides for Swift projects**
 * [Getting Started Swift](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started-Swift)
 * [Integrating Banner Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration-Swift)
