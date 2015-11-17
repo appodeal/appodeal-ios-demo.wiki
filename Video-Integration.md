@@ -7,7 +7,7 @@ Adding one to your app takes just a few lines of code.
 Before integrating video ads in your app, you’ll need to go through the steps in our [Getting Started Guide](https://github.com/appodeal/ios-sdk/wiki/Getting-Started) to create an account on Appodeal and integrate the SDK into your project.
 
 
-## Basic integration
+## Skippable videos integration
 
 ```objective-c
 #import "YourViewController.h"
@@ -20,7 +20,7 @@ Before integrating video ads in your app, you’ll need to go through the steps 
     [super viewDidLoad];
 
      // show video
-    [Appodeal showAd:AppodealShowStyleVideo rootViewController:self];
+    [Appodeal showAd:AppodealShowStyleSkippableVideo rootViewController:self];
 }
 ```
 
@@ -70,4 +70,3 @@ To handle callbacks you need implement `AppodealVideoDelegate` protocol.
 
 If you encounter any issues, do not hesitate to contact our happy support team
 at [ios@appodeal.com](mailto:ios@appodeal.com).
-
