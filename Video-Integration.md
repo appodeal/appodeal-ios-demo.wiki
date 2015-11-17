@@ -1,4 +1,4 @@
-# Video Integration for iOS
+# Video Integration
 Video ads provide full-screen experiences, commonly incorporating rich media to offer a higher level of interactivity than banner and interstitial ads.
 Adding one to your app takes just a few lines of code.
 
