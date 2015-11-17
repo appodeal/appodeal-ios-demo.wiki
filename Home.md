@@ -7,14 +7,14 @@ Sign up for an account at [http://appodeal.com/](http://appodeal.com/).
 
 ## Integrating the Appodeal SDK
 
-[**Getting Started Objective-C**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started)
+[**Getting Started for Objective-C projects**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started)
 
 * [Interstitial integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration) 
 * [Banner integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration)
 * [Video integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration)
 * [Native ads integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Native-Ads-integration)
 
-[**Getting Started Swift**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started-Swift)
+[**Getting Started for Swift projects**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started-Swift)
 
 * [Interstitial integration (Swift)](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration-Swift) 
 * [Banner integration (Swift)](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration-Swift)
