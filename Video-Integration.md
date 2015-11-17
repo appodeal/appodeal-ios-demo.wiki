@@ -8,7 +8,7 @@ Before integrating video ads in your app, you’ll need to go through the steps 
 
 ## Rewarded (Non-skippable) Video Integration
 
-~~Recommended video type for maximum revenue.~~
+>_Recommended video type for maximum revenue._
 
 ```objective-c
 #import "YourViewController.h"
