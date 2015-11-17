@@ -101,6 +101,7 @@ Import `<Appodeal/Appodeal.h>` in `AppDelegate.m` and start sdk initialization w
 
 in `didFinishLaunchingWithOptions` method
 >types set Ad types (ex. `AppodealAdTypeInterstitial`, `AppodealAdTypeRewardedVideo`, `AppodealAdTypeBanner`, `AppodealAdTypeNativeAd`)
+
     `AppodealAdTypeAll` - combination of all currently supported and future ad types
     Ad types can be combined using "|" operator. For example `AppodealAdTypeInterstitial | AppodealAdTypeVideo`
 
