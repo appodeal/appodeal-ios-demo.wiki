@@ -64,9 +64,8 @@ Disabling specified network for specified adTypes. Example:
       
 
 ##Disabling location permission check
-To disable toast messages if ACCESS_COARSE_LOCATION permission is missing use the following method.
 
-
-  Appodeal.disableLocationPermissionCheck();
-      
+```
++ (void)disableLocationPermissionCheck;
+```      
 Should be used before SDK initialization.
