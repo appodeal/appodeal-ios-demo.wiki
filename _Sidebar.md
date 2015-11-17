@@ -19,7 +19,6 @@
 **Advanced usage**
 * [Advanced features] (https://github.com/appodeal/appodeal-ios-demo/wiki/Advanced-features)
 * [User setting] (https://github.com/appodeal/appodeal-ios-demo/wiki/Setting-user-data)
-* [Banner advanced integration] (https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-advanced-usage)
 
 **Appodeal iOS Unity plugin**   
 * [Integration] (https://github.com/appodeal/appodeal-ios-demo/wiki/Unity-Plugin-Integration)
