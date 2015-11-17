@@ -6,7 +6,7 @@ A "Native Ad"  gives you the opportunity to design and control the mobile app ad
 ## Basic integration
 
 Import the AppodealNativeAd.h in your view controller and add the following lines to the header file for each view in which you would like to show an ad. 
-```
+```objective-c
 #import "AppodealNativeAd.h"
 @interface YourViewController : UIViewController 
 @property (nonatomic, strong) AppodealNativeAd* ad; // should insert
@@ -14,7 +14,7 @@ Import the AppodealNativeAd.h in your view controller and add the following line
 
 Initialize Appodeal native ad object, you can do this in viewDidLoad method and call loadAd method:
 ```objective-c
--(void) viewDidLoad{
+- (void)viewDidLoad{
     _ad = [[AppodealNativeAd alloc] init];
     [_ad loadAd];
 }
@@ -24,20 +24,20 @@ Initialize Appodeal native ad object, you can do this in viewDidLoad method and 
 
 Set your view controller as a delegate so it is able to receive callbacks from the native ad.
 Add the AppodealNativeAdDelegate to the header file
-```
+```objective-c
 @interface YourViewController : UIViewController <AppodealNativeAdDelegate> 
 @property (nonatomic, strong) AppodealNativeAd* ad; // should insert
 ```
 After your initialize appodeal native ad object set delegate:
-```
--(void) viewDidLoad{
+```objective-c
+- (void)viewDidLoad{
     _ad = [[AppodealNativeAd alloc] init];
     _ad.delegate = self;
-[_ad loadAd];
+   [_ad loadAd];
 }
 ```
 Impliment the following functions 
-```
+```objective-c
     - (void)nativeAdDidLoad:(AppodealNativeAd *)nativeAd;
     - (void)nativeAd:(AppodealNativeAd *)nativeAd didFailedToLoadWithError:(NSError *)error;
 ```
@@ -65,7 +65,7 @@ Appodeal SDK provides 5 types of default templates for native ads:
 * AppodealNativeAdTypeBanner728x90
 
 If you want to use some of this templates you should add AppodealNativeAdView.h and AppodealNativeAd.h in your view contoller: 
-```
+```objective-c
 #import "AppodealNativeAd.h"
 #import "AppodealNativeAdView.h "
 @interface YourViewController : UIViewController 
@@ -74,8 +74,8 @@ If you want to use some of this templates you should add AppodealNativeAdView.h 
 ```
 
 You should delegate AppodealNativeAdDelegate, initialize and load native ad and initialize nativeAdView when native ad did load. You can use following code to do this:
-```
--(void) viewDidLoad{
+```objective-c
+- (void)viewDidLoad{
     _ad = [[AppodealNativeAd alloc] init];
     _ad.delegate = self;
     [_ad loadAd];
@@ -114,7 +114,7 @@ You should delegate AppodealNativeAdDelegate, initialize and load native ad and 
 ## Customize default templates
 
 You can customize default templates by usage attributes. Initialize AppodealNativeAdViewAttributes and set your property. After you can use appodeal native template. For example:
-```
+```objective-c
 - (void)nativeAdDidLoad:(AppodealNativeAd *)nativeAd{
  AppodealNativeAdViewAttributes* attributes = [[AppodealNativeAdViewAttributes alloc] init];
  attributes.iconHeigtht = 45;
@@ -131,23 +131,23 @@ self.view addSubview: adView];
 ## Get right proportions of template frame
 
 AppodealNativeAdTypeNewsFeed’s heigth should be more than icon’s heigth. We recomended use:
-```
+```objective-c
 attributes.iconHeigtht = 45;
 attributes.heigth = iconHeigtht+10
 ```
 Also width should be more than 200.
 AppodealNativeAdTypeContentWall’s size should be proportional to appodealNativeAd image, you can use the following code if you need your own width:
-```
+```objective-c
 attributes.width = YOUR_OWN_WIDTH;
 attributes.hiegth  = nativeAd.image.size.width*attributes.width/nativeAd.image.size.heigth;
 ```
 if you want your own height
-```
+```objective-c
 attributes.heigth = YOUR_OWN_HEIGTH;
 attributes.widtn  = nativeAd.image.size.hiegth*attributes.heigth/nativeAd.image.size.width;
 ```
 AppodealNativeAdTypeContentStream also should be proportional to appodealNativeAd image, you can use the following code if you need your own width:
-```
+```objective-c
 attributes.width = YOUR_OWN_WIDTH;
 attributes.heigth = nativeAd.image.size.height/nativeAd.size.width*(attributes.width-10)+95+attributes.iconHeigtht;
 if you want to your own hiegth: 
@@ -155,7 +155,7 @@ attributes.heigth = YOUR_OWN_HIEGTH;
 attributes.width = nativeAd.size.width*(attributes.heigth-95-attributes.iconHeigtht)/nativeAd.size.heigth+10;
 ```
 Some networks don't return size for big images, and Appodeal SDK return CGSizeZero for that. Be sure to check size of images. For example, use something like with: 
-```
+```objective-c
 attributes.width = YOUR_OWN_WIDTH;
 if (CGSizeEqualToSize(_ad.image.size, CGSizeZero)){
         attributes.heigth = 320;
@@ -169,7 +169,7 @@ if (CGSizeEqualToSize(_ad.image.size, CGSizeZero)){
 
 If you choose to locate the native ad view in a fixed origin rather than the view's top or bottom, simply pass the required origin point (x,y) upon initialization as explain in the following example
 Locating your native ad 50 pixels above the view's top: 
-```
+```objective-c
 AppodealNativeAdView* adView = [[AppodealNativeAdView alloc] 
 initWithType:AppodealNativeAdTypeContentStream andNativeAd:nativAd andAttributes:attributes rootViewController:self];
 [adView setFrame: CGRectMake(0,50, attributes.width, attributes.heigth)];
@@ -178,10 +178,10 @@ initWithType:AppodealNativeAdTypeContentStream andNativeAd:nativAd andAttributes
 ## Using a custom view for native ad
 
 You also can use your own view to display native ad. When you do this don’t forget to call attachToView method. 
-```
+```objective-c
 [_ad attachToView: customView viewController:self];
 ```
 And implement detachFromView method in case you change view for appodeal native ads:
-```
+```objective-c
 [_ad detachFromView];
 ```
