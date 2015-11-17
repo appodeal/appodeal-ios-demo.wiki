@@ -1,4 +1,6 @@
-Our sdk provides targeting for any included network. You can set user settings on any time by use following class method:
+Our SDK provides the transfer of user data for better ad targeting and higher eCPM. All parameters are optional and can be defined partially.
+
+To obtain reference to the user settings, please call this before Appodeal initialization.
 
 |   |   |   |
 |---|---|---|
