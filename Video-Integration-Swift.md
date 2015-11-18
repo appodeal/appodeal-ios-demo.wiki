@@ -6,27 +6,89 @@ Adding one to your app takes just a few lines of code.
 
 Before integrating video ads in your app, you’ll need to go through the steps in our [Getting Started Guide Swift](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started-Swift) to create an account on Appodeal and integrate the SDK into your project.
 
-## Basic integration
+## Rewarded (Non-skippable) Video Integration
+
+>_Recommended video type for maximum revenue._
 
 ```swift
 import UIKit
+import Appodeal
 
 class ViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        Appodeal.showAd(AppodealShowStyle.Video, rootViewController: self)
+        Appodeal.showAd(AppodealShowStyle.RewardedVideo, rootViewController: self)
     }
 }
 ```
 
-## Delegate callbacks (optional)
+## Rewarded (Non-skippable) Video Delegate Protocol
 
-`AppodealVideoDelegate` includes a variety of optional callbacks that you can use to be notified of events, e.g. when an video ad has successfully loaded, or when an video ad did complete then you can reward user virtual currency.
-To handle callbacks you need implement `AppodealVideoDelegate` protocol.
+`AppodealRewardedVideoDelegate ` protocol includes a variety of optional methods that you can use to be notified of events, e.g. when an video ad has successfully loaded, or when an video ad did complete with reward (amount and name can be configured via Appodeal Dashboard).
+To handle this events you need implement any of optional methods of `AppodealRewardedVideoDelegate ` protocol.
 
 ```swift
 import UIKit
+import Appodeal
+
+class ViewController: UIViewController, AppodealRewardedVideoDelegate {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // set delegate
+        Appodeal.setRewardedVideoDelegate(self)
+    }
+    
+    //MARK: - AppodealVideoDelegate
+    
+    func rewardedVideoDidLoadAd() {
+        
+    }
+    
+    func rewardedVideoDidFailToLoadAd() {
+        
+    }
+
+    func rewardedVideoDidPresent() {
+        
+    }
+
+    func rewardedVideoWillDismiss() {
+        
+    }
+
+    func rewardedVideoDidFinish() {
+        
+    }
+
+}
+
+```
+
+## Skippable Video Integration
+
+```swift
+import UIKit
+import Appodeal
+
+class ViewController: UIViewController {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        Appodeal.showAd(AppodealShowStyle.SkippableVideo, rootViewController: self)
+    }
+}
+```
+
+## Skippable Video Delegate Protocol
+
+`AppodealVideoDelegate` protocol includes a variety of optional methods that you can use to be notified of events, e.g. when an video ad has successfully loaded, or when an video ad did complete.
+To handle this events you need implement any of optional methods of `AppodealVideoDelegate` protocol.
+
+```swift
+import UIKit
+import Appodeal
 
 class ViewController: UIViewController, AppodealVideoDelegate {
 
