@@ -5,18 +5,26 @@ Thanks for taking a look at Appodeal! We take pride in having an easy-to-use, fl
 
 Sign up for an account at [http://appodeal.com/](http://appodeal.com/).
 
-## Integrating the Appodeal SDK
+## Integrating the Appodeal SDK Objective-C projects
 
 [**Getting Started for Objective-C projects**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started)
 
 * [Interstitial integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration) 
 * [Banner integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration)
 * [Video integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration)
-* [Native ads integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Native-Ads-integration)
+* [Native ads integration](https://github.com/appodeal/appodeal-ios-demo/wiki/Native-Ads-integration)   
 
-## Advanced usage
+### Advanced usageObjective-C projects
 * [User setting] (https://github.com/appodeal/appodeal-ios-demo/wiki/Setting-user-data)
 * [Advanced-features] (https://github.com/appodeal/appodeal-ios-demo/wiki/Advanced-features)
+
+## Integrating the Appodeal SDK Swift projects
+
+[**Getting Started Swift**](https://github.com/appodeal/appodeal-ios-demo/wiki/Getting-Started-Swift)
+* [Integrating Banner Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration-Swift)
+* [Integrating Interstitial Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration-Swift)
+* [Integrating Video Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration-Swift)
+* [Integrating Native ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Native-Ads-integration-Swift)
 
 ## Demo project Appodeal iOS SDK
 Appodeal provides a sample integration project available on [GitHub]  (https://github.com/appodeal/appodeal-ios-demo)  
