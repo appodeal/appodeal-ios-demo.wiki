@@ -16,7 +16,7 @@ class YourViewController : UIViewController {
 Initialize Appodeal native ad service object, you can do this in viewDidLoad method and call loadAd method. Capacity is the parameter that notify service how mush native ads it must to load:
 ```swift
 override func viewDidLoad() {
-    adService.init(capacity: YOUR_CAPACITY)
+    adService.initWithCapacity(YOUR_CAPACITY)
     adService.loadAd()
 }
 ```
@@ -36,7 +36,7 @@ class YourViewController : UIViewController, AppodealNativeAdServiceDelegate {
 After your initialize appodeal native ad object set delegate:
 ```swift
     override func viewDidLoad(){
-        adService.init(capacity: YOUR_CAPACITY)
+        adService.initWithCapacity(YOUR_CAPACITY)
         adService.setDelegate(self)
         adService.loadAd();
     }
@@ -89,13 +89,13 @@ class YourViewController : UIViewController, AppodealNativeAdServiceDelegate {
 You should delegate AppodealNativeAdServiceDelegate, initialize and load native ad and initialize nativeAdView when native ad did load. You can use following code to do this:
 ```swift
    override func viewDidLoad(){
-       adService.init(capacity: YOUR_CAPACITY)
+       adService.initWithCapacity(YOUR_CAPACITY)
        adService.setDelegate(self)
        adService.loadAd()
     }
    func nativeAdServiceDidLoad () {
     let attributes = AppodealNativeAdViewAttributes();
-    let adView = AppodealNativeAdView.nativeAd(type: AppodealNativeAdTypeNewsFeed, nativeAd: adService.nextAd(), attributes: attributes, rootViewController: self)
+    let adView = AppodealNativeAdView.nativeAdViewWithType(AppodealNativeAdTypeNewsFeed, nativeAd: adService.nextAd(), attributes: attributes, rootViewController: self)
     self.view addSubview(adView)
 }
 ```
@@ -133,7 +133,7 @@ You can customize default templates by usage attributes. Initialize AppodealNati
        attributes.setHeigth(200)
        attributes.setRoundedIcon(NO)
        attributes.sponsored(YES)
-       let adView = AppodealNativeAdView.nativeAd(type: AppodealNativeAdTypeContentSream, nativeAd:           adService.nextAd(), attributes: attributes, rootViewController: self)
+       let adView = AppodealNativeAdView.nativeAdViewWithType(type: AppodealNativeAdTypeContentSream, nativeAd:adService.nextAd(), attributes: attributes, rootViewController: self)
        self.view addSubview(adView)
 
 }
