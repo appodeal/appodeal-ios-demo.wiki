@@ -23,9 +23,9 @@ To obtain reference to the user settings, please call this before Appodeal initi
     Appodeal.setUserEmail("example@email.com")
     Appodeal.setUserFacebookId("FACEBOOK_ID")
     Appodeal.setUserGender(AppodealUserGender.Male)
-    Appeal.setUserInterests("cars, games")
+    Appodeal.setUserInterests("cars, games")
     Appodeal.setUserOccupation(AppodealUserOccupation.University)
-    Appeal.setUserRelationship(AppodealUserRelationship.Dating)
+    Appodeal.setUserRelationship(AppodealUserRelationship.Dating)
     Appodeal.setUserSmokingAttitude(AppodealUserSmokingAttitude.Negative)
     Appodeal.setUserVkId("VK_ID")
 ```
