@@ -64,6 +64,7 @@ Appodeal iOS SDK works on >= iOS 7.1 version and is compatible with both ARC and
 * CoreTelefony
 * EventKit
 * EventKitUI
+* JavaScriptCore
 * libc++
 * libsqlite3.dylib
 * libxml2.2.dylib
