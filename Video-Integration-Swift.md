@@ -58,7 +58,7 @@ class ViewController: UIViewController, AppodealRewardedVideoDelegate {
         
     }
 
-    func rewardedVideoDidFinish() {
+    func rewardedVideoDidFinish(rewardAmount : NSUInteger, name rewardName: NSString) {
         
     }
 
@@ -116,7 +116,7 @@ class ViewController: UIViewController, AppodealVideoDelegate {
         
     }
 
-    func rewardedVideoDidFinish(rewardAmount : NSUInteger, name rewardName: NSString) {
+    func videoDidFinish() {
         
     }
 
