@@ -24,7 +24,7 @@ Requirements
     * Android SDK 3.2 or higher
     * 4.0 or higher
 * To deploy on iOS:
-    * Xcode 6.4 (iOS SDK 0.4.8). XCODE 7 (iOS SDK 0.4.9 and upper)
+    * Xcode 6.4 (iOS SDK 0.4.8 - deprecated). XCODE 7 (iOS SDK 0.6.0 and upper)
     * Deployment target of 7.1 or higher
     
 Downloads
