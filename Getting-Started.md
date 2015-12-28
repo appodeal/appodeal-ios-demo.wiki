@@ -80,6 +80,7 @@ Appodeal iOS SDK works on >= iOS 7.1 version and is compatible with both ARC and
 * MessageUI
 * MobileCoreServices
 * QuartzCore
+* SafariServices   
 * Security
 * Social
 * StoreKit
