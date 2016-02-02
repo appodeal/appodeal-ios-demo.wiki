@@ -43,16 +43,98 @@ After your initialize appodeal native ad object set delegate:
 ```
 Impliment the following functions 
 ```swift
-    func nativeAdServiceDidLoad(naiveAd: AppodealNativeAd)
+    func nativeAdServiceDidLoad(naiveAd: AppodealNativeAd!)
     func nativeAdServiceDidFailedToLoad()
 ```
 Method nativeAdServiceDidLoad return instance of native ad. You also call loadAd several times to get more native ad. 
 ```swift
-   func nativeAdServiceDidLoad(naiveAd: AppodealNativeAd)
+   func nativeAdServiceDidLoad(naiveAd: AppodealNativeAd!)
        adService.loadAd()
        //Do you staff here
 }
 ```
+## Using native media view
+
+AppodealNativeAd provides video ads. You can show it with AppodealNativeMediaView. That object created with native ad and rootViewController. Instance of AppodealNativeMediaView show image from native ad as placeholder. After this you can set boolean flags to mediaView: shouldAutoplay and fullscreenSupport. If you set shouldAutoplay to YES, and call prepareToPlay method and native ad contents video, media view start to cach video. When video will be ready mediaView show watch button. When user tap on button video start to play. This video can be skipped after 5 seconds. If fullscreenSupport set to YES and user tap on video mediaView show fullscreen. When video completed media view show image.
+
+```swift
+  func nativeAdServiceDidLoad(nativeAd: AppodealNativeAd!) {
+    var mediaVew = AppodealNativeMediaView!()
+    mediaVew =  AppodealNativeMediaView.init(nativeAd: nativeAd, andRootViewController: self)
+    mediaVew.frame = CGRectMake(0, 0, 100, 100)
+    self.view.addSubview(mediaVew)
+    mediaVew.shouldAutoplay = true
+    mediaVew.fullscreenSupport = true
+    mediaVew.prepareToPlay()
+  }
+```
+If you don't set shouldAutoplay to YES and want you also need to call prepareToPlay. After you need to call play method. Also you can set mute before playing video:
+```swift
+  func nativeAdServiceDidLoad(nativeAd: AppodealNativeAd!) {
+      var mediaVew = AppodealNativeMediaView!()
+      mediaVew =  AppodealNativeMediaView.init(nativeAd: nativeAd, andRootViewController: self)
+      mediaVew.frame = CGRectMake(0, 0, 100, 100)
+      self.view.addSubview(mediaVew)
+      mediaVew.shouldAutoplay = false
+      mediaVew.fullscreenSupport = true
+      mediaVew.prepareToPlay()
+      mediaVew.setMute(false)
+      mediaVew.play()
+  }
+```
+## Using native media view callbacks
+
+```swift
+class  YourViewController : UIViewController, AppodealNativeMediaViewDelegate {
+
+  func nativeAdServiceDidLoad(nativeAd: AppodealNativeAd!) {
+    var mediaVew = AppodealNativeMediaView!()
+    mediaVew =  AppodealNativeMediaView.init(nativeAd: nativeAd, andRootViewController: self)
+    mediaVew.frame = CGRectMake(0, 0, 100, 100)
+    self.view.addSubview(mediaVew)
+    mediaVew.shouldAutoplay = true
+    mediaView.delegate = self
+    mediaVew.fullscreenSupport = true
+    mediaVew.prepareToPlay()
+  }
+
+    //MARK: AppodealNAtiveAdServiceDelegate
+
+  func mediaViewReady() {
+      //Here you can call play if you don't use autoplay
+  }
+  func mediaViewError() {
+  }
+
+  func mediaViewStartPlaying(){  
+  }
+
+  func mediaViewPresentFullScreen(){  
+  }
+
+  func mediaViewCompleteVideoPlaying(){  
+  }
+
+  func mediaViewSkip(){  
+  }
+}
+```
+
+## Appodeal Ad Choices View
+
+Most of ads networks require to use daa privacy view in native ad. You should to create AppodealAdChoicesView and add it to your native view hierarchy. AppodealAdChoicesView mustn't overlap any assets or be overlapped by any assets. Size of this icon should be 24x24 or more. If this element not requier by networks ad choices view return nil. 
+
+```swift
+class YourViewController : UIViewController {
+  func nativeAdServiceDidLoad(nativeAd: AppodealNativeAd!) {
+          let adChoicesView = AppodealAdChoicesView.init(nativeAd: nativeAd)
+          adChoicesView.frame = CGRectMake(0, 0, 24, 24)
+          nativeView.addSubview(adChoicesView)
+      }
+```
+
+**Important:** If you use templates you don't need to do this.
+
 ## Appodeal native ad structure 
 Appodeal native ad contains next fields:
 
