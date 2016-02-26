@@ -27,7 +27,7 @@ platform :ios, '7.1'
 source 'https://github.com/appodeal/CocoaPods.git'
 source 'https://github.com/CocoaPods/Specs.git'
 
-pod 'Appodeal', '~> 0.8'
+pod 'Appodeal', '~> 0.9'
 
 target 'Your App Build Target Name' do
 
