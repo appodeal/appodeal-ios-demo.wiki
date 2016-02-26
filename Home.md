@@ -1,5 +1,5 @@
 # Appodeal iOS SDK   
-![](https://img.shields.io/badge/version-v0.8.1-brightgreen.svg) 
+![](https://img.shields.io/badge/version-v0.9.0-brightgreen.svg) 
 
 Thanks for taking a look at Appodeal! We take pride in having an easy-to-use, flexible monetization solution that works across multiple platforms.
 
@@ -32,7 +32,7 @@ Appodeal provides a sample integration project available on [GitHub]  (https://g
 ## Preparing Your Apps for iOS9 
 To avoid a major drop in revenue publishers should turn off App Transport Security until further notice.
 
-To ensure monetization with some adnetworks in Appodeal is not impacted, publishers should add the following to their plist file to allow any insecure connection:
+To ensure monetisation with some adnetworks in Appodeal is not impacted, publishers should add the following to their plist file to allow any insecure connection:
 
 ```
 <key>NSAppTransportSecurity</key> 
