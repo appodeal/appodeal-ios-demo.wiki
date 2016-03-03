@@ -4,8 +4,8 @@ provides the functionality for showing interstitials, banner and video ads.
 
 Requirements
 ------------
-* Xcode 6.4 (only iOS SDK 0.4.8 - deprecated). Xcode 7 (iOS SDK 0.6.0+)
-* Deployment target of 7.1 or higher
+* Xcode 7.2  
+* Deployment target of 8.0 or higher
 * [Install CocoaPods](http://guides.cocoapods.org/using/getting-started.html) to simplify dependency management
 
 Adding the SDK to your Xcode project
@@ -22,7 +22,7 @@ There are two ways to add the Appodeal SDK to your Xcode project:
 The Appodeal iOS SDK is available through [Cocoapods](http://cocoapods.org/), a popular dependency management system for Objective-C projects.
 To download and incorporate the Appodeal iOS SDK into your project using Cocoapods, add the following line to your project's Podfile:
 ```objective-c
-platform :ios, '7.1'   
+platform :ios, '8.0'   
 
 source 'https://github.com/appodeal/CocoaPods.git'
 source 'https://github.com/CocoaPods/Specs.git'
