@@ -287,5 +287,5 @@ And implement detachFromView method in case you change view for appodeal native 
 [_ad detachFromView];
 ```
 
-**Important**   
+**Important:**   
 Don`t use **UIButton** for CTA. Make custom **UIView** element.  
