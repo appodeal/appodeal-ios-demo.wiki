@@ -1,5 +1,5 @@
 # Appodeal iOS SDK
-![](https://img.shields.io/badge/version-v0.9.1-brightgreen.svg) [![](https://img.shields.io/badge/download-here-red.svg)](https://bitly.com/226sMhr?/a=github)  
+![](https://img.shields.io/badge/version-v0.9.1-brightgreen.svg) [![](https://img.shields.io/badge/download-here-red.svg)](https://bit.ly/1TCQwZg)  
 The Appodeal iOS SDK is a mediation network. It
 provides the functionality for showing interstitials, banner and video ads.
 
@@ -50,7 +50,7 @@ pod update
 
 ### Download SDK
 
-1. Download the [latest iOS SDK version](https://bitly.com/226sMhr?/a=github) and extract Appodeal iOS SDK.
+1. Download the [latest iOS SDK version](https://bit.ly/1TCQwZg) and extract Appodeal iOS SDK.
 2. Open your project in Xcode, then drag and drop **Appodeal.framework** and **Resources** folder onto your project or workspace (use the "Product Navigator view") and choose "Copy items into destination group's folder and click Finish".  
 
 ![](http://dl.dropbox.com/s/8z80aridd4gqxub/Screen%20Shot%202015-04-23%20at%204.30.58%20PM.png)
