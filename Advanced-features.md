@@ -3,6 +3,11 @@ To enable debug mode use following code before initialisation
 ```objective-c
 [Appodeal setDebugEnabled: YES]
 ```
+##Enabling test mode
+To enable test mode use following code before initialisation
+```objective-c
+[Appodeal setTestingEnabled: YES]
+```
 ##Checking if ad is loaded
 To check if interstitial is loaded:
 ```objective-c
