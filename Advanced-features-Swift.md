@@ -3,6 +3,11 @@ To enable debug mode use following code before initialisation
 ```swift
     Appodeal.setDebugEnabled(YES)
 ```
+##Enabling test mode
+To enable test mode use following code before initialisation
+```swift
+    Appodeal.setTestingEnabled(true);
+```
 ##Checking if ad is loaded
 To check if interstitial is loaded:
 ```swift
