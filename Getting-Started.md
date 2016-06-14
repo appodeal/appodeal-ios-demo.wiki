@@ -1,5 +1,5 @@
 # Appodeal iOS SDK
-![](https://img.shields.io/badge/version-v0.10.7-brightgreen.svg) [![](https://img.shields.io/badge/download-here-red.svg)](httsp://bit.ly/21jG1Ks)  
+![](https://img.shields.io/badge/version-v0.10.7-brightgreen.svg) [![](https://img.shields.io/badge/download-here-red.svg)](https://bit.ly/21jG1Ks)  
 The Appodeal iOS SDK is a mediation network. It
 provides the functionality for showing interstitials, banner and video ads.
 
