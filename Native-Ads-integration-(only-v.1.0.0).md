@@ -151,7 +151,7 @@ Most of ads networks require to use daa privacy view in native ad. You should ad
 
 If you want to use collection placer you should add APDNativeAdRenderView.h and APDCollectionViewPlacer.h in your view controller: 
 
-You should delegate APDCollectionViewPlacerDataSource, add APDCollectionViewPlacer object and initialize with yourCollectionView. If you want to ignore the setting of ad from the network: enable ignoreNetworkPlacerSettings APDCollectionViewPlacer object property and set your own ad with method setDefaultPostions:withDefaultRepeatingInterval:forAdType:
+You should delegate APDCollectionViewPlacerDataSource, add APDCollectionViewPlacer object and initialize with yourCollectionView.
 
 ```objective-c
 
@@ -160,6 +160,21 @@ You should delegate APDCollectionViewPlacerDataSource, add APDCollectionViewPlac
 @property (nonatomic, strong) APDCollectionViewPlacer * adPlacer;
 
 @end
+
+@implementation YourViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    self.adPlacer = [[APDCollectionViewPlacer alloc] initWithCollectionView:YOUR_COLLECTION_VIEW
+                                                             viewController:self
+                                                                 dataSource:self];   
+}
+```
+
+If you want to ignore the setting of ad from the network: enable ignoreNetworkPlacerSettings APDCollectionViewPlacer object property and set your own ad with method setDefaultPostions:withDefaultRepeatingInterval:forAdType:
+
+```objective-c
 
 @implementation YourViewController
 
