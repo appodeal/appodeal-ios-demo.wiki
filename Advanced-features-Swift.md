@@ -25,15 +25,11 @@ To check if banner is loaded:
 ```swift
     Appodeal.isReadyForShowWithStyle(AppodealShowStyle.BannerTop)
 //or
-    Appodeal.isReadyForShowWithStyle(AppodealShowStyle.BannerCenter)
-//or
     Appodeal.isReadyForShowWithStyle(AppodealShowStyle.BannerBottom)
 ```
 To check if rewarded (non skippable) is loaded:
 ```swift
     Appodeal.isReadyForShowWithStyle(AppodealShowStyle.RewardedVideo)
-//or
-    Appodeal.isReadyForShowWithStyle(AppodealShowStyle.NonSkippableVideo)
 ```
 ##Enabling or disabling automatic caching
 
@@ -62,23 +58,6 @@ To disable automatic caching for all ads use:
 ```swift
     Appodeal.setAutocache(NO, types: AppodealAdType.All)
 ``` 
-
-##Disabling networks
-```swift
-    Appodeal.disableNetworkForAdType(AppodealAdType.All name: kAppodealAdMobNetworkName)
-```     
-Available parameters are state in AppodealNetworkNames.h.
-
-Should be used before SDK initialization.
-
-##Disabling networks for ad type
-     
-Disabling specified network for specified adTypes. Example:
-
-```swift
-    Appodeal.disableNetworkForAdType(AppodealAdType.Banner | AppodealAdType.Interstitial
-                              name: kAppodealAdMobNetworkName)
-```   
 ##Disabling location permission check
 
 ```swift
