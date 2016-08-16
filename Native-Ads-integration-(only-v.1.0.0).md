@@ -231,6 +231,46 @@ To display ad should be returned UIView responding protocols <APDNativeAdRenderV
 
 ``` 
 
+In your custom view class should contain the required elements of ad and their placement on view
+
+```objective-c
+
+.h file
+
+@interface YourCustomViewClass : UIView <APDNativeAdRenderView>
+@end
+
+.m file
+
+@interface YourCustomViewClass ()
+
+@property (nonatomic, strong) UILabel* titleLabel;
+@property (nonatomic, strong) UILabel* descriptionLabel;
+@property (nonatomic, strong) UILabel* callToActionLabel;
+@property (nonatomic, strong) APDMediaView * mediaView;
+
+@end
+
+@implementation YourCustomViewClass
+
+- (instancetype) initWithFrame:(CGRect)frame {
+    self = [super initWithFrame:frame];
+    if (self) {
+       self.mediaView = [[APDMediaView alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
+       self.callToActionLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
+       self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
+       self.descriptionLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
+
+       [self addSubview:self.mediaView];
+       [self addSubview:self.callToActionLabel];
+       [self addSubview:self.titleLabel];
+       [self addSubview:self.descriptionLabel];
+    }
+    return self;
+}
+
+```
+
 For start loading ad is necessary to call the method fillCollectionView
 
 ```objective-c
