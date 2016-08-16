@@ -122,13 +122,17 @@ If basic integration is not appropriate due complex views hierarchy of your app 
     [super viewDidLoad];
 
     // required: init ad banner
-    AppodealBannerView *bannerView = [[AppodealBannerView alloc] initWithSize:kAppodealUnitSize_320x50 rootViewController:self];
+    APDBannerView * bannerView = [[APDBannerView alloc] initWithSize:kAPDAdSize320x50];
 
     // optional: set delegate
     bannerView.delegate = self;
 
+    bannerView.rootViewController = self;
+
     // required: add banner to superview and call -loadAd to start banner loading
+
     [self.view addSubview:bannerView];
+
     [bannerView loadAd];
 }
 
