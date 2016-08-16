@@ -37,7 +37,7 @@ class ViewController: UIViewController, AppodealInterstitialDelegate {
     
     //MARK: - AppodealInterstitialDelegate
     
-    func interstitialDidLoadAd() {
+    func interstitialDidLoadAdisPrecache(_ precache: Bool) {
         
     }
     
