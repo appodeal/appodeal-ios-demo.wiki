@@ -322,3 +322,182 @@ A list of methods that must be called with a prefix apd_ instead of the standard
 - (void)apd_selectItemAtIndexPath:(NSIndexPath *)indexPath animated:(BOOL)animated scrollPosition:(UICollectionViewScrollPosition)scrollPosition;
 
 - (NSArray *)apd_visibleCells;
+
+## Show native ads by usage table view placer
+
+If you want to use table placer you should add APDNativeAdRenderView.h and APDTableViewAdPlacer.h in your view controller: 
+
+You should delegate APDTableViewAdPlacerDataSource, add APDTableViewAdPlacer object and initialize with yourTableView.
+
+```objective-c
+
+@interface YourViewController () <APDTableViewAdPlacerDataSource, UITableViewDelegate, UITableViewDataSource>
+
+@property (nonatomic, strong) APDTableViewAdPlacer * adPlacer;
+
+@end
+
+@implementation YourViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    self.adPlacer = [[APDTableViewAdPlacer alloc] initWithTableView:YOUR_TABLE_VIEW
+                                                     viewController:self
+                                                         dataSource:self];   
+}
+```
+
+If you want to ignore the setting of ad from the network: enable ignoreNetworkPlacerSettings APDTableViewAdPlacer object property and set your own ad with method setDefaultPostions:withDefaultRepeatingInterval:forAdType:
+
+```objective-c
+
+@implementation YourViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    self.adPlacer = [[APDTableViewAdPlacer alloc] initWithTableView:YOUR_TABLE_VIEW
+                                                     viewController:self
+                                                         dataSource:self];
+    self.adPlacer.ignoreNetworkPlacerSettings = YES;
+    [self.adPlacer setDefaultPostions:@[[NSIndexPath indexPathForRow:2 inSection:0]]
+         withDefaultRepeatingInterval:4
+                            forAdType:APDAdTypeNativeAd];
+    
+}
+```
+
+To display ad should be returned UIView responding protocols <APDNativeAdRenderView> in APDTableViewAdPlacerDataSource delegate methods viewForPlacer:
+
+```objective-c
+
+@implementation YourViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    self.adPlacer = [[APDTableViewAdPlacer alloc] initWithTableView:YOUR_TABLE_VIEW
+                                                     viewController:self
+                                                         dataSource:self];
+    self.adPlacer.ignoreNetworkPlacerSettings = YES;
+    [self.adPlacer setDefaultPostions:@[[NSIndexPath indexPathForRow:2 inSection:0]]
+         withDefaultRepeatingInterval:4
+                            forAdType:APDAdTypeNativeAd];
+    
+}
+
+#pragma mark --- APDTableViewAdPlacerDataSource
+
+- (UIView<APDNativeAdRenderView> *)viewForPlacer:(APDTableViewAdPlacer *)placer {
+    if (!_nativeView) {
+        CGFloat width = YourNativeViewWidth;
+        CGFloat height = YourNativeViewHeiht;
+        APDNativeView * nativeView = [[APDNativeView alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
+        _nativeView = nativeView;
+    }
+   
+    return _nativeView;
+}
+
+``` 
+
+In your custom view class should contain the required elements of ad and their placement on view
+
+```objective-c
+
+.h file
+
+@interface YourCustomViewClass : UIView <APDNativeAdRenderView>
+@end
+
+.m file
+
+@interface YourCustomViewClass ()
+
+@property (nonatomic, strong) UILabel* titleLabel;
+@property (nonatomic, strong) UILabel* descriptionLabel;
+@property (nonatomic, strong) UILabel* callToActionLabel;
+@property (nonatomic, strong) APDMediaView * mediaView;
+
+@end
+
+@implementation YourCustomViewClass
+
+- (instancetype) initWithFrame:(CGRect)frame {
+    self = [super initWithFrame:frame];
+    if (self) {
+       self.mediaView = [[APDMediaView alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
+       self.callToActionLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
+       self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
+       self.descriptionLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
+
+       [self addSubview:self.mediaView];
+       [self addSubview:self.callToActionLabel];
+       [self addSubview:self.titleLabel];
+       [self addSubview:self.descriptionLabel];
+    }
+    return self;
+}
+
+```
+
+For start loading ad is necessary to call the method fillTable
+
+```objective-c
+
+- (void)viewWillAppear:(BOOL)animated {
+    [_adPlacer fillTable];
+}
+
+``` 
+
+A list of methods that must be called with a prefix apd_ instead of the standard methods 
+
+- (void)apd_beginUpdates;
+
+- (void)apd_endUpdates;
+
+- (void)apd_reloadData;
+
+- (void)apd_insertRowsAtIndexPaths:(NSArray *)indexPaths withRowAnimation:(UITableViewRowAnimation)animation;
+
+- (void)apd_deleteRowsAtIndexPaths:(NSArray *)indexPaths withRowAnimation:(UITableViewRowAnimation)animation;
+
+- (void)apd_reloadRowsAtIndexPaths:(NSArray *)indexPaths withRowAnimation:(UITableViewRowAnimation)animation;
+
+- (void)apd_moveRowAtIndexPath:(NSIndexPath *)indexPath toIndexPath:(NSIndexPath *)newIndexPath;
+
+- (void)apd_insertSections:(NSIndexSet *)sections withRowAnimation:(UITableViewRowAnimation)animation;
+
+- (void)apd_deleteSections:(NSIndexSet *)sections withRowAnimation:(UITableViewRowAnimation)animation;
+
+- (void)apd_reloadSections:(NSIndexSet *)sections withRowAnimation:(UITableViewRowAnimation)animation;
+
+- (void)apd_moveSection:(NSInteger)section toSection:(NSInteger)newSection;
+
+- (UITableViewCell *)apd_cellForRowAtIndexPath:(NSIndexPath *)indexPath;
+
+- (id)apd_dequeueReusableCellWithIdentifier:(NSString *)identifier forIndexPath:(NSIndexPath *)indexPath;
+
+- (void)apd_deselectRowAtIndexPath:(NSIndexPath *)indexPath animated:(BOOL)animated;
+
+- (NSIndexPath *)apd_indexPathForCell:(UITableViewCell *)cell;
+
+- (NSIndexPath *)apd_indexPathForRowAtPoint:(CGPoint)point;
+
+- (NSIndexPath *)apd_indexPathForSelectedRow;
+
+- (NSArray *)apd_indexPathsForRowsInRect:(CGRect)rect;
+
+- (NSArray *)apd_indexPathsForSelectedRows;
+
+- (NSArray *)apd_indexPathsForVisibleRows;
+
+- (CGRect)apd_rectForRowAtIndexPath:(NSIndexPath *)indexPath;
+
+- (void)apd_scrollToRowAtIndexPath:(NSIndexPath *)indexPath atScrollPosition:(UITableViewScrollPosition)scrollPosition animated:(BOOL)animated;
+
+- (void)apd_selectRowAtIndexPath:(NSIndexPath *)indexPath animated:(BOOL)animated scrollPosition:(UITableViewScrollPosition)scrollPosition;
+
+- (NSArray *)apd_visibleCells;
