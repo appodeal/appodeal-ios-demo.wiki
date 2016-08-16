@@ -63,69 +63,66 @@ Appodeal native ad contains next fields:
 
 ## Using native media view
 
-AppodealNativeAd provides video ads. You can show it with AppodealNativeMediaView. That object created with native ad and rootViewController. Instance of AppodealNativeMediaView show image from native ad as placeholder. After this you can set boolean flags to mediaView: shouldAutoplay and fullscreenSupport. If you set shouldAutoplay to YES, and call prepareToPlay method and native ad contents video, media view start to cach video. When video will be ready mediaView show watch button. When user tap on button video start to play. This video can be skipped after 5 seconds. If fullscreenSupport set to YES and user tap on video mediaView show fullscreen. When video completed media view show image.
+APDNativeAd provides video ads. You can show it with APDMediaView. That object created with native ad and rootViewController. Instance of APDMediaView show image from native ad as placeholder. After this you can set boolean flags to mediaView: skippable and muted. When video will be ready mediaView show watch button. When user tap on button video start to play. This video can be skipped after 5 seconds. When video completed media view show image.
 
 ```objective-c
-    - (void)nativeAdServiceDidLoad: (AppodealNativeAd*) nativeAd {
-      AppodealNativeMediaView* mediaView = [[AppodealNativeMediaView alloc] initWithNativeAd:nativeAd andRootViewController: self];
-      [mediaView setFrame:YOUR_OWN_FRAME];
-      [self.view addSubview: mediaView];
-      mediaView.shouldAutoplay = YES;
-      mediaView.fullscreenSupport = YES;
-      [mediaView prepareToPlay];
+- (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds {
+     if ([nativeAds count]) {
+        YourNaiveView * nativeView = [[YourNaiveView alloc] initWithFrame:YourNativeFrame];
+        APDNativeAd * nativeAd = [nativeAds firstObject];
+        APDMediaView * mediaView = [[APDMediaView alloc] initWithFrame:MediaViewFrame];
+        [mediaView setNativeAd:nativeAd rootViewController:self];
+
+        mediaView.muted = NO;
+        mediaView.skippable = YES;
+        
+        [nativeView addSubview:mediaView];
     }
-```
-If you don't set shouldAutoplay to YES and want you also need to call prepareToPlay. After you need to call play method. Also you can set mute before playing video:
-```objective-c
-    - (void)nativeAdServiceDidLoad: (AppodealNativeAd*) nativeAd {
-      AppodealNativeMediaView* mediaView = [[AppodealNativeMediaView alloc] initWithNativeAd:nativeAd andRootViewController: self];
-      [mediaView setFrame:YOUR_OWN_FRAME];
-      [self.view addSubview: mediaView];
-      mediaView.shouldAutoplay = NO;
-      mediaView.fullscreenSupport = YES;
-      [mediaView prepareToPlay];
-      [mediaView setMute: NO];
-      [media play];
-    }
+}
 ```
 ## Using native media view callbacks
 
 ```objective-c
-@interface YourViewController () <AppodealNativeMediaViewDelegate>
+@interface YourViewController () <APDMediaViewDelegate>
 
 @end
 
 @implementation YourViewController
 
-    - (void)nativeAdServiceDidLoad: (AppodealNativeAd*) nativeAd {
-      AppodealNativeMediaView* mediaView = [[AppodealNativeMediaView alloc] initWithNativeAd:nativeAd andRootViewController: self];
-      [mediaView setFrame:YOUR_OWN_FRAME];
-      [self.view addSubview: mediaView];
-      mediaView.delegate = self;
-      mediaView.shouldAutoplay = YES;
-      mediaView.fullscreenSupport = YES;
-      [mediaView prepareToPlay];
-    }
+- (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds {
+     if ([nativeAds count]) {
+        YourNaiveView * nativeView = [[YourNaiveView alloc] initWithFrame:YourNativeFrame];
+        APDNativeAd * nativeAd = [nativeAds firstObject];
+        APDMediaView * mediaView = [[APDMediaView alloc] initWithFrame:MediaViewFrame];
+        [mediaView setNativeAd:nativeAd rootViewController:self];
 
-    #pragma mark - AppodealNativeMediaViewDelegate
+        mediaView.muted = NO;
+        mediaView.skippable = YES;
+        mediaView.delegate = self;
+        
+        [nativeView addSubview:mediaView];
+    }
+}
 
-    - (void) mediaViewReady {
-      //Here you can call play if you don't use autoplay
-    }
-    - (void) mediaViewError{
-    }
+ #pragma mark - APDMediaViewDelegate
 
-    - (void) mediaViewStartPlaying{  
-    }
+// Call when video start playing
+- (void)mediaViewStartPlaying:(APDMediaView *)mediaView{
+}
 
-    - (void) mediaViewPresentFullScreen{  
-    }
+// Call when video finsih playing
+- (void)mediaViewFinishPlaying:(APDMediaView *)mediaView videoWasSkipped:(BOOL)wasSkipped{
+}
 
-    - (void) mediaViewCompleteVideoPlaying{  
-    }
+// Call wnen media view present fullscreen
+// If type APDMediaViewTypeIcon -mediaViewStartPlaying: call firstly!
+- (void)mediaViewDidPresentFullScreen:(APDMediaView *)mediaView{
 
-    - (void) mediaViewSkip{  
-    }
+
+// Call wnen media view dismiss fullscreen
+- (void)mediaViewDidDismissFullScreen:(APDMediaView *)mediaView{
+}
+
 ```
 
 ## Appodeal Ad Choices View
