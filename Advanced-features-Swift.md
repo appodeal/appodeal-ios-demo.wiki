@@ -54,10 +54,6 @@ To disable automatic caching for banners use, as default it's disabled:
 ```swift
     Appodeal.setAutocache(NO, types: AppodealAdType.Banner)
 ``` 
-To disable automatic caching for all ads use:
-```swift
-    Appodeal.setAutocache(NO, types: AppodealAdType.All)
-``` 
 ##Disabling location permission check
 
 ```swift
