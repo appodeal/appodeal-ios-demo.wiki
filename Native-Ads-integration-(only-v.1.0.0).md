@@ -20,29 +20,29 @@ Initialize Appodeal native ad loader object, you can do this in viewDidLoad meth
 
 ## Using NativeAd delegates
 
-Set your view controller as a delegate so it is able to receive callbacks from the native ad service.
-Add the AppodealNativeAdServiceDelegate to the header file
+Set your view controller as a delegate so it is able to receive callbacks from the native ad loader.
+Add the APDNativeAdLoaderDelegate to the header file
 ```objective-c
-@interface YourViewController : UIViewController <AppodealNativeAdServiceDelegate>
-@property (nonatomic, strong) AppodealNativeAdService* ad; // should insert
+@interface YourViewController : UIViewController <APDNativeAdLoaderDelegate>
+@property (nonatomic, strong) APDNativeAdLoader* nativeAdLoader; // should insert
 ```
-After your initialize appodeal native ad object set delegate:
+After your initialize appodeal native ad loader object set delegate:
 ```objective-c
 - (void)viewDidLoad{
-     _adService = [[AppodealNativeAdService alloc] init];
-     _adService.delegate = self;
-    [_adService loadAd];
+     _nativeAdLoader = [APDNativeAdLoader new];
+     _nativeAdLoader.delegate = self;
+    [_nativeAdLoader loadAdWithType:APDNativeAdTypeAuto capacity:CAPACITY_COUNT];
 }
 ```
 Impliment the following functions
 ```objective-c
-    - (void)nativeAdServiceDidLoad: (AppodealNativeAd*) nativeAd;
-    - (void)nativeAdServiceDidFailedToLoad;
+    - (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds;
+    - (void)nativeAdLoader:(APDNativeAdLoader *)loader didFailToLoadWithError:(NSError *)error;
 ```
-Method nativeAdServiceDidLoad return instance of native ad. You also call loadAd several times to get more native ad.
+Method nativeAdLoader:didLoadNativeAds return array of native ad. You also call loadAdWithType:capacity several times to get more native ad.
 ```objective-c
-- (void)nativeAdServiceDidLoad: (AppodealNativeAd*) nativeAd{
-     [self.adService loadAd];
+- (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds{
+     [_nativeAdLoader loadAdWithType:APDNativeAdTypeAuto capacity:CAPACITY_COUNT];
      //Do you staff here
 }
 ```
