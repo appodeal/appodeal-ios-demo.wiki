@@ -3,18 +3,18 @@ A "Native Ad"  gives you the opportunity to design and control the mobile app ad
 
 ## Basic integration
 
-Import the AppodealNativeAdService.h in your view controller and add the following lines to the header file for each view in which you would like to show an ad.
+Import the <Appodeal/Appodeal.h> in your view controller and add the following lines to the header file for each view in which you would like to show an ad.
 ```objective-c
-#import "AppodealNativeAdService.h"
+#import <Appodeal/Appodeal.h>
 @interface YourViewController : UIViewController
-@property (nonatomic, strong) AppodealNativeAdService* adService; // should insert
+@property (nonatomic, strong) APDNativeAdLoader* nativeAdLoader; // should insert
 ```
 
-Initialize Appodeal native ad service object, you can do this in viewDidLoad method and call loadAd method:
+Initialize Appodeal native ad loader object, you can do this in viewDidLoad method and call loadAdWithType:capacity method:
 ```objective-c
 - (void)viewDidLoad{
-    _adService = [[AppodealNativeAdService alloc] init];
-    [_adService loadAd];
+    _nativeAdLoader = [APDNativeAdLoader new];
+    [_nativeAdLoader loadAdWithType:APDNativeAdTypeAuto capacity:CAPACITY_COUNT];
 }
 ```
 
