@@ -123,7 +123,7 @@ class YourViewController : : UIViewController, AppodealBannerViewDelegate {
 }
 
 // optional: implement any of AppodealBannerViewDelegate methods
-    func bannerDidLoadAd() {
+    func bannerDidLoadAdisPrecache(_ precache: Bool) {
 
     }
 
