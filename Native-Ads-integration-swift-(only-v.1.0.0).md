@@ -6,46 +6,48 @@ A "Native Ad"  gives you the opportunity to design and control the mobile app ad
 Import the Appodeal in your view controller and add the following lines to the header file for each view in which you would like to show an ad.
 ```swift
 import Appeal
-class ViewController: UIViewController {
-   public var nativeAdLoader: APDNativeAdLoader
+class YourViewController: UIViewController {
+   public var nativeAdLoader: APDNativeAdLoader!
 }
 ```
 
-Initialize Appodeal native ad loader object, you can do this in viewDidLoad method and call loadAdWithType:capacity method:
-```objective-c
-- (void)viewDidLoad{
-    _nativeAdLoader = [APDNativeAdLoader new];
-    [_nativeAdLoader loadAdWithType:APDNativeAdTypeAuto capacity:CAPACITY_COUNT];
-}
+Initialize Appodeal native ad loader object, you can do this in viewDidLoad method and call loadAd
+```swift
+override func viewDidLoad() {
+        super.viewDidLoad()
+        nativeAdLoader.loadAd(with: APDNativeAdType, capacity: CAPACITY)
+    }
 ```
 
 ## Using NativeAd delegates
 
 Set your view controller as a delegate so it is able to receive callbacks from the native ad loader.
 Add the APDNativeAdLoaderDelegate to the header file
-```objective-c
-@interface YourViewController : UIViewController <APDNativeAdLoaderDelegate>
-@property (nonatomic, strong) APDNativeAdLoader* nativeAdLoader; // should insert
+```swift
+class YourViewController: UIViewController, APDNativeAdLoaderDelegate {
+   public var nativeAdLoader: APDNativeAdLoader!
+}
 ```
 After your initialize appodeal native ad loader object set delegate:
-```objective-c
+```swift
 - (void)viewDidLoad{
-     _nativeAdLoader = [APDNativeAdLoader new];
-     _nativeAdLoader.delegate = self;
-    [_nativeAdLoader loadAdWithType:APDNativeAdTypeAuto capacity:CAPACITY_COUNT];
+override func viewDidLoad() {
+        super.viewDidLoad()
+        nativeAdLoader.delegate = self
+        nativeAdLoader.loadAd(with: APDNativeAdType, capacity: CAPACITY)
+    }
 }
 ```
 Impliment the following functions
-```objective-c
-- (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds;
-- (void)nativeAdLoader:(APDNativeAdLoader *)loader didFailToLoadWithError:(NSError *)error;
+```swift
+public func nativeAdLoader(_ loader: APDNativeAdLoader!, didLoadNativeAds nativeAds: [AnyObject]!)
+public func nativeAdLoader(_ loader: APDNativeAdLoader!, didFailToLoadWithError error: Error!)
 ```
-Method nativeAdLoader:didLoadNativeAds return array of native ad. You also call loadAdWithType:capacity several times to get more native ad.
-```objective-c
-- (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds{
-     [_nativeAdLoader loadAdWithType:APDNativeAdTypeAuto capacity:CAPACITY_COUNT];
-     //Do you staff here
-}
+Method nativeAdLoader:didLoadNativeAds return array of native ad. You also call loadAdWithType several times to get more native ad.
+```swift
+    func nativeAdLoader(_ loader: APDNativeAdLoader!, didLoadNativeAds nativeAds: [AnyObject]!) {
+        nativeAdLoader.loadAd(with: APDNativeAdType, capacity: CAPACITY)
+    }
 ```
 ## Appodeal native ad structure
 
