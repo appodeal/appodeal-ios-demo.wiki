@@ -124,7 +124,7 @@ If basic integration is not appropriate due complex views hierarchy of your app 
     // required: init ad banner
     APDBannerView * bannerView = [[APDBannerView alloc] initWithSize:kAPDAdSize320x50];
 
-    // optional: set delegate
+    // optional: set delegate and rootViewController
     bannerView.delegate = self;
 
     bannerView.rootViewController = self;
@@ -137,17 +137,16 @@ If basic integration is not appropriate due complex views hierarchy of your app 
 }
 
 // optional: implement any of AppodealBannerViewDelegate methods
-- (void)bannerViewDidLoadAd:(AppodealBannerView *)bannerView {
-    NSLog(@"Banner %@ did load!", bannerView);
-}
 
-- (void)bannerViewDidInteract:(AppodealBannerView *)bannerView {
-    NSLog(@"Banner %@ did interact", bannerView);
-}
+- (void)bannerViewDidLoadAd:(APDBannerView *)bannerView;
 
-- (void)bannerView:(AppodealBannerView *)bannerView didFailToLoadAdWithError:(NSError *)error {
-    NSLog(@"Banner %@ did fail with error: %@", bannerView, error);
-}
+- (void)precacheBannerViewDidLoadAd:(APDBannerView *)precacheBannerView;
+
+- (void)bannerViewDidRefresh:(APDBannerView *)bannerView;
+
+- (void)bannerView:(APDBannerView *)bannerView didFailToLoadAdWithError:(NSError *)error;
+
+- (void)bannerViewDidReceiveTapAction:(APDBannerView *)bannerView;
 
 @end
 
