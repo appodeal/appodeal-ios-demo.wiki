@@ -67,6 +67,10 @@ To handle this events you need implement any of optional methods of `AppodealRew
 - (void)rewardedVideoDidFinish:(NSUInteger)rewardAmount name:(NSString *)rewardName {
      NSLog(@"video ad has been finished and user should be rewarded with %@ %@", @(rewardAmount), rewardName);
 }
+
+- (void)rewardedVideoDidClick {
+     NSLog(@"video did click");
+}
 ```
 
 
