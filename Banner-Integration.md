@@ -112,7 +112,7 @@ If basic integration is not appropriate due complex views hierarchy of your app 
 #import "YourViewController.h"
 #import <Appodeal/Appodeal.h>
 
-@interface YourViewController () <AppodealBannerViewDelegate>
+@interface YourViewController () <APDBannerViewDelegate>
 @end
 
 @implementation YourViewController
@@ -136,7 +136,7 @@ If basic integration is not appropriate due complex views hierarchy of your app 
     [bannerView loadAd];
 }
 
-// optional: implement any of AppodealBannerViewDelegate methods
+// optional: implement any of APDBannerViewDelegate methods
 
 - (void)bannerViewDidLoadAd:(APDBannerView *)bannerView;
 
