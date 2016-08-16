@@ -100,7 +100,7 @@ To handle this events you need implement any of optional methods of `AppodealVid
 #import "YourViewController.h"
 #import <Appodeal/Appodeal.h>
 
-@interface YourViewController () <AppodealVideoDelegate>
+@interface YourViewController () <AppodealSkippableVideoDelegate>
 
 @end
 
@@ -111,27 +111,31 @@ To handle this events you need implement any of optional methods of `AppodealVid
     [super viewDidLoad];
 
      // set delegate
-    [Appodeal setVideoDelegate:self];
+    [Appodeal setSkippableVideoDelegate:self];
 }
 
-- (void)videoDidLoadAd {
+- (void)skippableVideoDidLoadAd {
      NSLog(@"video ad did load");
 }
 
-- (void)videoDidFailToLoadAd {
+- (void)skippableVideoDidFailToLoadAd {
      NSLog(@"video ad failed to load");
 }
 
-- (void)videoDidPresent {
+- (void)skippableVideoDidPresent {
      NSLog(@"video ad did present");
 }
 
-- (void)videoWillDismiss {
+- (void)skippableVideoWillDismiss {
      NSLog(@"video ad has been closed or dismissed");
 }
 
-- (void)videoDidFinish {
+- (void)skippableVideoDidFinish {
      NSLog(@"video ad has been finished and user should be rewarded");
+}
+
+- (void)skippableVideoDidClick {
+     NSLog(@"video did click");
 }
 ```
 
