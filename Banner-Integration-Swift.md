@@ -73,13 +73,6 @@ For example:
 // pin ad banner at Top of the screen
 Appodeal.showAd(AppodealShowStyle.BannerTop, rootViewController: self)
 ```
-`BannerCenter` - pins ad banner at center
-
-For example:
-```swift
-// pin ad banner at Center of the screen
-Appodeal.showAd(AppodealShowStyle.BannerCenter, rootViewController: self);
-```
 You can also adds Appodeal banner to your view hierarchy manually.
 
 For example:
