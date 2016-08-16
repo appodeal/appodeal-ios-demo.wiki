@@ -187,9 +187,39 @@ If you want to ignore the setting of ad from the network: enable ignoreNetworkPl
     self.adPlacer.ignoreNetworkPlacerSettings = YES;
     [self.adPlacer setDefaultPostions:@[[NSIndexPath indexPathForRow:2 inSection:0]]
          withDefaultRepeatingInterval:4
-                            forAdType:self.adType];
+                            forAdType:APDAdTypeNativeAd];
     
 }
+```
+
+To display ad should be returned UIView responding protocols <APDNativeAdRenderView> in APDCollectionViewPlacerDataSource delegate methods viewForPlacer:
+
+```objective-c
+
+@implementation YourViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    self.adPlacer = [[APDCollectionViewPlacer alloc] initWithCollectionView:YOUR_COLLECTION_VIEW
+                                                             viewController:self
+                                                                 dataSource:self];
+    self.adPlacer.ignoreNetworkPlacerSettings = YES;
+    [self.adPlacer setDefaultPostions:@[[NSIndexPath indexPathForRow:2 inSection:0]]
+         withDefaultRepeatingInterval:4
+                            forAdType:APDAdTypeNativeAd];
+    
+}
+
+#pragma mark --- APDCollectionViewPlacerDataSource
+
+- (UIView<APDNativeAdRenderView> *)viewForPlacer:(APDCollectionViewPlacer *)placer {
+    CGFloat width = YourNativeAdWidth;
+    CGFloat heigth = YourNativeAdHeight;
+    YourNativeViewClass * nativeView = [[YourNativeViewClass alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
+    return nativeView;
+}
+
 ```
 
 **Important:** don’t forget to intitalize  AppodealNativeAdViewAttributes. You can customize default templates by attributes before initializing templates.
