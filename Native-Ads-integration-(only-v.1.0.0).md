@@ -58,8 +58,8 @@ Appodeal native ad contains next fields:
 | NSString *callToActionText | required field | call to action text|
 | NSString *contentRating | unrequited field | content rating |
 | NSNumber *starRating | unrequired field | means of star rating |
-| AppodealImage *image | contains image size and url, unrequired field | image |
-| AppodealImage *icon | contains icon size and url, required field | icon |
+| APDImage *mainImage | contains image size and url, unrequired field | image |
+| APDImage *iconImage | contains icon size and url, required field | icon |
 
 ## Using native media view
 
