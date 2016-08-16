@@ -30,8 +30,6 @@ To check if banner is loaded:
 To check if rewarded (non skippable) is loaded:
 ```objective-c
 [Appodeal isReadyForShowWithStyle: AppodealShowStyleRewardedVideo];
-//or
-[Appodeal isReadyForShowWithStyle: AppodealShowStyleNonSkippableVideo];
 ```
 ##Enabling or disabling automatic caching
 
