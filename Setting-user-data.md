@@ -4,8 +4,6 @@ To obtain reference to the user settings, please call this before Appodeal initi
 
 |   |   |   |
 |---|---|---|
-| +(void)setUserVkId: | NSString | user vk ID |
-| +(void)setUserFacebookId | NSString | user Facebook ID |
 | +(void)setUserEmail | NSString | user email |
 | +(void)setUserBirthday | NSDate | user birthday |
 | +(void)setUserAge | NSUInteger | user age |
@@ -21,11 +19,9 @@ To obtain reference to the user settings, please call this before Appodeal initi
     [Appodeal setUserAlcoholAttitude:AppodealUserAlcoholAttitudeNeutral];
     [Appodeal setUserBirthday:[NSDate date]];
     [Appodeal setUserEmail:@"example@email.com"];
-    [Appodeal setUserFacebookId:@"FACEBOOK_ID"];
     [Appodeal setUserGender:AppodealUserGenderMale];
     [Appodeal setUserInterests:@"cars, games"];
     [Appodeal setUserOccupation:AppodealUserOccupationUniversity];
     [Appodeal setUserRelationship:AppodealUserRelationshipDating];
     [Appodeal setUserSmokingAttitude:AppodealUserSmokingAttitudeNegative];
-    [Appodeal setUserVkId:@"VK_ID"];
 ```
