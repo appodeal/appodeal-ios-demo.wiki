@@ -25,8 +25,6 @@ To check if banner is loaded:
 ```objective-c
 [Appodeal isReadyForShowWithStyle: AppodealShowStyleBannerTop];
 //or
-[Appodeal isReadyForShowWithStyle: AppodealShowStyleBannerCenter];
-//or
 [Appodeal isReadyForShowWithStyle: AppodealShowStyleBannerBottom]
 ```
 To check if rewarded (non skippable) is loaded:
