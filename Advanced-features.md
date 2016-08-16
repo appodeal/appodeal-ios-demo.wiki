@@ -54,14 +54,9 @@ To disable automatic caching for banners use, as default it's disabled:
 ```objective-c
 [Appodeal setAutocache: NO types:AppodealAdTypeBanner];
 ``` 
-To disable automatic caching for all ads use:
-```objective-c
-[Appodeal setAutocache: NO types:AppodealAdTypeAll];
-``` 
-
 ##Disabling networks
 ```objective-c
-[Appodeal disableNetworkForAdType:AppodealAdTypeAll name:kAppodealAdMobNetworkName];
+[Appodeal disableNetworkForAdType:AppodealAdTypeBanner | AppodealAdTypeInterstitial name:kAppodealAdMobNetworkName];
 ```     
 Available parameters are state in AppodealNetworkNames.h.
 
