@@ -30,13 +30,11 @@ class YourViewController: UIViewController, APDNativeAdLoaderDelegate {
 ```
 After your initialize appodeal native ad loader object set delegate:
 ```swift
-- (void)viewDidLoad{
 override func viewDidLoad() {
         super.viewDidLoad()
         nativeAdLoader.delegate = self
         nativeAdLoader.loadAd(with: APDNativeAdType, capacity: CAPACITY)
     }
-}
 ```
 Impliment the following functions
 ```swift
