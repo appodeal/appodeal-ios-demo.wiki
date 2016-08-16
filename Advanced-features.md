@@ -61,14 +61,6 @@ To disable automatic caching for banners use, as default it's disabled:
 Available parameters are state in AppodealNetworkNames.h.
 
 Should be used before SDK initialization.
-
-##Disabling networks for ad type
-     
-Disabling specified network for specified adTypes. Example:
-
-```objective-c
- [Appodeal disableNetworkForAdType: AppodealAdTypeBanner | AppodealAdTypeInterstitial
-                              name: kAppodealAdMobNetworkName];
 ```   
 ##Disabling location permission check
 
