@@ -53,73 +53,64 @@ Appodeal native ad contains next fields:
 
 |   |   |   |
 |---|---|---|
-| NSString *title; | required field | title of ads |
-| NSString *subtitle | unrequired field| | subtitle of ads |
-| NSString *descriptionText | unrequired field | description of ads |
-| NSString *callToActionText | required field | call to action text|
-| NSString *contentRating | unrequited field | content rating |
-| NSNumber *starRating | unrequired field | means of star rating |
-| APDImage *mainImage | contains image size and url, unrequired field | image |
-| APDImage *iconImage | contains icon size and url, required field | icon |
+| title: NSString | required field | title of ads |
+| subtitle: NSString | unrequired field| | subtitle of ads |
+| descriptionText: NSString | unrequired field | description of ads |
+| callToActionText: NSString | required field | call to action text|
+| contentRating: NSString | unrequited field | content rating |
+| starRating: NSNumber | unrequired field | means of star rating |
+| mainImage: APDImage | contains image size and url, unrequired field | image |
+| iconImage: APDImage | contains icon size and url, required field | icon |
 
 ## Using native media view
 
 APDNativeAd provides video ads. You can show it with APDMediaView. That object created with native ad and rootViewController. Instance of APDMediaView show image from native ad as placeholder. After this you can set boolean flags to mediaView: skippable and muted. When video will be ready mediaView show watch button. When user tap on button video start to play. This video can be skipped after 5 seconds. When video completed media view show image.
 
-```objective-c
-- (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds {
-
-    YourNaiveView * nativeView = [[YourNaiveView alloc] initWithFrame:YourNativeFrame];
-    APDNativeAd * nativeAd = [nativeAds firstObject];
-    APDMediaView * mediaView = [[APDMediaView alloc] initWithFrame:MediaViewFrame];
-    [mediaView setNativeAd:nativeAd rootViewController:self];
-
-    mediaView.muted = NO;
-    mediaView.skippable = YES;
+```swift
+func nativeAdLoader(_ loader: APDNativeAdLoader!, didLoadNativeAds nativeAds: [AnyObject]!) {
+        var nativeView: UIView = UIView.init(frame: FRAME)
+        var nativeAd:APDNativeAd = nativeAds.first!
+        var mediaView = APDMediaView.init(frame: MediaViewFrame)
+        mediaView.setNativeAd(nativeAd, self)
         
-    [nativeView addSubview:mediaView];
+        mediaView.muted = false
+        mediaView.skippable = true
+        
+        nativeView.addSubview(mediaView);        
 }
+
 ```
 ## Using native media view callbacks
 
-```objective-c
-@interface YourViewController () <APDMediaViewDelegate>
-
-@end
-
-@implementation YourViewController
-
-- (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds {
-
-    YourNaiveView * nativeView = [[YourNaiveView alloc] initWithFrame:YourNativeFrame];
-    APDNativeAd * nativeAd = [nativeAds firstObject];
-    APDMediaView * mediaView = [[APDMediaView alloc] initWithFrame:MediaViewFrame];
-    [mediaView setNativeAd:nativeAd rootViewController:self];
-
-    mediaView.muted = NO;
-    mediaView.skippable = YES;
-    mediaView.delegate = self;
+```swift
+class ViewController: UIViewController, APDMediaViewDelegate {
+func nativeAdLoader(_ loader: APDNativeAdLoader!, didLoadNativeAds nativeAds: [AnyObject]!) {
+        var nativeView: UIView = UIView.init(frame: FRAME)
+        var nativeAd:APDNativeAd = nativeAds.first!
+        var mediaView = APDMediaView.init(frame: MediaViewFrame)
+        mediaView.setNativeAd(nativeAd, self)
         
-    [nativeView addSubview:mediaView];
+        mediaView.muted = false
+        mediaView.skippable = true
+        mediaView.delegate = self
+
+        nativeView.addSubview(mediaView);        
 }
+    // Call when video start playing
+    func mediaViewStartPlaying(_ mediaView: APDMediaView!){
+    }
+    
+    // Call when video finsih playing
+    optional public func mediaViewFinishPlaying(_ mediaView: APDMediaView!, videoWasSkipped wasSkipped: Bool)
 
- #pragma mark - APDMediaViewDelegate
-
-// Call when video start playing
-- (void)mediaViewStartPlaying:(APDMediaView *)mediaView{
-}
-
-// Call when video finsih playing
-- (void)mediaViewFinishPlaying:(APDMediaView *)mediaView videoWasSkipped:(BOOL)wasSkipped{
-}
-
-// Call wnen media view present fullscreen
-// If type APDMediaViewTypeIcon -mediaViewStartPlaying: call firstly!
-- (void)mediaViewDidPresentFullScreen:(APDMediaView *)mediaView{
-
-
-// Call wnen media view dismiss fullscreen
-- (void)mediaViewDidDismissFullScreen:(APDMediaView *)mediaView{
+    // Call wnen media view present fullscreen
+    // If type APDMediaViewTypeIcon -mediaViewStartPlaying: call firstly!
+    func mediaViewDidPresentFullScreen(_ mediaView: APDMediaView!) {
+    }
+    
+    // Call wnen media view dismiss fullscreen
+    optional public func mediaViewDidDismissFullScreen(_ mediaView: APDMediaView!) {
+    }
 }
 
 ```
@@ -128,30 +119,25 @@ APDNativeAd provides video ads. You can show it with APDMediaView. That object c
 
 Most of ads networks require to use daa privacy view in native ad. You should add it to your native view hierarchy. Ad choices view mustn't overlap any assets or be overlapped by any assets. Size of this icon should be 24x24 or more. If this element not requier by networks ad choices view return nil. 
 
-```objective-c
-@interface YourViewController ()
+```swift
 
-@end
-
-@implementation YourViewController
-
-- (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds{
-
-    YourNaiveView * nativeView = [[YourNaiveView alloc] initWithFrame: YourNaiveFrame];
-    APDNativeAd * nativeAd = [nativeAds firstObject];
-    UIView * adChoicesView = nativeAd.adChoicesView;
-    [adChoicesView setFrame:CGRectMake(0,0,24,24)];
-    [nativeView addSubview:adChoicesView];
+func nativeAdLoader(_ loader: APDNativeAdLoader!, didLoadNativeAds nativeAds: [AnyObject]!) {
+        var nativeView: UIView = UIView.init(frame: FRAME)
+        var nativeAd:APDNativeAd = nativeAds.first!
+        var adChoicesView: UIView = nativeAd.adChoicesView!;
+       adChoicesView.frame = CGRect(x: 0, y: 0, width: 24, height: 24)
+       nativeView.addSubview(adChoicesView)        
 }
+
 ```
 
 You also can use your own view to display native ad. When you do this don’t forget to call attachToView method.
-```objective-c
-[_ad attachToView: customView viewController:self];
+```swift
+_ad.attach(customView, self)
 ```
 And implement detachFromView method in case you change view for appodeal native ads:
-```objective-c
-[_ad detachFromView];
+```swift
+ad.detachFromView()
 ```
 
 **Important:** If you use placer you don't need to do this.
