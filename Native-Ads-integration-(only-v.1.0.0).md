@@ -35,8 +35,7 @@ After your initialize appodeal native ad loader object set delegate:
 }
 ```
 Impliment the following functions
-```
-objective-c
+```objective-c
 - (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds;
 - (void)nativeAdLoader:(APDNativeAdLoader *)loader didFailToLoadWithError:(NSError *)error;
 ```
