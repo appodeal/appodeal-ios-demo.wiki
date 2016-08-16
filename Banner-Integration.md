@@ -38,11 +38,15 @@ To handle callbacks you need implement `AppodealBannerDelegate` protocol.
 
 @optional
 
-- (void)bannerDidLoadAd;
+- (void)interstitialDidLoadAdisPrecache:(BOOL)recache;
 
-- (void)bannerDidFailToLoadAd;
+- (void)interstitialDidFailToLoadAd;
 
-- (void)bannerDidClick;
+- (void)interstitialWillPresent;
+
+- (void)interstitialDidDismiss;
+
+- (void)interstitialDidClick;
 
 @end
 ```
