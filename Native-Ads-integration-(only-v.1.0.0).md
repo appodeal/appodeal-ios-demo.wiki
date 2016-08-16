@@ -136,7 +136,7 @@ Most of ads networks require to use daa privacy view in native ad. You should ad
 
 - (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds{
 
-    UIView * nativeView = [[UIView alloc] initWithFrame:self.view.frame];
+    YourNaiveView * nativeView = [[YourNaiveView alloc] initWithFrame: YourNaiveFrame];
     APDNativeAd * nativeAd = [nativeAds firstObject];
     UIView * adChoicesView = nativeAd.adChoicesView;
     [adChoicesView setFrame:CGRectMake(0,0,24,24)];
