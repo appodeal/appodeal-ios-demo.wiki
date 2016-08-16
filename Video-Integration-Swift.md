@@ -90,7 +90,7 @@ To handle this events you need implement any of optional methods of `AppodealVid
 import UIKit
 import Appodeal
 
-class ViewController: UIViewController, AppodealVideoDelegate {
+class ViewController: UIViewController, AppodealSkippableVideoDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -98,25 +98,25 @@ class ViewController: UIViewController, AppodealVideoDelegate {
         Appodeal.setVideoDelegate(self)
     }
     
-    //MARK: - AppodealVideoDelegate
+    //MARK: - AppodealSkippableVideoDelegate
     
-    func videoDidLoadAd() {
+    func skippableVideoDidLoadAd() {
         
     }
     
-    func videoDidFailToLoadAd() {
+    func skippableVideoDidFailToLoadAd() {
         
     }
 
-    func videoDidPresent() {
+    func skippableVideoDidPresent() {
         
     }
 
-    func videoWillDismiss() {
+    func skippableVideoWillDismiss() {
         
     }
 
-    func videoDidFinish() {
+    func skippableVideoDidFinish() {
         
     }
 
