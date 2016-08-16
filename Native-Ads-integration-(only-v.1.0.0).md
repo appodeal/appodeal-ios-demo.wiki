@@ -144,44 +144,36 @@ Most of ads networks require to use daa privacy view in native ad. You should ad
 }
 ```
 
-**Important:** If you use helper you don't need to do this.
+**Important:** If you use placer you don't need to do this.
 
 
-## Show native ads by usage helper
+## Show native ads by usage collection placer
 
-Appodeal SDK provides 5 types of default templates for native ads:
-* AppodealNativeAdTypeNewsFeed
-* AppodealNativeAdTypeContentStream
-* AppodealNativeAdTypeContentWall
-* AppodealNativeAdTypeBanner320x50
-* AppodealNativeAdTypeBanner728x90
+If you want to use collection placer you should add APDNativeAdRenderView.h and APDCollectionViewPlacer.h in your view controller: 
 
-If you want to use some of this templates you should add AppodealNativeAdView.h and AppodealNativeAd.h in your view contoller:
+You should delegate APDCollectionViewPlacerDataSource, add APDCollectionViewPlacer object and initialize with yourCollectionView. If you want to ignore the setting of ad from the network: enable ignoreNetworkPlacerSettings APDCollectionViewPlacer object property and set your own ad with method setDefaultPostions:withDefaultRepeatingInterval:forAdType:
+
 ```objective-c
-#import "AppodealNativeAd.h"
-#import "AppodealNativeAdView.h "
-#import "AppodealNativeAdService.h"
 
-@interface YourViewController : UIViewController <AppodealNativeAdServiceDelegate>
+@interface YourViewController () <APDCollectionViewPlacerDataSource, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout>
 
-@property (nonatomic, strong) AppodealNativeAdView* adView;
-@property (nonatomic, strong) AppodealNativeAdService* adService;
-```
+@property (nonatomic, strong) APDCollectionViewPlacer * adPlacer;
 
-You should delegate AppodealNativeAdServiceDelegate, initialize and load native ad and initialize nativeAdView when native ad did load. You can use following code to do this:
-```objective-c
-- (void)viewDidLoad{
-    self.adService = [[AppodealNativeAdService alloc] init];
-    self.adService.delegate = self;
-    [self.adService loadAd];
-}
-- (void)nativeAdServiceDidLoad: (AppodealNativeAd*) nativeAd{
-    AppodealNativeAdViewAttributes* attributes = [[AppodealNativeAdViewAttributes alloc] init];
-    AppodealNativeAdView* adView = [AppodealNativeAdView nativeAdWithType: AppodealNativeAdTypeNewsFeed
-                                                              andNativeAd: nativeAd
-                                                            andAttributes: attributes
-                                                       rootViewController: self];
-    [self.view addSubview: adView];
+@end
+
+@implementation YourViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    self.adPlacer = [[APDCollectionViewPlacer alloc] initWithCollectionView:YOUR_COLLECTION_VIEW
+                                                             viewController:self
+                                                                 dataSource:self];
+    self.adPlacer.ignoreNetworkPlacerSettings = YES;
+    [self.adPlacer setDefaultPostions:@[[NSIndexPath indexPathForRow:2 inSection:0]]
+         withDefaultRepeatingInterval:4
+                            forAdType:self.adType];
+    
 }
 ```
 
