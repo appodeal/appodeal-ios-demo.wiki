@@ -231,7 +231,7 @@ To display ad should be returned UIView responding protocols <APDNativeAdRenderV
 
 ``` 
 
-For start loading ad is necessary to call the method fillCollectionView;
+For start loading ad is necessary to call the method fillCollectionView
 
 ```objective-c
 
@@ -240,3 +240,45 @@ For start loading ad is necessary to call the method fillCollectionView;
 }
 
 ``` 
+
+A list of methods that must be called with a prefix apd_ instead of the standard methods 
+
+- (void)apd_reloadData;
+
+- (void)apd_insertItemsAtIndexPaths:(NSArray *)indexPaths;
+
+- (void)apd_deleteItemsAtIndexPaths:(NSArray *)indexPaths;
+
+- (void)apd_reloadItemsAtIndexPaths:(NSArray *)indexPaths;
+
+- (void)apd_moveItemAtIndexPath:(NSIndexPath *)indexPath toIndexPath:(NSIndexPath *)newIndexPath;
+
+- (void)apd_insertSections:(NSIndexSet *)sections;
+
+- (void)apd_deleteSections:(NSIndexSet *)sections;
+
+- (void)apd_reloadSections:(NSIndexSet *)sections;
+
+- (void)apd_moveSection:(NSInteger)section toSection:(NSInteger)newSection;
+
+- (UICollectionViewCell *)apd_cellForItemAtIndexPath:(NSIndexPath *)indexPath;
+
+- (id)apd_dequeueReusableCellWithReuseIdentifier:(NSString *)identifier forIndexPath:(NSIndexPath*)indexPath;
+
+- (void)apd_deselectItemAtIndexPath:(NSIndexPath *)indexPath animated:(BOOL)animated;
+
+- (NSIndexPath *)apd_indexPathForCell:(UICollectionViewCell *)cell;
+
+- (NSIndexPath *)apd_indexPathForItemAtPoint:(CGPoint)point;
+
+- (NSArray *)apd_indexPathsForSelectedItems;
+
+- (NSArray *)apd_indexPathsForVisibleItems;
+
+- (UICollectionViewLayoutAttributes *)apd_layoutAttributesForItemAtIndexPath:(NSIndexPath *)indexPath;
+
+- (void)apd_scrollToItemAtIndexPath:(NSIndexPath *)indexPath atScrollPosition:(UICollectionViewScrollPosition)scrollPosition animated:(BOOL)animated;
+
+- (void)apd_selectItemAtIndexPath:(NSIndexPath *)indexPath animated:(BOOL)animated scrollPosition:(UICollectionViewScrollPosition)scrollPosition;
+
+- (NSArray *)apd_visibleCells;
