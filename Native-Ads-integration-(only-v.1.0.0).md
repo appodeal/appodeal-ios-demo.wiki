@@ -67,17 +67,16 @@ APDNativeAd provides video ads. You can show it with APDMediaView. That object c
 
 ```objective-c
 - (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds {
-     if ([nativeAds count]) {
-        YourNaiveView * nativeView = [[YourNaiveView alloc] initWithFrame:YourNativeFrame];
-        APDNativeAd * nativeAd = [nativeAds firstObject];
-        APDMediaView * mediaView = [[APDMediaView alloc] initWithFrame:MediaViewFrame];
-        [mediaView setNativeAd:nativeAd rootViewController:self];
 
-        mediaView.muted = NO;
-        mediaView.skippable = YES;
+    YourNaiveView * nativeView = [[YourNaiveView alloc] initWithFrame:YourNativeFrame];
+    APDNativeAd * nativeAd = [nativeAds firstObject];
+    APDMediaView * mediaView = [[APDMediaView alloc] initWithFrame:MediaViewFrame];
+    [mediaView setNativeAd:nativeAd rootViewController:self];
+
+    mediaView.muted = NO;
+    mediaView.skippable = YES;
         
-        [nativeView addSubview:mediaView];
-    }
+    [nativeView addSubview:mediaView];
 }
 ```
 ## Using native media view callbacks
@@ -90,18 +89,17 @@ APDNativeAd provides video ads. You can show it with APDMediaView. That object c
 @implementation YourViewController
 
 - (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds {
-     if ([nativeAds count]) {
-        YourNaiveView * nativeView = [[YourNaiveView alloc] initWithFrame:YourNativeFrame];
-        APDNativeAd * nativeAd = [nativeAds firstObject];
-        APDMediaView * mediaView = [[APDMediaView alloc] initWithFrame:MediaViewFrame];
-        [mediaView setNativeAd:nativeAd rootViewController:self];
 
-        mediaView.muted = NO;
-        mediaView.skippable = YES;
-        mediaView.delegate = self;
+    YourNaiveView * nativeView = [[YourNaiveView alloc] initWithFrame:YourNativeFrame];
+    APDNativeAd * nativeAd = [nativeAds firstObject];
+    APDMediaView * mediaView = [[APDMediaView alloc] initWithFrame:MediaViewFrame];
+    [mediaView setNativeAd:nativeAd rootViewController:self];
+
+    mediaView.muted = NO;
+    mediaView.skippable = YES;
+    mediaView.delegate = self;
         
-        [nativeView addSubview:mediaView];
-    }
+    [nativeView addSubview:mediaView];
 }
 
  #pragma mark - APDMediaViewDelegate
@@ -127,27 +125,29 @@ APDNativeAd provides video ads. You can show it with APDMediaView. That object c
 
 ## Appodeal Ad Choices View
 
-Most of ads networks require to use daa privacy view in native ad. You should to create AppodealAdChoicesView and add it to your native view hierarchy. AppodealAdChoicesView mustn't overlap any assets or be overlapped by any assets. Size of this icon should be 24x24 or more. If this element not requier by networks ad choices view return nil. 
+Most of ads networks require to use daa privacy view in native ad. You should add it to your native view hierarchy. Ad choices view mustn't overlap any assets or be overlapped by any assets. Size of this icon should be 24x24 or more. If this element not requier by networks ad choices view return nil. 
 
 ```objective-c
-@interface YourViewController () <AppodealNativeMediaViewDelegate>
+@interface YourViewController ()
 
 @end
 
 @implementation YourViewController
 
-    - (void)nativeAdServiceDidLoad: (AppodealNativeAd*) nativeAd {
-    YourNaiveView* nativeView = [YourNaiveView nativeViewWithAd: nativeAd];
-    AppodealAdChoicesView * adChoicesView = [[AppodealAdChoicesView alloc] initWithNativeAd:nativeAd];
-    [adChoicesView setFrame: CGRectMake(0,0,24,24)];
-    [nativeView addSubview: adChoicesView];
-    }
+- (void)nativeAdLoader:(APDNativeAdLoader *)loader didLoadNativeAds:(NSArray <APDNativeAd *>*)nativeAds{
+
+    UIView * nativeView = [[UIView alloc] initWithFrame:self.view.frame];
+    APDNativeAd * nativeAd = [nativeAds firstObject];
+    UIView * adChoicesView = nativeAd.adChoicesView;
+    [adChoicesView setFrame:CGRectMake(0,0,24,24)];
+    [nativeView addSubview:adChoicesView];
+}
 ```
 
-**Important:** If you use templates you don't need to do this.
+**Important:** If you use helper you don't need to do this.
 
 
-## Show native ads by usage default templates
+## Show native ads by usage helper
 
 Appodeal SDK provides 5 types of default templates for native ads:
 * AppodealNativeAdTypeNewsFeed
