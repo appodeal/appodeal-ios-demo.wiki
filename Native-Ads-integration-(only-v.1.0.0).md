@@ -230,3 +230,13 @@ To display ad should be returned UIView responding protocols <APDNativeAdRenderV
 }
 
 ``` 
+
+For start loading ad is necessary to call the method fillCollectionView;
+
+```objective-c
+
+- (void)viewWillAppear:(BOOL)animated {
+    [_adPlacer fillCollectionView];
+}
+
+``` 
