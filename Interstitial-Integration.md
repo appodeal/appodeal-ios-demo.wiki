@@ -47,7 +47,7 @@ To handle callbacks you need implement `AppodealInterstitialDelegate ` protocol.
     [Appodeal setInterstitialDelegate:self];
 }
 
-- (void)interstitialDidLoadAd {
+- (void)interstitialDidLoadAdisPrecache:(BOOL)precache {
      NSLog(@"interstitial did load");
 }
 
