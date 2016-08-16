@@ -46,6 +46,21 @@ Method nativeAdLoader:didLoadNativeAds return array of native ad. You also call 
      //Do you staff here
 }
 ```
+## Appodeal native ad structure
+
+Appodeal native ad contains next fields:
+
+|   |   |   |
+|---|---|---|
+| NSString *title; | required field | title of ads |
+| NSString *subtitle | unrequired field| | subtitle of ads |
+| NSString *descriptionText | unrequired field | description of ads |
+| NSString *callToActionText | required field | call to action text|
+| NSString *contentRating | unrequited field | content rating |
+| NSNumber *starRating | unrequired field | means of star rating |
+| AppodealImage *image | contains image size and url, unrequired field | image |
+| AppodealImage *icon | contains icon size and url, required field | icon |
+
 ## Using native media view
 
 AppodealNativeAd provides video ads. You can show it with AppodealNativeMediaView. That object created with native ad and rootViewController. Instance of AppodealNativeMediaView show image from native ad as placeholder. After this you can set boolean flags to mediaView: shouldAutoplay and fullscreenSupport. If you set shouldAutoplay to YES, and call prepareToPlay method and native ad contents video, media view start to cach video. When video will be ready mediaView show watch button. When user tap on button video start to play. This video can be skipped after 5 seconds. If fullscreenSupport set to YES and user tap on video mediaView show fullscreen. When video completed media view show image.
@@ -133,20 +148,7 @@ Most of ads networks require to use daa privacy view in native ad. You should to
 ```
 
 **Important:** If you use templates you don't need to do this.
-## Appodeal native ad structure
 
-Appodeal native ad contains next fields:
-
-|   |   |   |
-|---|---|---|
-| NSString *title; | required field | title of ads |
-| NSString *subtitle | unrequired field| | subtitle of ads |
-| NSString *descriptionText | unrequired field | description of ads |
-| NSString *callToActionText | required field | call to action text|
-| NSString *contentRating | unrequited field | content rating |
-| NSNumber *starRating | unrequired field | means of star rating |
-| AppodealImage *image | contains image size and url, unrequired field | image |
-| AppodealImage *icon | contains icon size and url, required field | icon |
 
 ## Show native ads by usage default templates
 
