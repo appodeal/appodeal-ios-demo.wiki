@@ -253,45 +253,64 @@ override func viewWillAppear(_ animated: Bool) {
 
 A list of methods that must be called with a prefix apd_ instead of the standard methods 
 
-- (void)apd_reloadData;
+public func apd_reloadData()
 
-- (void)apd_insertItemsAtIndexPaths:(NSArray *)indexPaths;
+    
+    public func apd_insertItems(atIndexPaths indexPaths: [AnyObject]!)
 
-- (void)apd_deleteItemsAtIndexPaths:(NSArray *)indexPaths;
+    
+    public func apd_deleteItems(atIndexPaths indexPaths: [AnyObject]!)
 
-- (void)apd_reloadItemsAtIndexPaths:(NSArray *)indexPaths;
+    
+    public func apd_reloadItems(atIndexPaths indexPaths: [AnyObject]!)
 
-- (void)apd_moveItemAtIndexPath:(NSIndexPath *)indexPath toIndexPath:(NSIndexPath *)newIndexPath;
+    
+    public func apd_moveItem(at indexPath: IndexPath!, to newIndexPath: IndexPath!)
 
-- (void)apd_insertSections:(NSIndexSet *)sections;
+    
+    public func apd_insertSections(_ sections: IndexSet!)
 
-- (void)apd_deleteSections:(NSIndexSet *)sections;
+    
+    public func apd_deleteSections(_ sections: IndexSet!)
 
-- (void)apd_reloadSections:(NSIndexSet *)sections;
+    
+    public func apd_reloadSections(_ sections: IndexSet!)
 
-- (void)apd_moveSection:(NSInteger)section toSection:(NSInteger)newSection;
+    
+    public func apd_moveSection(_ section: Int, toSection newSection: Int)
 
-- (UICollectionViewCell *)apd_cellForItemAtIndexPath:(NSIndexPath *)indexPath;
+    
+    public func apd_cellForItem(at indexPath: IndexPath!) -> UICollectionViewCell!
 
-- (id)apd_dequeueReusableCellWithReuseIdentifier:(NSString *)identifier forIndexPath:(NSIndexPath*)indexPath;
+    
+    public func apd_dequeueReusableCell(withReuseIdentifier identifier: String!, for indexPath: IndexPath!) -> AnyObject!
 
-- (void)apd_deselectItemAtIndexPath:(NSIndexPath *)indexPath animated:(BOOL)animated;
+    
+    public func apd_deselectItem(at indexPath: IndexPath!, animated: Bool)
 
-- (NSIndexPath *)apd_indexPathForCell:(UICollectionViewCell *)cell;
+    
+    public func apd_indexPath(for cell: UICollectionViewCell!) -> IndexPath!
 
-- (NSIndexPath *)apd_indexPathForItemAtPoint:(CGPoint)point;
+    
+    public func apd_indexPathForItem(at point: CGPoint) -> IndexPath!
 
-- (NSArray *)apd_indexPathsForSelectedItems;
+    
+    public func apd_indexPathsForSelectedItems() -> [AnyObject]!
 
-- (NSArray *)apd_indexPathsForVisibleItems;
+    
+    public func apd_indexPathsForVisibleItems() -> [AnyObject]!
 
-- (UICollectionViewLayoutAttributes *)apd_layoutAttributesForItemAtIndexPath:(NSIndexPath *)indexPath;
+    
+    public func apd_layoutAttributesForItem(at indexPath: IndexPath!) -> UICollectionViewLayoutAttributes!
 
-- (void)apd_scrollToItemAtIndexPath:(NSIndexPath *)indexPath atScrollPosition:(UICollectionViewScrollPosition)scrollPosition animated:(BOOL)animated;
+    
+    public func apd_scrollToItem(at indexPath: IndexPath!, at scrollPosition: UICollectionViewScrollPosition, animated: Bool)
 
-- (void)apd_selectItemAtIndexPath:(NSIndexPath *)indexPath animated:(BOOL)animated scrollPosition:(UICollectionViewScrollPosition)scrollPosition;
+    
+    public func apd_selectItem(at indexPath: IndexPath!, animated: Bool, scrollPosition: UICollectionViewScrollPosition)
 
-- (NSArray *)apd_visibleCells;
+    
+    public func apd_visibleCells() -> [AnyObject]!
 
 ## Show native ads by usage table view placer
 
