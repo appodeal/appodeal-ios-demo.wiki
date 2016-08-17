@@ -7,7 +7,7 @@
 * [Integrating Banner Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Banner-Integration)
 * [Integrating Interstitial Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Interstitial-Integration)
 * [Integrating Video Ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Video-Integration)
-* [Integrating Native ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Native-Ads-integration)
+* [Integrating Native ads](https://github.com/appodeal/appodeal-ios-demo/wiki/Native-Ads-integration-(only-v.1.0.0))
 
 **Advanced usage for Objective-C projects**
 * [Advanced features] (https://github.com/appodeal/appodeal-ios-demo/wiki/Advanced-features)
