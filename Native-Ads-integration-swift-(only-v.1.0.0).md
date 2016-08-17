@@ -145,7 +145,7 @@ ad.detachFromView()
 
 ## Show native ads by usage collection placer
 
-If you want to use collection placer you should add APDNativeAdRenderView.h and APDCollectionViewPlacer.h in your view controller: 
+If you want to use collection placer you should add APDNativeAdRenderView and APDCollectionViewPlacer in your view controller: 
 
 You should delegate APDCollectionViewPlacerDataSource, add APDCollectionViewPlacer object and initialize with yourCollectionView.
 
@@ -193,7 +193,7 @@ To display ad should be returned UIView responding protocols <APDNativeAdRenderV
     func view(for placer: APDCollectionViewPlacer!) -> UIView! {
         var width:CGFloat = YourNativeAdWidth
         var heigth:CGFloat = YourNativeAdHeight
-        var nativeView:YourNativeViewClass! = UIView.init(frame: CGRect.init(x: 0, y: 0, width: width, height: heigth))
+        var nativeView:YourNativeViewClass! = YourNativeViewClass.init(frame: CGRect.init(x: 0, y: 0, width: width, height: heigth))
         return nativeView;
     }
 ``` 
@@ -314,179 +314,161 @@ public func apd_reloadData()
 
 ## Show native ads by usage table view placer
 
-If you want to use table placer you should add APDNativeAdRenderView.h and APDTableViewAdPlacer.h in your view controller: 
+If you want to use table placer you should add APDNativeAdRenderView and APDTableViewAdPlacer in your view controller: 
 
 You should delegate APDTableViewAdPlacerDataSource, add APDTableViewAdPlacer object and initialize with yourTableView.
 
-```objective-c
+```swift
 
-@interface YourViewController () <APDTableViewAdPlacerDataSource, UITableViewDelegate, UITableViewDataSource>
-
-@property (nonatomic, strong) APDTableViewAdPlacer * adPlacer;
-
-@end
-
-@implementation YourViewController
-
-- (void)viewDidLoad {
-    [super viewDidLoad];
+class YOUR_VIEWCONTROLLER: UIViewController, APDTableViewAdPlacerDataSource, UITableViewDelegate, UITableViewDataSource {
     
-    self.adPlacer = [[APDTableViewAdPlacer alloc] initWithTableView:YOUR_TABLE_VIEW
-                                                     viewController:self
-                                                         dataSource:self];   
+    var adPlacer:APDTableViewAdPlacer!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        adPlacer = APDTableViewAdPlacer.init(tableView: YOUR_TABLEVIEW, viewController: self, dataSource: self)
+    }
 }
 ```
 
 If you want to ignore the setting of ad from the network: enable ignoreNetworkPlacerSettings APDTableViewAdPlacer object property and set your own ad with method setDefaultPostions:withDefaultRepeatingInterval:forAdType:
 
-```objective-c
+```swift
 
-@implementation YourViewController
-
-- (void)viewDidLoad {
-    [super viewDidLoad];
-    
-    self.adPlacer = [[APDTableViewAdPlacer alloc] initWithTableView:YOUR_TABLE_VIEW
-                                                     viewController:self
-                                                         dataSource:self];
-    self.adPlacer.ignoreNetworkPlacerSettings = YES;
-    [self.adPlacer setDefaultPostions:@[[NSIndexPath indexPathForRow:2 inSection:0]]
-         withDefaultRepeatingInterval:4
-                            forAdType:APDAdTypeNativeAd];
-    
-}
+override func viewDidLoad() {
+        super.viewDidLoad()
+        adPlacer = APDTableViewAdPlacer.init(tableView: YOUR_TABLEVIEW, viewController: self, dataSource: self)
+        adPlacer.ignoreNetworkPlacerSettings = true;
+        adPlacer.setDefaultPostions([NSIndexPath.init(row: 2, section: 0)], withDefaultRepeatingInterval: 4, for: APDAdType)
+    }
 ```
 
 To display ad should be returned UIView responding protocols <APDNativeAdRenderView> in APDTableViewAdPlacerDataSource delegate methods viewForPlacer:
 
-```objective-c
+```swift
 
-@implementation YourViewController
-
-- (void)viewDidLoad {
-    [super viewDidLoad];
+var adPlacer:APDTableViewAdPlacer!
+    var _nativeVeiw:YOR_CUSTOM_VIEW!
     
-    self.adPlacer = [[APDTableViewAdPlacer alloc] initWithTableView:YOUR_TABLE_VIEW
-                                                     viewController:self
-                                                         dataSource:self];
-    self.adPlacer.ignoreNetworkPlacerSettings = YES;
-    [self.adPlacer setDefaultPostions:@[[NSIndexPath indexPathForRow:2 inSection:0]]
-         withDefaultRepeatingInterval:4
-                            forAdType:APDAdTypeNativeAd];
-    
-}
-
-#pragma mark --- APDTableViewAdPlacerDataSource
-
-- (UIView<APDNativeAdRenderView> *)viewForPlacer:(APDTableViewAdPlacer *)placer {
-    if (!_nativeView) {
-        CGFloat width = YourNativeViewWidth;
-        CGFloat height = YourNativeViewHeiht;
-        APDNativeView * nativeView = [[APDNativeView alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
-        _nativeView = nativeView;
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        adPlacer = APDTableViewAdPlacer.init(tableView: YOUR_TABLEVIEW, viewController: self, dataSource: self)
+        adPlacer.ignoreNetworkPlacerSettings = true;
+        adPlacer.setDefaultPostions([NSIndexPath.init(row: 2, section: 0)], withDefaultRepeatingInterval: 4, for: APDAdType)
     }
-   
-    return _nativeView;
-}
+    
+    func view(for placer: APDTableViewAdPlacer!) -> UIView! {
+        if (!nativeVeiw) {
+            width:CGFloat = YourNativeViewWidth
+            height:CGFloat = YourNativeViewHeiht
+            _nativeView:YOR_CUSTOM_VIEW = YourNativeViewClass.init(frame: CGRect.init(x: 0, y: 0, width: width, height: heigth))
+            _nativeView = nativeView;
+        }
+        
+        return _nativeView;
+    }
 
 ``` 
 
 In your custom view class should contain the required elements of ad and their placement on view
 
-```objective-c
+```swift
 
-.h file
-
-@interface YourCustomViewClass : UIView <APDNativeAdRenderView>
-@end
-
-.m file
-
-@interface YourCustomViewClass ()
-
-@property (nonatomic, strong) UILabel* titleLabel;
-@property (nonatomic, strong) UILabel* descriptionLabel;
-@property (nonatomic, strong) UILabel* callToActionLabel;
-@property (nonatomic, strong) APDMediaView * mediaView;
-
-@end
-
-@implementation YourCustomViewClass
-
-- (instancetype) initWithFrame:(CGRect)frame {
-    self = [super initWithFrame:frame];
-    if (self) {
-       self.mediaView = [[APDMediaView alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
-       self.callToActionLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
-       self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
-       self.descriptionLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
-
-       [self addSubview:self.mediaView];
-       [self addSubview:self.callToActionLabel];
-       [self addSubview:self.titleLabel];
-       [self addSubview:self.descriptionLabel];
+class YOUR_CUSTOM_VIEW: UIView, APDNativeAdRenderView{
+    
+    var myTitleLabel:UILabel = UILabel.init(frame: CGRect.init(x: 0, y: 0, width: width, height: width))
+    var myDescriptionLabel:UILabel = UILabel.init(frame: CGRect.init(x: 0, y: 0, width: width, height: width))
+    var myCallToActionLabel:UILabel = UILabel.init(frame: CGRect.init(x: 0, y: 0, width: width, height: width))
+    var myMediaView:APDMediaView! = APDMediaView.init(frame: CGRect.init(x: 0, y: 0, width: width, height: width))
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        self.addSubview(myTitleLabel)
+        self.addSubview(myDescriptionLabel)
+        self.addSubview(myCallToActionLabel)
+        self.addSubview(myMediaView)
     }
-    return self;
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    func titleLabel() -> UILabel! {
+        return myTitleLabel
+    }
+    
+     func descriptionLabel() -> UILabel! {
+        return myDescriptionLabel
+    }
+    
+     func callToActionLabel() -> UILabel! {
+        return myCallToActionLabel
+    }
+    
+      func mediaView() -> APDMediaView! {
+        return myMediaView
+    }
 }
 
 ```
 
 For start loading ad is necessary to call the method fillTable
 
-```objective-c
+```swift
 
-- (void)viewWillAppear:(BOOL)animated {
-    [_adPlacer fillTable];
-}
+override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        adPlacer.fillTable()
+    }
 
 ``` 
 
 A list of methods that must be called with a prefix apd_ instead of the standard methods 
 
-- (void)apd_beginUpdates;
-
-- (void)apd_endUpdates;
-
-- (void)apd_reloadData;
-
-- (void)apd_insertRowsAtIndexPaths:(NSArray *)indexPaths withRowAnimation:(UITableViewRowAnimation)animation;
-
-- (void)apd_deleteRowsAtIndexPaths:(NSArray *)indexPaths withRowAnimation:(UITableViewRowAnimation)animation;
-
-- (void)apd_reloadRowsAtIndexPaths:(NSArray *)indexPaths withRowAnimation:(UITableViewRowAnimation)animation;
-
-- (void)apd_moveRowAtIndexPath:(NSIndexPath *)indexPath toIndexPath:(NSIndexPath *)newIndexPath;
-
-- (void)apd_insertSections:(NSIndexSet *)sections withRowAnimation:(UITableViewRowAnimation)animation;
-
-- (void)apd_deleteSections:(NSIndexSet *)sections withRowAnimation:(UITableViewRowAnimation)animation;
-
-- (void)apd_reloadSections:(NSIndexSet *)sections withRowAnimation:(UITableViewRowAnimation)animation;
-
-- (void)apd_moveSection:(NSInteger)section toSection:(NSInteger)newSection;
-
-- (UITableViewCell *)apd_cellForRowAtIndexPath:(NSIndexPath *)indexPath;
-
-- (id)apd_dequeueReusableCellWithIdentifier:(NSString *)identifier forIndexPath:(NSIndexPath *)indexPath;
-
-- (void)apd_deselectRowAtIndexPath:(NSIndexPath *)indexPath animated:(BOOL)animated;
-
-- (NSIndexPath *)apd_indexPathForCell:(UITableViewCell *)cell;
-
-- (NSIndexPath *)apd_indexPathForRowAtPoint:(CGPoint)point;
-
-- (NSIndexPath *)apd_indexPathForSelectedRow;
-
-- (NSArray *)apd_indexPathsForRowsInRect:(CGRect)rect;
-
-- (NSArray *)apd_indexPathsForSelectedRows;
-
-- (NSArray *)apd_indexPathsForVisibleRows;
-
-- (CGRect)apd_rectForRowAtIndexPath:(NSIndexPath *)indexPath;
-
-- (void)apd_scrollToRowAtIndexPath:(NSIndexPath *)indexPath atScrollPosition:(UITableViewScrollPosition)scrollPosition animated:(BOOL)animated;
-
-- (void)apd_selectRowAtIndexPath:(NSIndexPath *)indexPath animated:(BOOL)animated scrollPosition:(UITableViewScrollPosition)scrollPosition;
-
-- (NSArray *)apd_visibleCells;
+public func apd_beginUpdates()
+    
+    public func apd_endUpdates()
+    
+    public func apd_reloadData()
+    
+    public func apd_insertRowsAtIndexPaths(indexPaths: [AnyObject]!, withRowAnimation animation: UITableViewRowAnimation)
+    
+    public func apd_deleteRowsAtIndexPaths(indexPaths: [AnyObject]!, withRowAnimation animation: UITableViewRowAnimation)
+    
+    public func apd_reloadRowsAtIndexPaths(indexPaths: [AnyObject]!, withRowAnimation animation: UITableViewRowAnimation)
+    
+    public func apd_moveRowAtIndexPath(indexPath: NSIndexPath!, toIndexPath newIndexPath: NSIndexPath!)
+    
+    public func apd_insertSections(sections: NSIndexSet!, withRowAnimation animation: UITableViewRowAnimation)
+    
+    public func apd_deleteSections(sections: NSIndexSet!, withRowAnimation animation: UITableViewRowAnimation)
+    
+    public func apd_reloadSections(sections: NSIndexSet!, withRowAnimation animation: UITableViewRowAnimation)
+    
+    public func apd_moveSection(section: Int, toSection newSection: Int)
+    
+    public func apd_cellForRowAtIndexPath(indexPath: NSIndexPath!) -> UITableViewCell!
+    
+    public func apd_dequeueReusableCellWithIdentifier(identifier: String!, forIndexPath indexPath: NSIndexPath!) -> AnyObject!
+    
+    public func apd_deselectRowAtIndexPath(indexPath: NSIndexPath!, animated: Bool)
+    
+    public func apd_indexPathForCell(cell: UITableViewCell!) -> NSIndexPath!
+    
+    public func apd_indexPathForRowAtPoint(point: CGPoint) -> NSIndexPath!
+    
+    public func apd_indexPathForSelectedRow() -> NSIndexPath!
+    
+    public func apd_indexPathsForRowsInRect(rect: CGRect) -> [AnyObject]!
+    
+    public func apd_indexPathsForSelectedRows() -> [AnyObject]!
+    
+    public func apd_indexPathsForVisibleRows() -> [AnyObject]!
+    
+    public func apd_rectForRowAtIndexPath(indexPath: NSIndexPath!) -> CGRect
+    
+    public func apd_scrollToRowAtIndexPath(indexPath: NSIndexPath!, atScrollPosition scrollPosition: UITableViewScrollPosition, animated: Bool)
+    
+    public func apd_selectRowAtIndexPath(indexPath: NSIndexPath!, animated: Bool, scrollPosition: UITableViewScrollPosition)
+    
+    public func apd_visibleCells() -> [AnyObject]!
