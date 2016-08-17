@@ -149,48 +149,35 @@ If you want to use collection placer you should add APDNativeAdRenderView.h and 
 
 You should delegate APDCollectionViewPlacerDataSource, add APDCollectionViewPlacer object and initialize with yourCollectionView.
 
-```objective-c
+```swift
 
-@interface YourViewController () <APDCollectionViewPlacerDataSource, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout>
-
-@property (nonatomic, strong) APDCollectionViewPlacer * adPlacer;
-
-@end
-
-@implementation YourViewController
-
-- (void)viewDidLoad {
-    [super viewDidLoad];
+class YOUR_ClASS: UIViewController, APDCollectionViewPlacerDataSource, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
     
-    self.adPlacer = [[APDCollectionViewPlacer alloc] initWithCollectionView:YOUR_COLLECTION_VIEW
-                                                             viewController:self
-                                                                 dataSource:self];   
+    public var adPlacer:APDCollectionViewPlacer!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        adPlacer = APDCollectionViewPlacer.init(collectionView: YOUR_COLLECTION, viewController: self, dataSource: self)
+    }
 }
 ```
 
 If you want to ignore the setting of ad from the network: enable ignoreNetworkPlacerSettings APDCollectionViewPlacer object property and set your own ad with method setDefaultPostions:withDefaultRepeatingInterval:forAdType:
 
-```objective-c
-
-@implementation YourViewController
-
-- (void)viewDidLoad {
-    [super viewDidLoad];
-    
-    self.adPlacer = [[APDCollectionViewPlacer alloc] initWithCollectionView:YOUR_COLLECTION_VIEW
-                                                             viewController:self
-                                                                 dataSource:self];
-    self.adPlacer.ignoreNetworkPlacerSettings = YES;
-    [self.adPlacer setDefaultPostions:@[[NSIndexPath indexPathForRow:2 inSection:0]]
-         withDefaultRepeatingInterval:4
-                            forAdType:APDAdTypeNativeAd];
-    
-}
+```swift
+override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        adPlacer = APDCollectionViewPlacer.init(collectionView: YOUR_COLLECTION, viewController: self, dataSource: self)
+        adPlacer.ignoreNetworkPlacerSettings = true
+        adPlacer.setDefaultPostions([NSIndexPath.init(row: 2, section: 0)], withDefaultRepeatingInterval: 4, for: APDAdType)
+    }
 ```
 
 To display ad should be returned UIView responding protocols <APDNativeAdRenderView> in APDCollectionViewPlacerDataSource delegate methods viewForPlacer:
 
-```objective-c
+```swift
 
 @implementation YourViewController
 
