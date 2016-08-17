@@ -200,51 +200,54 @@ To display ad should be returned UIView responding protocols <APDNativeAdRenderV
 
 In your custom view class should contain the required elements of ad and their placement on view
 
-```objective-c
+```swift
 
-.h file
-
-@interface YourCustomViewClass : UIView <APDNativeAdRenderView>
-@end
-
-.m file
-
-@interface YourCustomViewClass ()
-
-@property (nonatomic, strong) UILabel* titleLabel;
-@property (nonatomic, strong) UILabel* descriptionLabel;
-@property (nonatomic, strong) UILabel* callToActionLabel;
-@property (nonatomic, strong) APDMediaView * mediaView;
-
-@end
-
-@implementation YourCustomViewClass
-
-- (instancetype) initWithFrame:(CGRect)frame {
-    self = [super initWithFrame:frame];
-    if (self) {
-       self.mediaView = [[APDMediaView alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
-       self.callToActionLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
-       self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
-       self.descriptionLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
-
-       [self addSubview:self.mediaView];
-       [self addSubview:self.callToActionLabel];
-       [self addSubview:self.titleLabel];
-       [self addSubview:self.descriptionLabel];
+class YOUR_CUSTOM_VIEW: UIView, APDNativeAdRenderView{
+    
+    var myTitleLabel:UILabel = UILabel.init(frame: CGRect.init(x: 0, y: 0, width: width, height: width))
+    var myDescriptionLabel:UILabel = UILabel.init(frame: CGRect.init(x: 0, y: 0, width: width, height: width))
+    var myCallToActionLabel:UILabel = UILabel.init(frame: CGRect.init(x: 0, y: 0, width: width, height: width))
+    var myMediaView:APDMediaView! = APDMediaView.init(frame: CGRect.init(x: 0, y: 0, width: width, height: width))
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        self.addSubview(myTitleLabel)
+        self.addSubview(myDescriptionLabel)
+        self.addSubview(myCallToActionLabel)
+        self.addSubview(myMediaView)
     }
-    return self;
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    func titleLabel() -> UILabel! {
+        return myTitleLabel
+    }
+    
+     func descriptionLabel() -> UILabel! {
+        return myDescriptionLabel
+    }
+    
+     func callToActionLabel() -> UILabel! {
+        return myCallToActionLabel
+    }
+    
+      func mediaView() -> APDMediaView! {
+        return myMediaView
+    }
 }
 
 ```
 
 For start loading ad is necessary to call the method fillCollectionView
 
-```objective-c
+```swift
 
-- (void)viewWillAppear:(BOOL)animated {
-    [_adPlacer fillCollectionView];
-}
+override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        adPlacer.fillCollectionView()
+    }
 
 ``` 
 
