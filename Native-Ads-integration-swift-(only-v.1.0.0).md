@@ -179,30 +179,23 @@ To display ad should be returned UIView responding protocols <APDNativeAdRenderV
 
 ```swift
 
-@implementation YourViewController
-
-- (void)viewDidLoad {
-    [super viewDidLoad];
+    public var adPlacer:APDCollectionViewPlacer!
     
-    self.adPlacer = [[APDCollectionViewPlacer alloc] initWithCollectionView:YOUR_COLLECTION_VIEW
-                                                             viewController:self
-                                                                 dataSource:self];
-    self.adPlacer.ignoreNetworkPlacerSettings = YES;
-    [self.adPlacer setDefaultPostions:@[[NSIndexPath indexPathForRow:2 inSection:0]]
-         withDefaultRepeatingInterval:4
-                            forAdType:APDAdTypeNativeAd];
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        adPlacer = APDCollectionViewPlacer.init(collectionView: YOUR_COLLECTION, viewController: self, dataSource: self)
+        adPlacer.ignoreNetworkPlacerSettings = true
+        adPlacer.setDefaultPostions([NSIndexPath.init(row: 2, section: 0)], withDefaultRepeatingInterval: 4, for: APDAdType)
+    }
     
-}
-
-#pragma mark --- APDCollectionViewPlacerDataSource
-
-- (UIView<APDNativeAdRenderView> *)viewForPlacer:(APDCollectionViewPlacer *)placer {
-    CGFloat width = YourNativeAdWidth;
-    CGFloat heigth = YourNativeAdHeight;
-    YourNativeViewClass * nativeView = [[YourNativeViewClass alloc] initWithFrame:CGRectMake(0, 0, width, heigth)];
-    return nativeView;
-}
-
+    //MARK: APDCollectionViewPlacerDataSource
+    func view(for placer: APDCollectionViewPlacer!) -> UIView! {
+        var width:CGFloat = YourNativeAdWidth
+        var heigth:CGFloat = YourNativeAdHeight
+        var nativeView:YourNativeViewClass! = UIView.init(frame: CGRect.init(x: 0, y: 0, width: width, height: heigth))
+        return nativeView;
+    }
 ``` 
 
 In your custom view class should contain the required elements of ad and their placement on view
