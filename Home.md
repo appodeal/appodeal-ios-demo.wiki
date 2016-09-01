@@ -1,5 +1,5 @@
 # Appodeal iOS SDK   
-![](https://img.shields.io/badge/version-v0.10.9-brightgreen.svg) [![](https://img.shields.io/badge/download-here-red.svg)](http://bit.ly/appodeal-ios-sdk-0-10-9)  
+![](https://img.shields.io/badge/version-v0.10.9-brightgreen.svg) [![](https://img.shields.io/badge/download-here-red.svg)](https://bit.ly/appodeal-ios-sdk-0-10-9)  
 
 Thanks for taking a look at Appodeal! We take pride in having an easy-to-use, flexible monetisation solution that works across multiple platforms.
 
